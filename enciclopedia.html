@@ -85,7 +85,7 @@ function lista(){
   if(!todas.length)h+='<p>Todavía no hay entradas. <a href="editor.html">Escribe la primera</a>.</p>';
   else if(!f.length)h+='<p>No hay resultados para esa búsqueda.</p>';
   else{
-    h+='<p>'+f.length+' entradas.</p>';
+    h+='<p>'+f.length+(f.length===1?' entrada.':' entradas.')+'</p>';
     var l='';
     f.forEach(function(e){
       var i=e.titulo.charAt(0).toUpperCase();
