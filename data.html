@@ -1,0 +1,86 @@
+<script type="module">
+    // ⚠️ ADVERTENCIA: Poner un token con permisos de escritura en el frontend es un riesgo de seguridad.
+    // Cualquiera que vea el código fuente de tu página podría robarlo y modificar tu repositorio.
+    // Es aceptable para un proyecto personal, pero no para una web pública con muchos usuarios.
+    const GITHUB_TOKEN = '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'; 
+    const REPO_OWNER = 'albertbermudez039-creator';
+    const REPO_NAME = 'el-agora';
+    const BRANCH = 'main'; // o 'master'
+    const CARPETA_ARTICULOS = 'articulos'; // La carpeta que creaste
+
+    const form = document.getElementById('form-editor');
+    const mensajeEstado = document.getElementById('mensaje-estado');
+
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const boton = form.querySelector('button');
+        boton.textContent = "Guardando...";
+        boton.disabled = true;
+        mensajeEstado.style.display = 'block';
+        mensajeEstado.style.backgroundColor = '#fff3cd';
+        mensajeEstado.textContent = 'Preparando artículo...';
+
+        const titulo = document.getElementById('titulo').value;
+        const categoria = document.getElementById('categoria').value;
+        const contenido = document.getElementById('contenido').value;
+
+        // Creamos un nombre de archivo seguro a partir del título
+        const nombreArchivo = titulo.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') + '.md';
+        const rutaArchivo = `${CARPETA_ARTICULOS}/${nombreArchivo}`;
+
+        // El contenido del archivo será un Markdown con los datos
+        const contenidoMarkdown = `# ${titulo}\n\n**Categoría:** ${categoria}\n\n${contenido}`;
+        
+        // GitHub requiere el contenido en Base64[reference:1]
+        const contenidoBase64 = btoa(unescape(encodeURIComponent(contenidoMarkdown)));
+
+        try {
+            // 1. Comprobar si el archivo ya existe para obtener su 'sha' (necesario para actualizar)
+            let sha = null;
+            const checkResponse = await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${rutaArchivo}`, {
+                headers: { 'Authorization': `token ${GITHUB_TOKEN}` }
+            });
+            if (checkResponse.ok) {
+                const existingFile = await checkResponse.json();
+                sha = existingFile.sha;
+            }
+
+            // 2. Enviar la petición PUT para crear o actualizar el archivo[reference:2]
+            const response = await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${rutaArchivo}`, {
+                method: 'PUT',
+                headers: {
+                    'Authorization': `token ${GITHUB_TOKEN}`,
+                    'Accept': 'application/vnd.github.v3+json',
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    message: `Nuevo artículo: ${titulo}`,
+                    content: contenidoBase64,
+                    branch: BRANCH,
+                    ...(sha && { sha: sha }) // Solo incluye 'sha' si el archivo ya existía[reference:3]
+                })
+            });
+
+            const result = await response.json();
+
+            if (response.ok) {
+                mensajeEstado.style.backgroundColor = '#d4edda';
+                mensajeEstado.style.color = '#155724';
+                mensajeEstado.textContent = '¡Artículo publicado con éxito en El Ágora!';
+                form.reset();
+            } else {
+                throw new Error(result.message || 'Error al guardar en GitHub');
+            }
+
+        } catch (error) {
+            console.error("Error detallado: ", error);
+            mensajeEstado.style.backgroundColor = '#f8d7da';
+            mensajeEstado.style.color = '#721c24';
+            mensajeEstado.textContent = `Error: ${error.message}`;
+        } finally {
+            boton.textContent = "Publicar Artículo";
+            boton.disabled = false;
+        }
+    });
+</script>
+
