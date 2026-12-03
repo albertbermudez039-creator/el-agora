@@ -32,6 +32,22 @@ body {
     height: 70px;
     padding: 0 20px;
 }
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 20px; /* Un poco menos de espacio para que quepan todos */
+    flex-wrap: wrap; /* Para que salten de línea si la pantalla es pequeña */
+    justify-content: center;
+}
+
+.nav-links a {
+    color: #a0a0a0;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: color 0.2s;
+}
+
 
 .logo-bloque { display: flex; align-items: center; gap: 15px; }
 .logo-texto { color: white; font-size: 1.3rem; font-weight: 700; }
