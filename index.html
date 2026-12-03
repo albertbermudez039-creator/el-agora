@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Ágora - Neoilustración</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- NAVEGACIÓN -->
+    <nav class="navbar">
+        <div class="nav-contenedor">
+            <div class="logo-bloque">
+                <div class="logo-svg">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="40" height="40">
+                        <polygon points="50,10 10,35 90,35" fill="#d4af37" />
+                        <rect x="20" y="40" width="8" height="40" fill="#d4af37" />
+                        <rect x="46" y="40" width="8" height="40" fill="#d4af37" />
+                        <rect x="72" y="40" width="8" height="40" fill="#d4af37" />
+                        <rect x="10" y="85" width="80" height="8" fill="#d4af37" />
+                    </svg>
+                </div>
+                <span class="logo-texto">El Ágora</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="talleres.html">Talleres</a></li>
+                <li><a href="museo.html">Museo</a></li>
+                <li><a href="enciclopedia.html">Enciclopedia</a></li>
+                <li><a href="archivo.html">El Archivo</a></li>
+            </ul>
+            <div class="nav-acciones">
+                <a href="#" class="btn-login">Iniciar Sesión</a>
+                <a href="#" class="btn-registro">Registrarse</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO (La portada) -->
+    <header class="hero">
+        <div class="hero-contenido">
+            <h1>Un espacio para el pensamiento y la creación</h1>
+            <p>Comparte arte, ciencia y filosofía. Sin ruido, sin algoritmos, sin miedo.</p>
+            <div class="hero-botones">
+                <a href="museo.html" class="boton-primario">Explorar el Museo</a>
+                <a href="talleres.html" class="boton-secundario">Unirse a un Taller</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- CONTENIDO DESTACADO -->
+    <main class="contenedor" id="museo">
+        <div class="cabecera-seccion">
+            <h2>Explorar El Ágora</h2>
+            <p>Descubre las últimas contribuciones de la comunidad.</p>
+        </div>
+
+        <div class="grid-tarjetas">
+            <article class="tarjeta">
+                <div class="imagen-tarjeta" style="background-image: url('https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');"></div>
+                <div class="contenido-tarjeta">
+                    <span class="etiqueta">Museo</span>
+                    <h3>Secretos de las pinturas</h3>
+                    <p>Un análisis profundo sobre los símbolos ocultos en las obras clásicas y contemporáneas.</p>
+                </div>
+            </article>
+
+            <article class="tarjeta">
+                <div class="imagen-tarjeta" style="background-image: url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');"></div>
+                <div class="contenido-tarjeta">
+                    <span class="etiqueta">Filosofía / Ciencia</span>
+                    <h3>El valor de las sociedades</h3>
+                    <p>Un tratado sobre la Neoilustración, la pérdida de comunidad y los retos de la Europa actual.</p>
+                </div>
+            </article>
+
+            <article class="tarjeta">
+                <div class="imagen-tarjeta" style="background-image: url('https://images.unsplash.com/photo-1455390582262-044cdead2702?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');"></div>
+                <div class="contenido-tarjeta">
+                    <span class="etiqueta">Literatura</span>
+                    <h3>Poemas románticos del taller</h3>
+                    <p>Una colección de versos, suspiros y desengaños creados por los miembros de nuestro taller.</p>
+                </div>
+            </article>
+        </div>
+    </main>
+
+    <!-- SECCIÓN OSCURA -->
+    <section class="seccion-oscura" id="foro">
+        <div class="contenedor">
+            <div class="texto-oscuro">
+                <h2>Únete al Foro</h2>
+                <p>Debate, comparte y aprende. Un lugar para las mentes inquietas donde se respeta la inteligencia.</p>
+                <a href="#" class="boton-hero">Entrar al Foro</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="pie">
+        <div class="contenedor">
+            <p>© 2026 El Ágora. Un proyecto de Neoilustración.</p>
+            <p>Creado por Andrea De la Rosa.</p>
+            <p class="aviso-legal">Todas las obras, textos y ensayos publicados en esta plataforma están protegidos por derechos de autor. Prohibida su reproducción total o parcial sin el consentimiento expreso del autor.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

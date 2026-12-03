@@ -1,0 +1,244 @@
+/* =========================================
+   1. RESET Y BASE
+   ========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #ffffff;
+    font-family: 'Inter', sans-serif;
+    color: #1a1a1a;
+}
+
+/* =========================================
+   2. BARRA DE NAVEGACIÓN (Todas las páginas)
+   ========================================= */
+.navbar {
+    background-color: #111111;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-contenedor {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 70px;
+    padding: 0 20px;
+}
+
+.logo-bloque { display: flex; align-items: center; gap: 15px; }
+.logo-texto { color: white; font-size: 1.3rem; font-weight: 700; }
+.nav-links { list-style: none; display: flex; gap: 30px; }
+.nav-links a { color: #a0a0a0; text-decoration: none; font-size: 0.95rem; font-weight: 600; transition: color 0.2s; }
+.nav-links a:hover { color: white; }
+.nav-acciones { display: flex; gap: 15px; align-items: center; }
+.btn-login { color: white; text-decoration: none; font-size: 0.9rem; font-weight: 600; }
+.btn-registro { background-color: #d4af37; color: #111; text-decoration: none; padding: 8px 16px; border-radius: 4px; font-size: 0.9rem; font-weight: 700; }
+
+/* =========================================
+   3. ESTILOS DE LA PÁGINA DE INICIO (index.html)
+   ========================================= */
+.hero {
+    background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    padding: 120px 20px;
+    text-align: center;
+}
+
+.hero-contenido { max-width: 800px; margin: 0 auto; }
+.hero h1 { font-size: 3.5rem; font-weight: 800; margin-bottom: 20px; line-height: 1.1; }
+.hero p { font-size: 1.2rem; margin-bottom: 40px; color: #d0d0d0; }
+.hero-botones { display: flex; justify-content: center; gap: 20px; }
+.boton-primario { background-color: #d4af37; color: #111; padding: 14px 30px; text-decoration: none; font-weight: 700; border-radius: 4px; font-size: 1.1rem; transition: background 0.2s; }
+.boton-primario:hover { background-color: #e5c158; }
+.boton-secundario { background-color: transparent; border: 2px solid white; color: white; padding: 14px 30px; text-decoration: none; font-weight: 700; border-radius: 4px; font-size: 1.1rem; transition: background 0.2s; }
+.boton-secundario:hover { background-color: rgba(255,255,255,0.1); }
+
+/* Contenedor general para las tarjetas y secciones */
+.contenedor { max-width: 1200px; margin: 0 auto; padding: 80px 20px; }
+.cabecera-seccion { text-align: center; margin-bottom: 50px; }
+.cabecera-seccion h2 { font-size: 2.5rem; margin-bottom: 10px; }
+.cabecera-seccion p { color: #666; font-size: 1.1rem; }
+
+/* Tarjetas (Home y Talleres) */
+.grid-tarjetas { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px; }
+.tarjeta { background-color: white; border-radius: 8px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.08); transition: transform 0.3s; border: 1px solid #eee; }
+.tarjeta:hover { transform: translateY(-10px); }
+.imagen-tarjeta { height: 250px; background-size: cover; background-position: center; }
+.contenido-tarjeta { padding: 25px; }
+.etiqueta { color: #d4af37; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+.contenido-tarjeta h3 { font-size: 1.5rem; margin: 10px 0; color: #111; }
+.contenido-tarjeta p { color: #555; line-height: 1.6; }
+
+/* Sección oscura (Foro en Inicio) */
+.seccion-oscura { background-color: #111; color: white; padding: 100px 20px; text-align: center; }
+.texto-oscuro h2 { font-size: 2.5rem; margin-bottom: 15px; }
+.texto-oscuro p { font-size: 1.2rem; color: #a0a0a0; margin-bottom: 30px; }
+
+/* =========================================
+   4. ESTILOS DE LA WIKIPEDIA (enciclopedia.html)
+   ========================================= */
+.wiki-layout { display: flex; max-width: 1200px; margin: 40px auto; padding: 0 20px; gap: 40px; }
+.wiki-main { flex: 1; font-family: 'Linux Libertine', 'Georgia', serif; line-height: 1.6; color: #202122; }
+.wiki-titulo { font-size: 2.5rem; font-weight: normal; margin-bottom: 5px; border-bottom: 1px solid #a2a9b1; padding-bottom: 5px; }
+.wiki-subtitulo { font-family: 'Inter', sans-serif; font-size: 0.85rem; color: #54595d; margin-bottom: 15px; }
+.wiki-main p { font-size: 1.1rem; margin-bottom: 15px; text-align: justify; }
+.wiki-main h2 { font-size: 1.5rem; font-weight: normal; border-bottom: 1px solid #a2a9b1; padding-bottom: 5px; margin-top: 30px; margin-bottom: 10px; }
+.wiki-sidebar-derecha { width: 300px; flex-shrink: 0; }
+.wiki-caja { border: 1px solid #a2a9b1; background-color: #f8f9fa; padding: 15px; margin-bottom: 20px; font-family: 'Inter', sans-serif; font-size: 0.9rem; }
+.wiki-caja h3 { font-size: 1.1rem; text-align: center; margin-bottom: 15px; border-bottom: 1px solid #a2a9b1; padding-bottom: 5px; font-weight: normal; }
+.wiki-lista, .wiki-lista-enlaces { list-style: none; padding: 0; margin: 0; }
+.wiki-lista li, .wiki-lista-enlaces li { margin-bottom: 8px; line-height: 1.4; }
+.wiki-lista-enlaces a { color: #3366cc; text-decoration: none; }
+.wiki-lista-enlaces a:hover { text-decoration: underline; }
+
+/* =========================================
+   5. PIE DE PÁGINA (Todas las páginas)
+   ========================================= */
+.pie {
+    background-color: #111111;
+    padding: 40px 20px;
+    text-align: center;
+    color: #a0a0a0;
+    border-top: 1px solid #333;
+    margin-top: 0px;
+}
+
+.pie .contenedor {
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 0; /* Reseteo para el pie */
+}
+
+.pie p { font-size: 0.9rem; line-height: 1.5; }
+.pie .aviso-legal { font-size: 0.75rem; color: #666; border-top: 1px solid #333; padding-top: 15px; }
+/* --- ESTILOS DE EL ARCHIVO (Biblioteca) --- */
+.grid-libros {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+}
+
+.libro {
+    background: white;
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s;
+}
+
+.libro:hover {
+    transform: scale(1.03);
+}
+
+.portada {
+    height: 300px;
+    background-size: cover;
+    background-position: center;
+    background-color: #ccc; /* Color por si no carga la imagen */
+}
+
+.info-libro {
+    padding: 15px;
+    text-align: center;
+}
+
+.info-libro h3 {
+    font-size: 1.1rem;
+    margin: 5px 0;
+    color: #111;
+}
+
+.info-libro p {
+    font-size: 0.9rem;
+    color: #666;
+}
+
+/* --- ESTILOS DEL EDITOR --- */
+.contenedor-editor {
+    display: flex;
+    justify-content: center;
+    padding: 60px 20px;
+    background-color: #f4f6f8;
+    min-height: 80vh;
+}
+
+.panel-editor {
+    background: white;
+    width: 100%;
+    max-width: 800px;
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+.panel-editor h2 {
+    margin-bottom: 5px;
+}
+
+.subtitulo-editor {
+    color: #666;
+    margin-bottom: 30px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 15px;
+}
+
+.formulario-editor {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.formulario-editor label {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: #333;
+}
+
+.formulario-editor input[type="text"],
+.formulario-editor textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem;
+}
+
+.formulario-editor textarea {
+    resize: vertical;
+}
+
+/* Botones de subida de archivos */
+.subida-archivos {
+    display: flex;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.btn-archivo {
+    background-color: #eee;
+    padding: 10px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #333;
+    transition: background 0.2s;
+}
+
+.btn-archivo:hover {
+    background-color: #ddd;
+}
