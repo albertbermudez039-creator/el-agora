@@ -1,109 +1,172 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>El Ágora - Neoilustración</title>
-    <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El Ágora - Neoilustración</title>
+<link href="https://fonts.googleapis.com/css?family=Open+Sans:400,600,700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Open Sans',Helvetica,Arial,sans-serif;font-size:16px;line-height:1.6;color:#333;background:#f2f2f2}
+a{color:#2a6ebb;text-decoration:none}
+a:hover{text-decoration:underline}
+.contenedor{max-width:980px;margin:0 auto;padding:0 15px}
+
+/* Barra superior */
+.barra{background:#2c3e50;border-bottom:3px solid #2a6ebb}
+.barra .contenedor{display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:Georgia,'Times New Roman',serif;font-size:26px;font-weight:bold;color:#fff;padding:14px 0}
+.logo:hover{text-decoration:none}
+.menu{list-style:none;margin:0;padding:0;display:flex}
+.menu a{display:block;padding:20px 13px;color:#ecf0f1;font-size:14px;font-weight:600}
+.menu a:hover,.menu a.activo{background:#2a6ebb;color:#fff;text-decoration:none}
+.boton-menu{display:none;background:#2a6ebb;color:#fff;border:0;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer}
+
+/* Banner */
+.banner{background:#2a6ebb;color:#fff;text-align:center;padding:70px 0 75px;border-bottom:1px solid #1f5799}
+.banner h1{font-family:Georgia,'Times New Roman',serif;font-size:42px;line-height:1.2;margin:0 0 15px;text-shadow:1px 1px 2px rgba(0,0,0,.25)}
+.banner p{font-size:19px;margin:0 auto 30px;max-width:620px;color:#e3edf9}
+.boton{display:inline-block;background:#27ae60;color:#fff;padding:12px 28px;font-weight:700;font-size:16px;border:0;border-bottom:3px solid #1e8449;border-radius:3px;cursor:pointer}
+.boton:hover{background:#2ecc71;text-decoration:none}
+.boton.azul{background:#2c3e50;border-bottom-color:#1a252f;margin-left:8px}
+.boton.azul:hover{background:#34495e}
+
+/* Contenido */
+.principal{padding:40px 0 20px}
+h2{font-family:Georgia,'Times New Roman',serif;font-size:28px;color:#2c3e50;margin:0 0 6px;padding-bottom:10px;border-bottom:1px solid #ddd}
+.subtitulo{color:#777;margin:10px 0 28px}
+.cajas{display:flex;gap:20px}
+.caja{flex:1;background:#fff;border:1px solid #ddd;border-top:4px solid #2a6ebb;padding:20px;display:flex;flex-direction:column}
+.caja.verde{border-top-color:#27ae60}
+.caja.roja{border-top-color:#c0392b}
+.caja .tema{font-size:13px;color:#999;font-weight:600;margin:0 0 6px}
+.caja h3{font-family:Georgia,'Times New Roman',serif;font-size:21px;margin:0 0 10px;line-height:1.3}
+.caja h3 a{color:#2c3e50}
+.caja p{margin:0 0 16px;color:#555;font-size:15px}
+.caja .mas{margin-top:auto;font-weight:700;font-size:14px}
+
+/* Foro */
+.foro{background:#fff;border:1px solid #ddd;margin:40px 0;padding:35px 20px;text-align:center}
+.foro h2{border:0;padding:0}
+.foro p{max-width:560px;margin:8px auto 22px;color:#555}
+
+/* Pie */
+.pie{background:#2c3e50;color:#bdc3c7;padding:35px 0 20px;font-size:14px;border-top:3px solid #2a6ebb}
+.pie a{color:#ecf0f1}
+.columnas{display:flex;gap:40px;margin-bottom:25px}
+.columnas div{flex:1}
+.columnas h4{font-family:Georgia,serif;color:#fff;font-size:17px;margin:0 0 10px}
+.columnas ul{list-style:none;margin:0;padding:0}
+.columnas li{margin-bottom:5px}
+.derechos{border-top:1px solid #3d566e;padding-top:15px;font-size:13px;line-height:1.5}
+.derechos p{margin:0 0 6px}
+
+@media (max-width:800px){
+  .boton-menu{display:block}
+  .barra .contenedor{flex-wrap:wrap}
+  .menu{display:none;width:100%;flex-direction:column}
+  .menu.abierto{display:flex}
+  .menu a{padding:12px 10px;border-top:1px solid #3d566e}
+  .banner h1{font-size:30px}
+  .cajas,.columnas{flex-direction:column}
+  .boton.azul{margin:10px 0 0}
+}
+</style>
 </head>
 <body>
 
-    <!-- NAVEGACIÓN -->
-<nav class="navbar">
-        <div class="nav-contenedor">
-            <div class="logo-bloque">
-                <div class="logo-svg">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="40" height="40">
-                        <polygon points="50,10 10,35 90,35" fill="#d4af37" />
-                        <rect x="20" y="40" width="8" height="40" fill="#d4af37" />
-                        <rect x="46" y="40" width="8" height="40" fill="#d4af37" />
-                        <rect x="72" y="40" width="8" height="40" fill="#d4af37" />
-                        <rect x="10" y="85" width="80" height="8" fill="#d4af37" />
-                    </svg>
-                </div>
-                <span class="logo-texto">El Ágora</span>
-            </div>
-            <ul class="nav-links">
-                <li><a href="index.html">Inicio</a></li>
-                <li><a href="lector.html">Artículos</a></li>
-                <li><a href="talleres.html">Talleres</a></li>
-                <li><a href="museo.html">Museo</a></li>
-                <li><a href="enciclopedia.html">Enciclopedia</a></li>
-                <li><a href="archivo.html">El Archivo</a></li>
-                <li><a href="editor.html">Editor</a></li>
-            </ul>
-        </div>
-    </nav>
+<div class="barra">
+  <div class="contenedor">
+    <a class="logo" href="index.html">El Ágora</a>
+    <button class="boton-menu" id="boton-menu">Menú</button>
+    <ul class="menu" id="menu">
+      <li><a class="activo" href="index.html">Inicio</a></li>
+      <li><a href="lector.html">Artículos</a></li>
+      <li><a href="talleres.html">Talleres</a></li>
+      <li><a href="museo.html">Museo</a></li>
+      <li><a href="enciclopedia.html">Enciclopedia</a></li>
+      <li><a href="archivo.html">El Archivo</a></li>
+      <li><a href="editor.html">Editor</a></li>
+    </ul>
+  </div>
+</div>
 
-    <!-- HERO (La portada) -->
-    <header class="hero">
-        <div class="hero-contenido">
-            <h1>Un espacio para el pensamiento y la creación</h1>
-            <p>Comparte arte, ciencia y filosofía. Sin ruido, sin algoritmos, sin miedo.</p>
-            <div class="hero-botones">
-                <a href="museo.html" class="boton-primario">Explorar el Museo</a>
-                <a href="talleres.html" class="boton-secundario">Unirse a un Taller</a>
-            </div>
-        </div>
-    </header>
+<div class="banner">
+  <div class="contenedor">
+    <h1>Un espacio para el pensamiento y la creación</h1>
+    <p>Comparte arte, ciencia y filosofía. Sin ruido, sin algoritmos, sin miedo.</p>
+    <a class="boton" href="museo.html">Explorar el Museo</a>
+    <a class="boton azul" href="talleres.html">Unirse a un Taller</a>
+  </div>
+</div>
 
-    <!-- CONTENIDO DESTACADO -->
-    <main class="contenedor" id="museo">
-        <div class="cabecera-seccion">
-            <h2>Explorar El Ágora</h2>
-            <p>Descubre las últimas contribuciones de la comunidad.</p>
-        </div>
+<div class="contenedor principal">
+  <h2>Explorar El Ágora</h2>
+  <p class="subtitulo">Descubre las últimas contribuciones de la comunidad.</p>
 
-        <div class="grid-tarjetas">
-            <article class="tarjeta">
-                <div class="imagen-tarjeta" style="background-image: url('https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');"></div>
-                <div class="contenido-tarjeta">
-                    <span class="etiqueta">Museo</span>
-                    <h3>Secretos de las pinturas</h3>
-                    <p>Un análisis profundo sobre los símbolos ocultos en las obras clásicas y contemporáneas.</p>
-                </div>
-            </article>
+  <div class="cajas">
+    <div class="caja">
+      <p class="tema">Museo</p>
+      <h3><a href="museo.html">Secretos de las pinturas</a></h3>
+      <p>Un análisis profundo sobre los símbolos ocultos en las obras clásicas y contemporáneas.</p>
+      <a class="mas" href="museo.html">Leer más &raquo;</a>
+    </div>
+    <div class="caja verde">
+      <p class="tema">Filosofía / Ciencia</p>
+      <h3><a href="lector.html">El valor de las sociedades</a></h3>
+      <p>Un tratado sobre la Neoilustración, la pérdida de comunidad y los retos de la Europa actual.</p>
+      <a class="mas" href="lector.html">Leer más &raquo;</a>
+    </div>
+    <div class="caja roja">
+      <p class="tema">Literatura</p>
+      <h3><a href="talleres.html">Poemas románticos del taller</a></h3>
+      <p>Una colección de versos, suspiros y desengaños creados por los miembros de nuestro taller.</p>
+      <a class="mas" href="talleres.html">Leer más &raquo;</a>
+    </div>
+  </div>
 
-            <article class="tarjeta">
-                <div class="imagen-tarjeta" style="background-image: url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');"></div>
-                <div class="contenido-tarjeta">
-                    <span class="etiqueta">Filosofía / Ciencia</span>
-                    <h3>El valor de las sociedades</h3>
-                    <p>Un tratado sobre la Neoilustración, la pérdida de comunidad y los retos de la Europa actual.</p>
-                </div>
-            </article>
+  <div class="foro">
+    <h2>Únete al Foro</h2>
+    <p>Debate, comparte y aprende. Un lugar para las mentes inquietas donde se respeta la inteligencia.</p>
+    <a class="boton" href="#">Entrar al Foro</a>
+  </div>
+</div>
 
-            <article class="tarjeta">
-                <div class="imagen-tarjeta" style="background-image: url('https://images.unsplash.com/photo-1455390582262-044cdead2702?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');"></div>
-                <div class="contenido-tarjeta">
-                    <span class="etiqueta">Literatura</span>
-                    <h3>Poemas románticos del taller</h3>
-                    <p>Una colección de versos, suspiros y desengaños creados por los miembros de nuestro taller.</p>
-                </div>
-            </article>
-        </div>
-    </main>
+<div class="pie">
+  <div class="contenedor">
+    <div class="columnas">
+      <div>
+        <h4>El Ágora</h4>
+        <p>Un proyecto de Neoilustración para publicar y leer pensamiento, arte y literatura.</p>
+      </div>
+      <div>
+        <h4>Leer</h4>
+        <ul>
+          <li><a href="lector.html">Artículos</a></li>
+          <li><a href="enciclopedia.html">Enciclopedia</a></li>
+          <li><a href="archivo.html">El Archivo</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Participar</h4>
+        <ul>
+          <li><a href="talleres.html">Talleres</a></li>
+          <li><a href="museo.html">Museo</a></li>
+          <li><a href="editor.html">Editor</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="derechos">
+      <p>&copy; 2026 El Ágora. Un proyecto de Neoilustración. Creado por Andrea De la Rosa.</p>
+      <p>Todas las obras, textos y ensayos publicados en esta plataforma están protegidos por derechos de autor. Prohibida su reproducción total o parcial sin el consentimiento expreso del autor.</p>
+    </div>
+  </div>
+</div>
 
-    <!-- SECCIÓN OSCURA -->
-    <section class="seccion-oscura" id="foro">
-        <div class="contenedor">
-            <div class="texto-oscuro">
-                <h2>Únete al Foro</h2>
-                <p>Debate, comparte y aprende. Un lugar para las mentes inquietas donde se respeta la inteligencia.</p>
-                <a href="#" class="boton-hero">Entrar al Foro</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- PIE DE PÁGINA -->
-    <footer class="pie">
-        <div class="contenedor">
-            <p>© 2026 El Ágora. Un proyecto de Neoilustración.</p>
-            <p>Creado por Andrea De la Rosa.</p>
-            <p class="aviso-legal">Todas las obras, textos y ensayos publicados en esta plataforma están protegidos por derechos de autor. Prohibida su reproducción total o parcial sin el consentimiento expreso del autor.</p>
-        </div>
-    </footer>
-
+<script>
+document.getElementById('boton-menu').onclick = function () {
+  document.getElementById('menu').classList.toggle('abierto');
+};
+</script>
 </body>
 </html>
