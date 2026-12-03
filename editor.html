@@ -1,85 +1,150 @@
-    <script type="module">
-    // ⚠️ ADVERTENCIA: Poner un token con permisos de escritura en el frontend es un riesgo de seguridad.
-    // Cualquiera que vea el código fuente de tu página podría robarlo y modificar tu repositorio.
-    // Es aceptable para un proyecto personal, pero no para una web pública con muchos usuarios.
-    const GITHUB_TOKEN = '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'; 
-    const REPO_OWNER = 'albertbermudez039-creator';
-    const REPO_NAME = 'el-agora';
-    const BRANCH = 'main'; // o 'master'
-    const CARPETA_ARTICULOS = 'articulos'; // La carpeta que creaste
+ <!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editor - El Ágora</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
 
-    const form = document.getElementById('form-editor');
-    const mensajeEstado = document.getElementById('mensaje-estado');
+    <!-- NAVEGACIÓN (La misma que en todas las páginas) -->
+    <nav class="navbar">
+        <div class="nav-contenedor">
+            <div class="logo-bloque">
+                <div class="logo-svg">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="40" height="40">
+                        <polygon points="50,10 10,35 90,35" fill="#d4af37" />
+                        <rect x="20" y="40" width="8" height="40" fill="#d4af37" />
+                        <rect x="46" y="40" width="8" height="40" fill="#d4af37" />
+                        <rect x="72" y="40" width="8" height="40" fill="#d4af37" />
+                        <rect x="10" y="85" width="80" height="8" fill="#d4af37" />
+                    </svg>
+                </div>
+                <span class="logo-texto">El Ágora</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="lector.html">Artículos</a></li>
+                <li><a href="talleres.html">Talleres</a></li>
+                <li><a href="museo.html">Museo</a></li>
+                <li><a href="enciclopedia.html">Enciclopedia</a></li>
+                <li><a href="archivo.html">El Archivo</a></li>
+                <li><a href="editor.html" style="color: white;">Editor</a></li>
+            </ul>
+        </div>
+    </nav>
 
-    form.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const boton = form.querySelector('button');
-        boton.textContent = "Guardando...";
-        boton.disabled = true;
-        mensajeEstado.style.display = 'block';
-        mensajeEstado.style.backgroundColor = '#fff3cd';
-        mensajeEstado.textContent = 'Preparando artículo...';
+    <!-- FORMULARIO DEL EDITOR -->
+    <main class="contenedor-editor">
+        <div class="panel-editor">
+            <h2>Editor de El Ágora</h2>
+            <p class="subtitulo-editor">Crea un nuevo artículo. Se guardará directamente en el repositorio.</p>
 
-        const titulo = document.getElementById('titulo').value;
-        const categoria = document.getElementById('categoria').value;
-        const contenido = document.getElementById('contenido').value;
+            <form class="formulario-editor" id="form-editor">
+                <label for="titulo">Título del artículo:</label>
+                <input type="text" id="titulo" placeholder="Ej: La epigenética del trauma" required>
 
-        // Creamos un nombre de archivo seguro a partir del título
-        const nombreArchivo = titulo.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') + '.md';
-        const rutaArchivo = `${CARPETA_ARTICULOS}/${nombreArchivo}`;
+                <label for="categoria">Categoría:</label>
+                <select id="categoria" style="padding: 12px; border: 1px solid #ccc; border-radius: 4px; font-family: 'Inter', sans-serif;">
+                    <option value="enciclopedia">Enciclopedia</option>
+                    <option value="museo">Museo</option>
+                    <option value="archivo">El Archivo</option>
+                </select>
 
-        // El contenido del archivo será un Markdown con los datos
-        const contenidoMarkdown = `# ${titulo}\n\n**Categoría:** ${categoria}\n\n${contenido}`;
-        
-        // GitHub requiere el contenido en Base64[reference:1]
-        const contenidoBase64 = btoa(unescape(encodeURIComponent(contenidoMarkdown)));
+                <label for="contenido">Contenido de texto:</label>
+                <textarea id="contenido" rows="10" placeholder="Escribe aquí tu tratado..." required></textarea>
 
-        try {
-            // 1. Comprobar si el archivo ya existe para obtener su 'sha' (necesario para actualizar)
-            let sha = null;
-            const checkResponse = await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${rutaArchivo}`, {
-                headers: { 'Authorization': `token ${GITHUB_TOKEN}` }
-            });
-            if (checkResponse.ok) {
-                const existingFile = await checkResponse.json();
-                sha = existingFile.sha;
+                <div id="mensaje-estado" style="display: none; padding: 10px; border-radius: 4px; margin-top: 10px; font-weight: bold;"></div>
+
+                <button type="submit" class="boton-primario" style="margin-top: 20px; width: 100%;">Publicar Artículo</button>
+            </form>
+        </div>
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="pie">
+        <div class="contenedor">
+            <p>© 2026 El Ágora. Un proyecto de Neoilustración.</p>
+        </div>
+    </footer>
+
+    <!-- LÓGICA DE GITHUB (Recuerda poner tu token) -->
+    <script>
+        // ⚠️ AQUÍ DEBES PONER TU TOKEN DE GITHUB OTRA VEZ
+        const GITHUB_TOKEN = 'TU_TOKEN_AQUI'; 
+        const REPO_OWNER = 'albertbermudez039-creator';
+        const REPO_NAME = 'el-agora';
+        const BRANCH = 'main'; 
+        const CARPETA_ARTICULOS = 'articulos'; 
+
+        const form = document.getElementById('form-editor');
+        const mensajeEstado = document.getElementById('mensaje-estado');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const boton = form.querySelector('button');
+            boton.textContent = "Guardando...";
+            boton.disabled = true;
+            mensajeEstado.style.display = 'block';
+            mensajeEstado.style.backgroundColor = '#fff3cd';
+            mensajeEstado.textContent = 'Preparando artículo...';
+
+            const titulo = document.getElementById('titulo').value;
+            const categoria = document.getElementById('categoria').value;
+            const contenido = document.getElementById('contenido').value;
+
+            const nombreArchivo = titulo.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') + '.md';
+            const rutaArchivo = `${CARPETA_ARTICULOS}/${nombreArchivo}`;
+            const contenidoMarkdown = `# ${titulo}\n\n**Categoría:** ${categoria}\n\n${contenido}`;
+            const contenidoBase64 = btoa(unescape(encodeURIComponent(contenidoMarkdown)));
+
+            try {
+                // Comprobar si el archivo existe para obtener el SHA
+                let sha = null;
+                const checkResponse = await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${rutaArchivo}`, {
+                    headers: { 'Authorization': `token ${GITHUB_TOKEN}` }
+                });
+                if (checkResponse.ok) {
+                    const existingFile = await checkResponse.json();
+                    sha = existingFile.sha;
+                }
+
+                // Guardar o actualizar el archivo
+                const response = await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${rutaArchivo}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Authorization': `token ${GITHUB_TOKEN}`,
+                        'Accept': 'application/vnd.github.v3+json',
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        message: `Nuevo artículo: ${titulo}`,
+                        content: contenidoBase64,
+                        branch: BRANCH,
+                        ...(sha && { sha: sha })
+                    })
+                });
+
+                if (response.ok) {
+                    mensajeEstado.style.backgroundColor = '#d4edda';
+                    mensajeEstado.style.color = '#155724';
+                    mensajeEstado.textContent = '¡Artículo publicado con éxito!';
+                    form.reset();
+                } else {
+                    const err = await response.json();
+                    throw new Error(err.message || 'Error al guardar');
+                }
+            } catch (error) {
+                mensajeEstado.style.backgroundColor = '#f8d7da';
+                mensajeEstado.style.color = '#721c24';
+                mensajeEstado.textContent = `Error: ${error.message}`;
+            } finally {
+                boton.textContent = "Publicar Artículo";
+                boton.disabled = false;
             }
-
-            // 2. Enviar la petición PUT para crear o actualizar el archivo[reference:2]
-            const response = await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${rutaArchivo}`, {
-                method: 'PUT',
-                headers: {
-                    'Authorization': `token ${GITHUB_TOKEN}`,
-                    'Accept': 'application/vnd.github.v3+json',
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify({
-                    message: `Nuevo artículo: ${titulo}`,
-                    content: contenidoBase64,
-                    branch: BRANCH,
-                    ...(sha && { sha: sha }) // Solo incluye 'sha' si el archivo ya existía[reference:3]
-                })
-            });
-
-            const result = await response.json();
-
-            if (response.ok) {
-                mensajeEstado.style.backgroundColor = '#d4edda';
-                mensajeEstado.style.color = '#155724';
-                mensajeEstado.textContent = '¡Artículo publicado con éxito en El Ágora!';
-                form.reset();
-            } else {
-                throw new Error(result.message || 'Error al guardar en GitHub');
-            }
-
-        } catch (error) {
-            console.error("Error detallado: ", error);
-            mensajeEstado.style.backgroundColor = '#f8d7da';
-            mensajeEstado.style.color = '#721c24';
-            mensajeEstado.textContent = `Error: ${error.message}`;
-        } finally {
-            boton.textContent = "Publicar Artículo";
-            boton.disabled = false;
-        }
-    });
-</script>
+        });
+    </script>
+</body>
+</html>
