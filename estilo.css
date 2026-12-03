@@ -1,0 +1,26 @@
+*{box-sizing:border-box}
+body{margin:0;font-family:'Open Sans',Helvetica,Arial,sans-serif;font-size:16px;line-height:1.6;color:#333;background:#f2f2f2}
+a{color:#2a6ebb;text-decoration:none}
+a:hover{text-decoration:underline}
+.contenedor{max-width:980px;margin:0 auto;padding:0 15px}
+.barra{background:#2c3e50;border-bottom:3px solid #2a6ebb}
+.barra .contenedor{display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:Georgia,serif;font-size:26px;font-weight:bold;color:#fff;padding:14px 0}
+.logo:hover{text-decoration:none}
+.menu{list-style:none;margin:0;padding:0;display:flex}
+.menu a{display:block;padding:20px 13px;color:#ecf0f1;font-size:14px;font-weight:600}
+.menu a:hover,.menu a.activo{background:#2a6ebb;color:#fff;text-decoration:none}
+.boton-menu{display:none;background:#2a6ebb;color:#fff;border:0;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer}
+.boton{display:inline-block;background:#27ae60;color:#fff;padding:10px 22px;font:inherit;font-weight:700;border:0;border-bottom:3px solid #1e8449;border-radius:3px;cursor:pointer}
+.boton:hover{background:#2ecc71;text-decoration:none}
+.boton.azul{background:#2a6ebb;border-bottom-color:#1f5799}
+.boton.gris{background:#7f8c8d;border-bottom-color:#626d6e}
+.pie{background:#2c3e50;color:#bdc3c7;padding:25px 0;font-size:13px;border-top:3px solid #2a6ebb;margin-top:30px}
+.pie p{margin:0 0 6px}
+@media (max-width:800px){
+  .boton-menu{display:block}
+  .barra .contenedor{flex-wrap:wrap}
+  .menu{display:none;width:100%;flex-direction:column}
+  .menu.abierto{display:flex}
+  .menu a{padding:12px 10px;border-top:1px solid #3d566e}
+}
