@@ -86,6 +86,7 @@ function lista(){
   else if(!f.length)h+='<p>No hay resultados para esa búsqueda.</p>';
   else{
     h+='<p>'+f.length+(f.length===1?' entrada.':' entradas.')+'</p>';
+    
     var l='';
     f.forEach(function(e){
       var i=e.titulo.charAt(0).toUpperCase();
