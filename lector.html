@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lector - El Ágora</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- NAVEGACIÓN -->
+    <nav class="navbar">
+        <div class="nav-contenedor">
+            <div class="logo-bloque">
+                <div class="logo-svg">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="40" height="40">
+                        <polygon points="50,10 10,35 90,35" fill="#d4af37" />
+                        <rect x="20" y="40" width="8" height="40" fill="#d4af37" />
+                        <rect x="46" y="40" width="8" height="40" fill="#d4af37" />
+                        <rect x="72" y="40" width="8" height="40" fill="#d4af37" />
+                        <rect x="10" y="85" width="80" height="8" fill="#d4af37" />
+                    </svg>
+                </div>
+                <span class="logo-texto">El Ágora</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="lector.html" style="color: white;">Artículos</a></li>
+                <li><a href="talleres.html">Talleres</a></li>
+                <li><a href="museo.html">Museo</a></li>
+                <li><a href="enciclopedia.html">Enciclopedia</a></li>
+                <li><a href="editor.html">Editor</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="contenedor">
+        <div class="cabecera-seccion">
+            <h2>Artículos de la Comunidad</h2>
+            <p>Textos creados por las mentes inquietas de El Ágora.</p>
+        </div>
+
+        <div id="lista-articulos" class="grid-articulos">
+            <p>Cargando artículos desde GitHub...</p>
+        </div>
+    </main>
+
+    <footer class="pie">
+        <div class="contenedor">
+            <p>© 2026 El Ágora. Un proyecto de Neoilustración.</p>
+        </div>
+    </footer>
+
+    <!-- LÓGICA PARA LEER DESDE GITHUB -->
+    <script>
+        const REPO_OWNER = 'albertbermudez039-creator';
+        const REPO_NAME = 'el-agora';
+        const CARPETA = 'articulos';
+
+        async function cargarArticulos() {
+            const contenedor = document.getElementById('lista-articulos');
+            try {
+                // Pedimos la lista de archivos a la API de GitHub
+                const respuesta = await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${CARPETA}`);
+                const archivos = await respuesta.json();
+
+                if (!archivos || archivos.length === 0) {
+                    contenedor.innerHTML = '<p>Aún no hay artículos publicados. ¡Sé el primero en usar el Editor!</p>';
+                    return;
+                }
+
+                contenedor.innerHTML = ''; // Limpiamos el "Cargando..."
+
+                // Recorremos cada archivo
+                for (const archivo of archivos) {
+                    if (archivo.name.endsWith('.md')) {
+                        // Descargamos el contenido del archivo
+                        const resContenido = await fetch(archivo.download_url);
+                        const texto = await resContenido.text();
+                        
+                        // Creamos una tarjeta para el artículo
+                        const tarjeta = document.createElement('div');
+                        tarjeta.className = 'tarjeta-articulo';
+                        tarjeta.innerHTML = `
+                            <h3>${archivo.name.replace('.md', '').replace(/-/g, ' ').toUpperCase()}</h3>
+                            <pre>${texto}</pre>
+                        `;
+                        contenedor.appendChild(tarjeta);
+                    }
+                }
+            } catch (error) {
+                console.error(error);
+                contenedor.innerHTML = '<p>Error al cargar los artículos.</p>';
+            }
+        }
+
+        cargarArticulos();
+    </script>
+</body>
+</html>
