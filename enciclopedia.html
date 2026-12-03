@@ -1,92 +1,121 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>El valor de las sociedades - El Ágora</title>
-    <!-- Aquí está el enlace al CSS -->
-    <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Linux+Libertine:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enciclopedia - El Ágora</title>
+<link href="https://fonts.googleapis.com/css?family=Open+Sans:400,600,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+<style>
+.wiki{display:flex;gap:20px;margin-top:25px;align-items:flex-start}
+.lateral{width:230px;flex-shrink:0;background:#fff;border:1px solid #ddd;padding:15px;font-size:14px}
+.lateral input{width:100%;padding:8px;border:1px solid #bbb;margin-bottom:12px;font:inherit}
+.lateral h4{font-family:Georgia,serif;margin:12px 0 6px;color:#2c3e50}
+.lateral ul{list-style:none;margin:0 0 15px;padding:0}
+.lateral li{margin-bottom:4px}
+.articulo{flex:1;min-width:0;background:#fff;border:1px solid #ddd;padding:22px 30px 30px}
+.articulo h1{font-family:Georgia,serif;font-size:32px;font-weight:normal;color:#222;margin:4px 0 12px;border-bottom:1px solid #aaa;padding-bottom:6px}
+.articulo h2{font-family:Georgia,serif;font-size:23px;font-weight:normal;border-bottom:1px solid #ccc;margin:28px 0 10px;color:#222}
+.articulo h3{font-size:18px;margin:20px 0 6px}
+.ruta{font-size:13px;color:#777;margin:0}
+.resumen{font-style:italic;color:#555}
+.aviso{background:#fcf8e3;border:1px solid #e6dba5;padding:8px 12px;font-size:14px}
+.indice{display:inline-block;border:1px solid #ccc;background:#f9f9f9;padding:10px 20px;font-size:14px;margin:8px 0 5px}
+.indice strong{display:block;text-align:center;margin-bottom:4px}
+.indice ol{margin:0;padding-left:20px}
+.articulo blockquote{margin:15px 0;padding:6px 18px;border-left:4px solid #ccc;color:#555}
+.letra{font-family:Georgia,serif;font-size:22px;border-bottom:1px solid #ccc;margin:22px 0 8px}
+@media (max-width:800px){.wiki{flex-direction:column}.lateral{width:100%}.articulo{padding:18px}}
+</style>
 </head>
 <body>
+<div class="barra"><div class="contenedor">
+  <a class="logo" href="index.html">El Ágora</a>
+  <button class="boton-menu" id="bm">Menú</button>
+  <ul class="menu" id="menu">
+    <li><a href="index.html">Inicio</a></li>
+    <li><a href="lector.html">Artículos</a></li>
+    <li><a href="talleres.html">Talleres</a></li>
+    <li><a href="museo.html">Museo</a></li>
+    <li><a class="activo" href="enciclopedia.html">Enciclopedia</a></li>
+    <li><a href="archivo.html">El Archivo</a></li>
+    <li><a href="editor.html">Editor</a></li>
+  </ul>
+</div></div>
 
-    <!-- NAVEGACIÓN -->
-    <nav class="navbar">
-        <div class="nav-contenedor">
-            <div class="logo-bloque">
-                <div class="logo-svg">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="40" height="40">
-                        <polygon points="50,10 10,35 90,35" fill="#d4af37" />
-                        <rect x="20" y="40" width="8" height="40" fill="#d4af37" />
-                        <rect x="46" y="40" width="8" height="40" fill="#d4af37" />
-                        <rect x="72" y="40" width="8" height="40" fill="#d4af37" />
-                        <rect x="10" y="85" width="80" height="8" fill="#d4af37" />
-                    </svg>
-                </div>
-                <span class="logo-texto">El Ágora</span>
-            </div>
-            <ul class="nav-links">
-                <li><a href="index.html">Inicio</a></li>
-                <li><a href="talleres.html">Talleres</a></li>
-                <li><a href="museo.html">Museo</a></li>
-                <li><a href="enciclopedia.html" style="color: white;">Enciclopedia</a></li>
-            </ul>
-            <div class="nav-acciones">
-                <a href="#" class="btn-login">Iniciar Sesión</a>
-                <a href="#" class="btn-registro">Registrarse</a>
-            </div>
-        </div>
-    </nav>
+<div class="contenedor wiki">
+  <aside class="lateral">
+    <input id="buscar" type="search" placeholder="Buscar en la enciclopedia">
+    <h4>Categorías</h4>
+    <ul id="cats"></ul>
+    <a class="boton azul" href="editor.html">Escribir una entrada</a>
+  </aside>
+  <main class="articulo" id="vista"></main>
+</div>
 
-    <!-- CONTENIDO ESTILO WIKIPEDIA -->
-    <div class="wiki-layout">
-        <main class="wiki-main">
-            <h1 class="wiki-titulo">El valor de las sociedades</h1>
-            <p class="wiki-subtitulo">De "El Ágora", la enciclopedia neoilustrada.</p>
-            <hr class="wiki-separador">
+<div class="pie"><div class="contenedor">
+  <p>&copy; 2026 El Ágora. Un proyecto de Neoilustración.</p>
+  <p>Todas las obras, textos y ensayos publicados en esta plataforma están protegidos por derechos de autor. Prohibida su reproducción total o parcial sin el consentimiento expreso del autor.</p>
+</div></div>
 
-            <p class="wiki-intro"><strong>El valor de las sociedades</strong> es un tratado filosófico-científico escrito por Andrea De la Rosa. En él se analiza la crisis de la modernidad europea, la pérdida de comunidad y la necesidad de una nueva Ilustración (la Neoilustración) basada en la ciencia y el arte.</p>
+<script src="entradas.js"></script>
+<script>
+document.getElementById('bm').onclick=function(){document.getElementById('menu').classList.toggle('abierto')};
+var borr=[];
+try{borr=JSON.parse(localStorage.getItem('agora_borradores')||'[]')}catch(e){}
+borr.forEach(function(e){e.borrador=true});
+var todas=ENTRADAS.concat(borr).sort(function(a,b){return a.titulo.localeCompare(b.titulo,'es')});
+var vista=document.getElementById('vista'),buscar=document.getElementById('buscar');
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function norm(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
 
-            <h2>La Neoilustración</h2>
-            <p>No podemos repetir la Ilustración del siglo XVIII; el mundo ha cambiado demasiado. La <strong>Neoilustración</strong> se define como el uso del conocimiento científico y la sensibilidad artística para combatir la cultura del miedo y la tontería viral.</p>
-            <p>El neoilustrado no es un erudito encerrado en una torre. Es un reformista que piensa por sí mismo, que no acepta órdenes irracionales y que entiende que el conocimiento es autotélico: se busca por el placer de saber, no como una mercancía.</p>
+var cats=[];
+todas.forEach(function(e){if(e.categoria&&cats.indexOf(e.categoria)<0)cats.push(e.categoria)});
+var ul=document.getElementById('cats');
+cats.forEach(function(c){
+  var li=document.createElement('li'),a=document.createElement('a');
+  a.href='#';a.textContent=c;
+  a.onclick=function(ev){ev.preventDefault();buscar.value=c;location.hash='';lista()};
+  li.appendChild(a);ul.appendChild(li);
+});
 
-            <h2>Problemas de Europa</h2>
-            <p>Europa sufre de un individualismo extremo. La falta de comunidad y la desconfianza hacia el otro nos han encerrado en bunkers de hormigón. El sistema premia lo simple (los memes, el ruido) y castiga lo complejo (el arte, la filosofía). Hemos perdido los <em>terceros lugares</em> donde las mentes se encontraban para debatir sin miedo.</p>
-        </main>
+function lista(){
+  var q=norm(buscar.value),h='<h1>Enciclopedia de El Ágora</h1>';
+  var f=todas.filter(function(e){return norm(e.titulo+' '+(e.categoria||'')+' '+(e.resumen||'')).indexOf(q)>=0});
+  if(!todas.length)h+='<p>Todavía no hay entradas. <a href="editor.html">Escribe la primera</a>.</p>';
+  else if(!f.length)h+='<p>No hay resultados para esa búsqueda.</p>';
+  else{
+    h+='<p>'+f.length+' entradas.</p>';
+    var l='';
+    f.forEach(function(e){
+      var i=e.titulo.charAt(0).toUpperCase();
+      if(i!==l){h+='<div class="letra">'+esc(i)+'</div>';l=i}
+      h+='<p style="margin:4px 0"><a href="#'+encodeURIComponent(e.titulo)+'">'+esc(e.titulo)+'</a>'+(e.resumen?' &ndash; '+esc(e.resumen):'')+'</p>';
+    });
+  }
+  vista.innerHTML=h;
+}
 
-        <aside class="wiki-sidebar-derecha">
-            <div class="wiki-caja">
-                <h3>Datos rápidos</h3>
-                <ul class="wiki-lista">
-                    <li><strong>Autor:</strong> Andrea De la Rosa</li>
-                    <li><strong>Género:</strong> Ensayo filosófico</li>
-                    <li><strong>Tema:</strong> Sociología, Epigenética, Arte</li>
-                    <li><strong>Año:</strong> 2026</li>
-                    <li><strong>Idioma:</strong> Español</li>
-                </ul>
-            </div>
-
-            <div class="wiki-caja">
-                <h3>Índice del tratado</h3>
-                <ul class="wiki-lista-enlaces">
-                    <li><a href="#">1. Introducción</a></li>
-                    <li><a href="#">2. La Neoilustración</a></li>
-                    <li><a href="#">3. Problemas de Europa</a></li>
-                    <li><a href="#">4. Epigenética del Trauma</a></li>
-                    <li><a href="#">5. Definir lo Bueno</a></li>
-                </ul>
-            </div>
-        </aside>
-    </div>
-
-    <!-- PIE DE PÁGINA -->
-    <footer class="pie">
-        <div class="contenedor">
-            <p>© 2026 El Ágora. Un proyecto de Neoilustración. Creado por Andrea De la Rosa.</p>
-            <p class="aviso-legal">Todas las obras, textos y ensayos publicados en esta plataforma están protegidos por derechos de autor. Prohibida su reproducción total o parcial sin el consentimiento expreso del autor.</p>
-        </div>
-    </footer>
-
+function mostrar(){
+  var t=decodeURIComponent(location.hash.slice(1));
+  var e=todas.filter(function(x){return x.titulo===t})[0];
+  if(!e){lista();return}
+  vista.innerHTML='<p class="ruta"><a href="#">Enciclopedia</a> &raquo; '+esc(e.categoria||'Sin categoría')+'</p>'
+    +'<h1>'+esc(e.titulo)+'</h1>'
+    +(e.borrador?'<p class="aviso">Borrador: solo se ve en este navegador hasta que lo publiques en entradas.js.</p>':'')
+    +(e.resumen?'<p class="resumen">'+esc(e.resumen)+'</p>':'')
+    +'<div id="ind"></div><div id="cont">'+e.contenido+'</div>';
+  var hs=document.querySelectorAll('#cont h2');
+  if(hs.length>1){
+    var o='<div class="indice"><strong>Contenido</strong><ol>';
+    for(var i=0;i<hs.length;i++){hs[i].id='s'+i;o+='<li><a href="#s'+i+'" onclick="document.getElementById(\'s'+i+'\').scrollIntoView();return false">'+esc(hs[i].textContent)+'</a></li>'}
+    document.getElementById('ind').innerHTML=o+'</ol></div>';
+  }
+  window.scrollTo(0,0);
+}
+buscar.oninput=function(){if(location.hash.length>1)location.hash='';lista()};
+window.onhashchange=mostrar;
+mostrar();
+</script>
 </body>
 </html>
