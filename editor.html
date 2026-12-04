@@ -10,7 +10,10 @@
 .editor{background:#fff;border:1px solid #ddd;margin-top:25px;padding:20px 25px 25px}
 .editor h2{font-family:Georgia,serif;margin:0 0 15px;color:#2c3e50}
 .editor label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
-.editor input[type=text],.editor select{width:100%;padding:9px;border:1px solid #bbb;font:inherit}
+.editor input[type=text],.editor input[type=password],.editor select{width:100%;padding:9px;border:1px solid #bbb;font:inherit}
+.conexion{background:#f6f8fa;border:1px solid #ddd;padding:10px 14px;margin-bottom:8px;font-size:14px}
+.conexion button{margin-top:8px}
+.boton.rojo{background:#c0392b;border-bottom-color:#922b21}
 .herr{background:#ecf0f1;border:1px solid #bbb;border-bottom:0;margin-top:16px;padding:6px;display:flex;flex-wrap:wrap;gap:5px}
 .herr button{background:#fff;border:1px solid #bbb;border-radius:3px;padding:6px 11px;font:inherit;font-size:14px;cursor:pointer}
 .herr button:hover{background:#2a6ebb;color:#fff;border-color:#2a6ebb}
@@ -19,8 +22,7 @@
 #texto h2{font-family:Georgia,serif;font-weight:normal;border-bottom:1px solid #ccc}
 #texto blockquote{margin:12px 0;padding:4px 16px;border-left:4px solid #ccc;color:#555}
 .acc{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px}
-#msg{margin:14px 0 0;font-size:15px}
-#codigo{width:100%;height:170px;margin-top:10px;font:13px monospace;display:none}
+#msg{margin:14px 0 0;font-size:15px;font-weight:600}
 </style>
 </head>
 <body>
@@ -41,8 +43,9 @@
 <div class="contenedor">
  <div class="editor">
   <h2>Editor de entradas</h2>
-  <label for="abrir">Abrir un borrador</label>
-  <select id="abrir"><option value="">Nueva entrada</option></select>
+  <div class="conexion" id="conexion"></div>
+  <label for="abrir">Abrir una entrada</label>
+  <select id="abrir"></select>
   <label for="titulo">Título</label>
   <input type="text" id="titulo">
   <label for="categoria">Categoría</label>
@@ -65,12 +68,12 @@
   <div id="texto" contenteditable="true"></div>
 
   <div class="acc">
+    <button class="boton" id="publicar">Publicar</button>
     <button class="boton azul" id="guardar">Guardar borrador</button>
-    <button class="boton" id="codigoBtn">Obtener código para publicar</button>
+    <button class="boton rojo" id="eliminar">Eliminar publicada</button>
     <button class="boton gris" id="nuevo">Vaciar</button>
   </div>
   <p id="msg"></p>
-  <textarea id="codigo" readonly></textarea>
  </div>
 </div>
 
@@ -78,11 +81,62 @@
   <p>&copy; 2026 El Ágora. Un proyecto de Neoilustración.</p>
 </div></div>
 
+<script src="entradas.js"></script>
 <script>
 document.getElementById('bm').onclick=function(){document.getElementById('menu').classList.toggle('abierto')};
 var $=function(i){return document.getElementById(i)};
-var texto=$('texto'),msg=$('msg');
+var texto=$('texto');
+var OWNER='albertbermudez039-creator',REPO='el-agora';
+var API='https://api.github.com/repos/'+OWNER+'/'+REPO+'/contents/entradas.js';
+var pub=(typeof ENTRADAS!=='undefined')?ENTRADAS.slice():[];
 
+function m(t){$('msg').textContent=t}
+function token(){return localStorage.getItem('agora_token')||''}
+function cab(){return {'Authorization':'Bearer '+token(),'Accept':'application/vnd.github+json'}}
+function aTexto(b){return decodeURIComponent(escape(atob(b.replace(/\s/g,''))))}
+function aB64(s){return btoa(unescape(encodeURIComponent(s)))}
+
+/* Conexión con GitHub */
+function conexion(){
+  var c=$('conexion');
+  if(token()){
+    c.innerHTML='Conectado con GitHub. <br><button class="boton gris" id="quitar">Quitar token</button>';
+    $('quitar').onclick=function(){localStorage.removeItem('agora_token');conexion()};
+  }else{
+    c.innerHTML='<label for="tk" style="margin-top:0">Token de GitHub (solo se guarda en este navegador)</label><input type="password" id="tk" placeholder="github_pat_..."><button class="boton azul" id="gtk">Guardar token</button>';
+    $('gtk').onclick=function(){
+      var v=$('tk').value.trim();
+      if(v){localStorage.setItem('agora_token',v);conexion();m('Token guardado.')}
+    };
+  }
+}
+
+/* Leer y escribir entradas.js en GitHub */
+function leerRepo(){
+  return fetch(API,{headers:cab(),cache:'no-store'}).then(function(r){
+    if(r.status===401)throw new Error('GitHub no acepta el token (bad credentials). Crea uno nuevo y guárdalo otra vez.');
+    if(r.status===404)throw new Error('No encuentro entradas.js. Revisa que el token tenga acceso al repositorio.');
+    if(!r.ok)throw new Error('Error de GitHub ('+r.status+').');
+    return r.json();
+  }).then(function(j){
+    var t=aTexto(j.content),cuerpo=t.slice(t.indexOf('['),t.lastIndexOf(']')+1),lista;
+    try{lista=JSON.parse(cuerpo)}
+    catch(e){try{lista=JSON.parse(cuerpo.replace(/,(\s*[\]}])/g,'$1'))}
+    catch(e2){throw new Error('entradas.js tiene un formato que no entiendo. Debe ser una lista [ ] de entradas.')}}
+    return {lista:lista,sha:j.sha};
+  });
+}
+function escribirRepo(lista,sha,mensaje){
+  var cuerpo=JSON.stringify({message:mensaje,content:aB64('var ENTRADAS = '+JSON.stringify(lista,null,1)+';\n'),sha:sha});
+  return fetch(API,{method:'PUT',headers:Object.assign({'Content-Type':'application/json'},cab()),body:cuerpo}).then(function(r){
+    if(r.status===401)throw new Error('GitHub no acepta el token (bad credentials).');
+    if(r.status===403||r.status===404)throw new Error('El token no tiene permiso de escritura. Necesita Contents: Read and write en este repositorio.');
+    if(r.status===409)throw new Error('entradas.js cambió mientras tanto. Vuelve a pulsar el botón.');
+    if(!r.ok)throw new Error('Error de GitHub ('+r.status+').');
+  });
+}
+
+/* Editor */
 $('herr').onmousedown=function(e){e.preventDefault()};
 $('herr').onclick=function(e){
   var b=e.target.closest('button');if(!b)return;
@@ -96,38 +150,66 @@ texto.addEventListener('paste',function(e){
   e.preventDefault();
   document.execCommand('insertText',false,(e.clipboardData||window.clipboardData).getData('text'));
 });
-
-function leer(){try{return JSON.parse(localStorage.getItem('agora_borradores')||'[]')}catch(e){return[]}}
-function datos(){return{titulo:$('titulo').value.trim(),categoria:$('categoria').value.trim(),resumen:$('resumen').value.trim(),contenido:texto.innerHTML}}
+function borradores(){try{return JSON.parse(localStorage.getItem('agora_borradores')||'[]')}catch(e){return[]}}
+function datos(){return {titulo:$('titulo').value.trim(),categoria:$('categoria').value.trim(),resumen:$('resumen').value.trim(),contenido:texto.innerHTML}}
 function refrescar(){
-  var s=$('abrir');s.length=1;
-  leer().forEach(function(b){var o=document.createElement('option');o.textContent=b.titulo;o.value=b.titulo;s.appendChild(o)});
+  var s=$('abrir'),h='<option value="">Nueva entrada</option>';
+  if(pub.length){h+='<optgroup label="Publicadas">';pub.forEach(function(e,i){h+='<option value="p'+i+'"></option>'});h+='</optgroup>'}
+  var b=borradores();
+  if(b.length){h+='<optgroup label="Borradores">';b.forEach(function(e,i){h+='<option value="b'+i+'"></option>'});h+='</optgroup>'}
+  s.innerHTML=h;
+  pub.forEach(function(e,i){s.querySelector('[value=p'+i+']').textContent=e.titulo});
+  b.forEach(function(e,i){s.querySelector('[value=b'+i+']').textContent=e.titulo});
 }
 $('abrir').onchange=function(){
-  var b=leer().filter(function(x){return x.titulo===$('abrir').value})[0];
-  $('titulo').value=b?b.titulo:'';$('categoria').value=b?b.categoria:'';
-  $('resumen').value=b?b.resumen:'';texto.innerHTML=b?b.contenido:'';
+  var v=$('abrir').value,e=v?(v[0]==='p'?pub:borradores())[+v.slice(1)]:null;
+  $('titulo').value=e?e.titulo:'';$('categoria').value=e?e.categoria:'';
+  $('resumen').value=e?e.resumen:'';texto.innerHTML=e?e.contenido:'';
+};
+function vacio(d){if(!d.titulo||!texto.textContent.trim()){m('Falta el título o el texto.');return true}}
+
+$('publicar').onclick=function(){
+  var d=datos();
+  if(!token()){m('Primero guarda tu token de GitHub (arriba).');return}
+  if(vacio(d))return;
+  m('Publicando...');
+  leerRepo().then(function(r){
+    var i=r.lista.findIndex(function(x){return x.titulo===d.titulo});
+    if(i>=0)r.lista[i]=d;else r.lista.push(d);
+    pub=r.lista;
+    return escribirRepo(r.lista,r.sha,'Entrada: '+d.titulo);
+  }).then(function(){
+    refrescar();
+    m('Publicada. En uno o dos minutos aparecerá en la enciclopedia (recarga con Ctrl+F5).');
+  }).catch(function(e){m(e.message)});
+};
+$('eliminar').onclick=function(){
+  var t=$('titulo').value.trim();
+  if(!token()){m('Primero guarda tu token de GitHub (arriba).');return}
+  if(!t){m('Abre o escribe el título de la entrada que quieres eliminar.');return}
+  if(!confirm('¿Eliminar "'+t+'" de la enciclopedia? No se puede deshacer.'))return;
+  m('Eliminando...');
+  leerRepo().then(function(r){
+    var n=r.lista.filter(function(x){return x.titulo!==t});
+    if(n.length===r.lista.length)throw new Error('Esa entrada no está publicada.');
+    pub=n;
+    return escribirRepo(n,r.sha,'Eliminar: '+t);
+  }).then(function(){
+    refrescar();
+    m('Eliminada. En uno o dos minutos desaparecerá de la enciclopedia.');
+  }).catch(function(e){m(e.message)});
 };
 $('guardar').onclick=function(){
   var d=datos();
-  if(!d.titulo){msg.textContent='Escribe un título para guardar el borrador.';return}
-  var l=leer().filter(function(x){return x.titulo!==d.titulo});
+  if(vacio(d))return;
+  var l=borradores().filter(function(x){return x.titulo!==d.titulo});
   l.push(d);localStorage.setItem('agora_borradores',JSON.stringify(l));
-  refrescar();$('abrir').value=d.titulo;
-  msg.innerHTML='Borrador guardado en este navegador. Ya puedes verlo en la <a href="enciclopedia.html">enciclopedia</a>.';
-};
-$('codigoBtn').onclick=function(){
-  var d=datos();
-  if(!d.titulo||!d.contenido){msg.textContent='Falta el título o el texto.';return}
-  var c=$('codigo');c.style.display='block';c.value=JSON.stringify(d,null,1)+',';c.select();
-  try{document.execCommand('copy')}catch(e){}
-  msg.innerHTML='Código copiado. Para publicarlo: abre <b>entradas.js</b> en GitHub, pégalo dentro de los corchetes <b>[ ]</b> (si ya hay entradas, antes de la primera) y pulsa Commit changes.';
+  refrescar();m('Borrador guardado en este navegador.');
 };
 $('nuevo').onclick=function(){
-  if(confirm('¿Vaciar el editor? Lo no guardado se perderá.')){$('abrir').value='';$('abrir').onchange()}
+  if(confirm('¿Vaciar el editor? Lo no guardado se perderá.')){$('abrir').value='';$('abrir').onchange();m('')}
 };
-refrescar();
+conexion();refrescar();
 </script>
 </body>
 </html>
-
