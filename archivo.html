@@ -70,6 +70,7 @@
       #obras-comunidad .obra-info a{display:inline-block;margin-top:8px}
     </style>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
     <script>
       const archivoDb = supabase.createClient(
         "https://fuounmhcefcihedcyfrm.supabase.co",
@@ -107,7 +108,7 @@
             }else{
               const symbol=document.createElement("span");symbol.className="tipo-archivo";symbol.textContent="✍";cover.appendChild(symbol);
               if(obra.texto){
-                const excerpt=document.createElement("p");excerpt.textContent=obra.texto.length>180?obra.texto.slice(0,180)+"…":obra.texto;info.appendChild(excerpt);
+                const excerpt=document.createElement("p");const plain=document.createElement("div");plain.innerHTML=DOMPurify.sanitize(obra.texto,{USE_PROFILES:{html:true}});const summary=(plain.textContent||"").trim();excerpt.textContent=summary.length>180?summary.slice(0,180)+"…":summary;info.appendChild(excerpt);
               }
             }
             card.appendChild(cover);card.appendChild(info);grid.appendChild(card);
