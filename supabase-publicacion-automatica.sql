@@ -43,6 +43,7 @@ for delete to authenticated using (auth.uid() = user_id);
 
 grant select on public.obras to anon, authenticated;
 grant insert, update, delete on public.obras to authenticated;
+grant insert on public.obras to anon;
 
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values ('obras', 'obras', true, 10485760, array[
