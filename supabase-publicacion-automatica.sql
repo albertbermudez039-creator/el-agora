@@ -16,6 +16,7 @@ create table if not exists public.obras (
 );
 
 alter table public.obras add column if not exists user_id uuid references auth.users(id) on delete cascade;
+alter table public.obras alter column user_id drop not null;
 alter table public.obras add column if not exists publicado boolean not null default true;
 alter table public.obras add column if not exists created_at timestamptz not null default now();
 alter table public.obras add column if not exists archivo_path text;
@@ -67,3 +68,16 @@ create policy "Borrar archivos propios" on storage.objects
 for delete to authenticated using (
   bucket_id = 'obras' and (storage.foldername(name))[1] = auth.uid()::text
 );
+
+-- Publicación anónima: no requiere cuenta ni correo.
+drop policy if exists "Publicar obra propia" on public.obras;
+drop policy if exists "Publicación pública sin cuenta" on public.obras;
+create policy "Publicación pública sin cuenta" on public.obras
+for insert to anon, authenticated
+with check (user_id is null and publicado = true);
+
+drop policy if exists "Subir archivos en carpeta propia" on storage.objects;
+drop policy if exists "Subida pública sin cuenta" on storage.objects;
+create policy "Subida pública sin cuenta" on storage.objects
+for insert to anon, authenticated
+with check (bucket_id = 'obras' and (storage.foldername(name))[1] = 'public');
