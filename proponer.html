@@ -247,11 +247,20 @@ a:hover{text-decoration:underline}
     </div>
 
     <div class="acciones">
-      <button class="boton" type="submit" id="enviar">Enviar propuesta</button>
-      <p id="estado" role="status"></p>
-    </div>
-  </form>
+  <button class="boton" type="submit" id="enviar">
+    Enviar propuesta
+  </button>
+  <p id="estado" role="status"></p>
 </div>
+      .acciones {
+  display: block !important;
+  margin-top: 28px;
+}
+
+.acciones button {
+  display: inline-block !important;
+  visibility: visible !important;
+}
 
 <div class="pie">
   <div class="contenedor">
