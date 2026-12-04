@@ -35,7 +35,7 @@ a:hover{text-decoration:underline}
 .principal{padding:40px 15px 20px}
 h2{font-family:Georgia,'Times New Roman',serif;font-size:28px;color:#2c3e50;margin:0 0 6px;padding-bottom:10px;border-bottom:1px solid #ddd}
 .subtitulo{color:#777;margin:10px 0 28px}
-.cajas{display:flex;gap:20px}
+.cajas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .caja{flex:1;background:#fff;border:1px solid #ddd;border-top:4px solid #2a6ebb;padding:20px;display:flex;flex-direction:column}
 .caja.verde{border-top-color:#27ae60}
 .caja.roja{border-top-color:#c0392b}
@@ -68,7 +68,7 @@ h2{font-family:Georgia,'Times New Roman',serif;font-size:28px;color:#2c3e50;marg
   .menu.abierto{display:flex}
   .menu a{padding:12px 10px;border-top:1px solid #3d566e}
   .banner h1{font-size:30px}
-  .cajas,.columnas{flex-direction:column}
+  .cajas{grid-template-columns:1fr}\n  .columnas{flex-direction:column}
   .boton.azul{margin:10px 0 0}
 }
 </style>
@@ -122,6 +122,12 @@ h2{font-family:Georgia,'Times New Roman',serif;font-size:28px;color:#2c3e50;marg
       <h3><a href="talleres.html">Poemas románticos del taller</a></h3>
       <p>Una colección de versos, suspiros y desengaños creados por los miembros de nuestro taller.</p>
       <a class="mas" href="talleres.html">Leer más &raquo;</a>
+    </div>
+    <div class="caja">
+      <p class="tema">Biblioteca abierta</p>
+      <h3><a href="archivo.html">El Archivo</a></h3>
+      <p>Lee y comparte poemas en verso, relatos, novelas, ensayos, tesis y otras obras de la comunidad.</p>
+      <a class="mas" href="archivo.html">Entrar en El Archivo &raquo;</a>
     </div>
   </div>
 
