@@ -39,7 +39,7 @@ button.link{background:none;color:var(--accent);padding:0;margin:0;text-decorati
 <main>
   <a href="index.html">Volver a El Ágora</a>
   <h1>Subir una obra</h1>
-  <p class="lead">Poemas, relatos, novelas, ensayos y tesis. Tu obra se publica después de una revisión.</p>
+  <p class="lead">Poemas, relatos, novelas, ensayos y tesis. Tu obra aparecerá publicada automáticamente en El Archivo.</p>
 
   <section id="aviso" class="card oculto"></section>
 
@@ -85,12 +85,12 @@ button.link{background:none;color:var(--accent);padding:0;margin:0;text-decorati
       </div>
       <div id="bloqueArchivo" class="oculto">
         <label for="archivo">Archivo</label>
-        <input type="file" id="archivo" accept=".pdf,.txt,.jpg,.jpeg,.png,application/pdf,text/plain,image/jpeg,image/png">
-        <p class="hint">PDF, TXT, JPG o PNG. Máximo 5 MB.</p>
+        <input type="file" id="archivo" accept=".pdf,.txt,.md,.doc,.docx,.rtf,.jpg,.jpeg,.png,.webp,application/pdf,text/plain,text/markdown,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/rtf,text/rtf,image/jpeg,image/png,image/webp">
+        <p class="hint">PDF, imágenes JPG/PNG/WEBP y documentos TXT, MD, DOC, DOCX o RTF. Máximo 10 MB.</p>
       </div>
 
       <p class="hint" style="margin-top:1.2em">Al enviar confirmas que eres autor o autora de la obra. Conservas todos sus derechos, y El Ágora puede retirar contenido ilegal o que infrinja derechos de terceros.</p>
-      <button type="submit" id="enviar">Enviar para revisión</button>
+      <button type="submit" id="enviar">Publicar obra</button>
       <p id="msgObra" class="msg" role="status"></p>
     </form>
   </section>
@@ -106,8 +106,8 @@ const SUPABASE_ANON_KEY = "sb_publishable_UTg5R1cbof_dtn9YRrYPzg_5EJ9u2LA";
 const $ = id => document.getElementById(id);
 const show = (id, on) => $(id).classList.toggle("oculto", !on);
 const say = (id, text, kind) => { const e = $(id); e.textContent = text; e.className = "msg " + (kind || ""); };
-const TIPOS = ["application/pdf", "text/plain", "image/jpeg", "image/png"];
-const MAX = 5 * 1024 * 1024;
+const TIPOS = ["application/pdf", "text/plain", "text/markdown", "application/msword", "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "application/rtf", "text/rtf", "image/jpeg", "image/png", "image/webp"];
+const MAX = 10 * 1024 * 1024;
 
 if (SUPABASE_URL.startsWith("PEGA") || SUPABASE_ANON_KEY.startsWith("PEGA")) {
   $("aviso").innerHTML = "<strong>Falta configurar Supabase.</strong> Abre <code>subir.html</code> y pega tu URL y tu clave anon en la parte de arriba del script.";
@@ -150,8 +150,8 @@ if (SUPABASE_URL.startsWith("PEGA") || SUPABASE_ANON_KEY.startsWith("PEGA")) {
     if (modo === "texto" && !texto) return say("msgObra", "Escribe el texto de tu obra.", "err");
     if (modo === "archivo") {
       if (!file) return say("msgObra", "Elige un archivo.", "err");
-      if (!TIPOS.includes(file.type)) return say("msgObra", "Formato no permitido. Usa PDF, TXT, JPG o PNG.", "err");
-      if (file.size > MAX) return say("msgObra", "El archivo supera los 5 MB.", "err");
+      if (!TIPOS.includes(file.type)) return say("msgObra", "Formato no permitido. Usa PDF, imágenes o documentos de texto admitidos.", "err");
+      if (file.size > MAX) return say("msgObra", "El archivo supera los 10 MB.", "err");
     }
 
     $("enviar").disabled = true;
@@ -170,7 +170,9 @@ if (SUPABASE_URL.startsWith("PEGA") || SUPABASE_ANON_KEY.startsWith("PEGA")) {
         autoria: $("autoria").value.trim(),
         tipo: $("tipo").value,
         texto: modo === "texto" ? texto : null,
-        archivo_path: path
+        archivo_path: path,
+        user_id: user.id,
+        publicado: true
       });
       if (error) {
         if (path) await sb.storage.from("obras").remove([path]);
@@ -178,7 +180,7 @@ if (SUPABASE_URL.startsWith("PEGA") || SUPABASE_ANON_KEY.startsWith("PEGA")) {
       }
       $("formObra").reset();
       show("bloqueTexto", true); show("bloqueArchivo", false);
-      say("msgObra", "Obra enviada. Se publicará cuando se revise.", "ok");
+      say("msgObra", "¡Obra publicada! Ya está disponible para toda la comunidad en El Archivo.", "ok");
     } catch (err) {
       console.error(err);
       say("msgObra", "No se pudo enviar la obra. Inténtalo de nuevo en unos minutos.", "err");
