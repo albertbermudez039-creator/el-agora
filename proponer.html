@@ -174,17 +174,23 @@ a:hover{text-decoration:underline}
     </div>
 
   <div class="pdf-section">
-  <label class="pdf-label">Archivo PDF (opcional)</label>
-
-  <label class="pdf-cuadrado" for="pdfFile">
-    <span class="pdf-boton">Choose Files</span>
-    <span id="pdf-nombre">No file chosen</span>
-    <input
-      type="file"
-      id="pdfFile"
-      accept=".pdf,application/pdf"
-    >
+  <label for="enlaceArchivo">
+    Archivo PDF (opcional)
   </label>
+
+  <div class="pdf-cuadrado">
+    <strong>PDF</strong>
+    <input
+      type="url"
+      id="enlaceArchivo"
+      name="enlaceArchivo"
+      placeholder="Pega el enlace de Drive"
+    >
+  </div>
+
+  <small>
+    Sube tu PDF a Google Drive y pega aquí el enlace compartido.
+  </small>
 </div>
     <style>/* PDF CUADRADO */
 .pdf-section {
