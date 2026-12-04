@@ -173,19 +173,37 @@ a:hover{text-decoration:underline}
       <input type="hidden" name="videos_archivo" id="videos-archivo-datos">
     </div>
 
-   
-     .pdf-section input[type="file"] {
-  width: 180px;
-  height: 180px;
-  padding: 15px;
-  background: #fff;
-  border: 1px solid #ccc;
-  border-radius: 4px;
-  box-sizing: border-box;
-  font-size: 14px;
-  color: #444;
+   <div class="pdf-section">
+  <label for="pdfFile">Archivo PDF (opcional)</label>
+  <input type="file" id="pdfFile" accept=".pdf,application/pdf">
+</div>
+
+<style>
+.pdf-section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin: 15px 0;
 }
 
+.pdf-section label {
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.pdf-section input[type="file"] {
+  width: 180px !important;
+  height: 180px !important;
+  min-width: 180px;
+  max-width: 180px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background: white;
+  padding: 12px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+</style>
     
     <div class="campo">
       <label>Vídeos de YouTube o Vimeo (opcional)
