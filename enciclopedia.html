@@ -48,6 +48,7 @@
   </ul>
 </div></div>
 
+<section class="contenedor" style="margin-top:24px"><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px"><a href="enciclopedia.html" style="display:block;background:#2c3e50;color:white;padding:22px;border-top:5px solid #c9a83f;text-decoration:none"><small style="letter-spacing:2px">CONOCIMIENTO</small><h2 style="font:28px Georgia,serif;margin:8px 0;color:white">ENCICLOPEDIA</h2><p style="margin:0;color:#e5e5e5">Conceptos, autores, hechos y explicaciones organizados para consultar y aprender.</p></a><a href="archivo.html" style="display:block;background:#f7f7f7;color:#2c3e50;padding:22px;border:1px solid #d5d5d5;border-top:5px solid #2a6ebb;text-decoration:none"><small style="letter-spacing:2px;color:#2a6ebb">CREACIÓN</small><h2 style="font:28px Georgia,serif;margin:8px 0;color:#2c3e50">EL ARCHIVO</h2><p style="margin:0;color:#555">Poemas, relatos, novelas, ensayos, tesis y documentos compartidos por sus autores.</p></a></div></section>
 <div class="contenedor wiki">
   <aside class="lateral">
     <input id="buscar" type="search" placeholder="Buscar en la enciclopedia">
@@ -64,6 +65,7 @@
 </div></div>
 
 <script src="entradas.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 document.getElementById('bm').onclick=function(){document.getElementById('menu').classList.toggle('abierto')};
 var borr=[];
@@ -155,7 +157,20 @@ function adminBoton(e){
 
 buscar.oninput=function(){if(location.hash.length>1)location.hash='';lista()};
 window.onhashchange=mostrar;
-mostrar();
+async function cargarEntradasPublicas(){
+  try{
+    var sb=supabase.createClient('https://fuounmhcefcihedcyfrm.supabase.co','sb_publishable_UTg5R1cbof_dtn9YRrYPzg_5EJ9u2LA');
+    var r=await sb.from('entradas_enciclopedia').select('id,titulo,autoria,categoria,resumen,contenido,created_at').eq('publicado',true).order('titulo');
+    if(r.error)throw r.error;
+    var publicadas=(r.data||[]).map(function(x){return {titulo:x.titulo,categoria:x.categoria,resumen:x.resumen,contenido:x.contenido,autoria:x.autoria,publicada:true}});
+    todas=ENTRADAS.concat(borr,publicadas).sort(function(a,b){return a.titulo.localeCompare(b.titulo,'es')});
+    cats=[];todas.forEach(function(e){if(e.categoria&&cats.indexOf(e.categoria)<0)cats.push(e.categoria)});
+    ul.innerHTML='';
+    cats.forEach(function(cat){var li=document.createElement('li'),a=document.createElement('a');a.href='#';a.textContent=cat;a.onclick=function(ev){ev.preventDefault();buscar.value=cat;location.hash='';lista()};li.appendChild(a);ul.appendChild(li)});
+    mostrar();
+  }catch(err){console.error('No se pudieron cargar entradas públicas',err);mostrar()}
+}
+cargarEntradasPublicas();
 </script>
 </body>
 </html>
