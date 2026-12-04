@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subir una obra · El Ágora</title>
+<style>
+:root{--bg:#f2f4f3;--panel:#fff;--ink:#1d2b2a;--muted:#5b6b69;--line:#cdd6d4;--accent:#1f5c63;--accent-ink:#fff;--err:#a33a3a;--ok:#2d6a45}
+@media (prefers-color-scheme:dark){:root{--bg:#141b1b;--panel:#1c2525;--ink:#e6eceb;--muted:#9fb0ae;--line:#334241;--accent:#6fb7bf;--accent-ink:#0f1a1a;--err:#e08a8a;--ok:#8fd1a8}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:640px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--accent)}
+h1{font:600 2rem/1.2 "Iowan Old Style",Georgia,serif;margin:.6em 0 .2em}
+p.lead{color:var(--muted);margin:0 0 1.6em}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px}
+label{display:block;font-weight:600;margin:1.1em 0 .3em}
+input[type=text],input[type=email],select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px}
+textarea{min-height:260px;font-family:"Iowan Old Style",Georgia,serif;line-height:1.7;resize:vertical}
+input[type=file]{width:100%;font:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.hint{color:var(--muted);font-size:.9rem;margin:.3em 0 0}
+.modo{display:flex;gap:8px;margin-top:1.1em}
+.modo label{margin:0;flex:1;text-align:center;border:1px solid var(--line);border-radius:6px;padding:9px;font-weight:500;cursor:pointer}
+.modo input{position:absolute;opacity:0}
+.modo input:checked+span{font-weight:700}
+.modo label:has(input:checked){border-color:var(--accent);background:var(--bg);box-shadow:inset 0 0 0 1px var(--accent)}
+.modo label:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
+button{font:600 1rem system-ui,sans-serif;background:var(--accent);color:var(--accent-ink);border:0;border-radius:6px;padding:12px 20px;margin-top:1.4em;cursor:pointer}
+button:disabled{opacity:.55;cursor:wait}
+button.link{background:none;color:var(--accent);padding:0;margin:0;text-decoration:underline;font-weight:500}
+.msg{margin-top:1em;font-weight:600}
+.msg.err{color:var(--err)}.msg.ok{color:var(--ok)}
+.sesion{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px;color:var(--muted);font-size:.9rem}
+.oculto{display:none}
+</style>
+</head>
+<body>
+<main>
+  <a href="index.html">Volver a El Ágora</a>
+  <h1>Subir una obra</h1>
+  <p class="lead">Poemas, relatos, novelas, ensayos y tesis. Tu obra se publica después de una revisión.</p>
+
+  <section id="aviso" class="card oculto"></section>
+
+  <section id="acceso" class="card oculto">
+    <form id="formAcceso">
+      <label for="correo" style="margin-top:0">Tu correo</label>
+      <input type="email" id="correo" autocomplete="email" required>
+      <p class="hint">Te enviamos un enlace para entrar. No hace falta contraseña, y tu correo no se muestra a nadie.</p>
+      <button type="submit">Enviar enlace</button>
+      <p id="msgAcceso" class="msg" role="status"></p>
+    </form>
+  </section>
+
+  <section id="subida" class="card oculto">
+    <div class="sesion"><span id="quien"></span><button type="button" class="link" id="salir">Cerrar sesión</button></div>
+    <form id="formObra">
+      <label for="titulo">Título</label>
+      <input type="text" id="titulo" maxlength="150" required>
+
+      <label for="autoria">Nombre con el que se publica</label>
+      <input type="text" id="autoria" maxlength="80" required>
+      <p class="hint">Puede ser un seudónimo.</p>
+
+      <label for="tipo">Tipo de obra</label>
+      <select id="tipo" required>
+        <option value="poema">Poema</option>
+        <option value="relato">Relato breve</option>
+        <option value="novela">Novela</option>
+        <option value="ensayo">Ensayo</option>
+        <option value="tesis">Tesis</option>
+        <option value="imagen">Pintura o imagen</option>
+        <option value="otro">Otro</option>
+      </select>
+
+      <div class="modo" role="radiogroup" aria-label="Cómo quieres aportar la obra">
+        <label><input type="radio" name="modo" value="texto" checked><span>Escribir aquí</span></label>
+        <label><input type="radio" name="modo" value="archivo"><span>Subir archivo</span></label>
+      </div>
+
+      <div id="bloqueTexto">
+        <label for="texto">Texto</label>
+        <textarea id="texto" maxlength="200000"></textarea>
+      </div>
+      <div id="bloqueArchivo" class="oculto">
+        <label for="archivo">Archivo</label>
+        <input type="file" id="archivo" accept=".pdf,.txt,.jpg,.jpeg,.png,application/pdf,text/plain,image/jpeg,image/png">
+        <p class="hint">PDF, TXT, JPG o PNG. Máximo 5 MB.</p>
+      </div>
+
+      <p class="hint" style="margin-top:1.2em">Al enviar confirmas que eres autor o autora de la obra. Conservas todos sus derechos, y El Ágora puede retirar contenido ilegal o que infrinja derechos de terceros.</p>
+      <button type="submit" id="enviar">Enviar para revisión</button>
+      <p id="msgObra" class="msg" role="status"></p>
+    </form>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+// 1. Pega aquí los datos de Supabase (Project Settings > API).
+//    Usa SOLO la clave "anon / public". Nunca la "service_role".
+const SUPABASE_URL = "PEGA_AQUI_TU_URL";
+const SUPABASE_ANON_KEY = "PEGA_AQUI_TU_CLAVE_ANON";
+
+const $ = id => document.getElementById(id);
+const show = (id, on) => $(id).classList.toggle("oculto", !on);
+const say = (id, text, kind) => { const e = $(id); e.textContent = text; e.className = "msg " + (kind || ""); };
+const TIPOS = ["application/pdf", "text/plain", "image/jpeg", "image/png"];
+const MAX = 5 * 1024 * 1024;
+
+if (SUPABASE_URL.startsWith("PEGA") || SUPABASE_ANON_KEY.startsWith("PEGA")) {
+  $("aviso").innerHTML = "<strong>Falta configurar Supabase.</strong> Abre <code>subir.html</code> y pega tu URL y tu clave anon en la parte de arriba del script.";
+  show("aviso", true);
+} else {
+  const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+  function pintar(session) {
+    show("acceso", !session);
+    show("subida", !!session);
+    if (session) $("quien").textContent = "Sesión iniciada: " + session.user.email;
+  }
+  sb.auth.getSession().then(({ data }) => pintar(data.session));
+  sb.auth.onAuthStateChange((_e, session) => pintar(session));
+
+  $("formAcceso").addEventListener("submit", async e => {
+    e.preventDefault();
+    say("msgAcceso", "Enviando…");
+    const { error } = await sb.auth.signInWithOtp({
+      email: $("correo").value.trim(),
+      options: { emailRedirectTo: location.origin + location.pathname }
+    });
+    error ? say("msgAcceso", "No se pudo enviar el enlace. Revisa el correo e inténtalo de nuevo.", "err")
+          : say("msgAcceso", "Listo. Revisa tu correo y abre el enlace.", "ok");
+  });
+
+  $("salir").addEventListener("click", () => sb.auth.signOut());
+
+  document.querySelectorAll('input[name="modo"]').forEach(r => r.addEventListener("change", () => {
+    const esTexto = document.querySelector('input[name="modo"]:checked').value === "texto";
+    show("bloqueTexto", esTexto); show("bloqueArchivo", !esTexto);
+  }));
+
+  $("formObra").addEventListener("submit", async e => {
+    e.preventDefault();
+    const modo = document.querySelector('input[name="modo"]:checked').value;
+    const texto = $("texto").value.trim();
+    const file = $("archivo").files[0];
+
+    if (modo === "texto" && !texto) return say("msgObra", "Escribe el texto de tu obra.", "err");
+    if (modo === "archivo") {
+      if (!file) return say("msgObra", "Elige un archivo.", "err");
+      if (!TIPOS.includes(file.type)) return say("msgObra", "Formato no permitido. Usa PDF, TXT, JPG o PNG.", "err");
+      if (file.size > MAX) return say("msgObra", "El archivo supera los 5 MB.", "err");
+    }
+
+    $("enviar").disabled = true;
+    say("msgObra", "Enviando…");
+    try {
+      const { data: { user } } = await sb.auth.getUser();
+      let path = null;
+      if (modo === "archivo") {
+        const limpio = file.name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-zA-Z0-9._-]/g, "_");
+        path = user.id + "/" + Date.now() + "-" + limpio;
+        const { error: eSub } = await sb.storage.from("obras").upload(path, file, { contentType: file.type });
+        if (eSub) throw eSub;
+      }
+      const { error } = await sb.from("obras").insert({
+        titulo: $("titulo").value.trim(),
+        autoria: $("autoria").value.trim(),
+        tipo: $("tipo").value,
+        texto: modo === "texto" ? texto : null,
+        archivo_path: path
+      });
+      if (error) {
+        if (path) await sb.storage.from("obras").remove([path]);
+        throw error;
+      }
+      $("formObra").reset();
+      show("bloqueTexto", true); show("bloqueArchivo", false);
+      say("msgObra", "Obra enviada. Se publicará cuando se revise.", "ok");
+    } catch (err) {
+      console.error(err);
+      say("msgObra", "No se pudo enviar la obra. Inténtalo de nuevo en unos minutos.", "err");
+    } finally {
+      $("enviar").disabled = false;
+    }
+  });
+}
+</script>
+</body>
+</html>
