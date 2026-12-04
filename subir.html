@@ -1,9 +1,34 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Escribir una obra · El Ágora</title>
 <style>
-:root{--bg:#f2f4f3;--panel:#fff;--ink:#1d2b2a;--muted:#5b6b69;--line:#cdd6d4;--accent:#1f5c63;--accentInk:#fff;--err:#a33a3a;--ok:#2d6a45}@media(prefers-color-scheme:dark){:root{--bg:#141b1b;--panel:#1c2525;--ink:#e6eceb;--muted:#9fb0ae;--line:#334241;--accent:#6fb7bf;--accentInk:#0f1a1a}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}main{max-width:980px;margin:auto;padding:24px 18px 64px}a{color:var(--accent)}h1{font:600 2rem Georgia,serif}.lead,.hint{color:var(--muted)}.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:clamp(16px,3vw,28px)}label{display:block;font-weight:650;margin:1em 0 .35em}input[type=text],select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:11px}.modo,.toolbar{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0}.modo label{margin:0;flex:1;text-align:center;border:1px solid var(--line);border-radius:7px;padding:9px;cursor:pointer}.modo input{position:absolute;opacity:0}.modo label:has(input:checked){border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}.toolbar{padding:9px;border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;background:var(--bg)}.toolbar button,.toolbar select{font:600 .9rem system-ui;padding:7px 10px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);cursor:pointer;margin:0;width:auto}#editor{min-height:420px;padding:22px;border:1px solid var(--line);border-radius:0 0 8px 8px;background:var(--panel);font:18px/1.8 Georgia,serif;outline-offset:3px}#editor:focus{outline:2px solid var(--accent)}#editor:empty:before{content:"Comienza a escribir tu obra aquí…";color:#899592;pointer-events:none}#editor h2{font-size:1.55em;margin:1.3em 0 .45em}#editor h3{font-size:1.25em;margin:1.1em 0 .4em}#editor blockquote{border-left:4px solid var(--accent);margin:1.2em 0;padding:.3em 1em;color:var(--muted)}#editor img{max-width:100%;height:auto;border-radius:5px}#editor figure{text-align:center}#editor figcaption{font:italic .85rem system-ui;color:var(--muted)}.archivo{padding:14px;border:1px dashed var(--line);border-radius:8px}.hint,.nota{font-size:.9rem;color:var(--muted)}.nota{padding:12px;background:var(--bg);border-radius:7px}button.publicar{font:650 1rem system-ui;background:var(--accent);color:var(--accentInk);border:0;border-radius:7px;padding:13px 22px;margin-top:1.5em;cursor:pointer}button:disabled{opacity:.55}.msg{font-weight:650;margin-top:1em}.err{color:var(--err)}.ok{color:var(--ok)}.oculto{display:none!important}:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-</style></head><body><main><a href="index.html">← Volver a El Ágora</a><h1>Escribir y publicar</h1><p class="lead">Crea tu obra directamente aquí, dale forma con títulos, capítulos, imágenes y citas, y publícala en El Archivo.</p>
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap');
+:root{--bg:#f2f2f2;--panel:#fff;--ink:#333;--muted:#687782;--line:#cbd2d8;--accent:#2a6ebb;--navy:#2c3e50;--accentInk:#fff;--err:#a33a3a;--ok:#267548}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Open Sans',Helvetica,Arial,sans-serif}
+main{max-width:980px;margin:0 auto;padding:24px 15px 64px}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.volver{display:inline-block;color:var(--accent);font-size:14px;font-weight:600;margin:0 0 15px}
+h1{font:normal 34px/1.25 Georgia,serif;color:var(--navy);margin:8px 0}.lead{color:#66727c;margin:0 0 22px}
+.card{background:#fff;border:1px solid #d5dadd;border-top:4px solid var(--accent);border-radius:2px;padding:clamp(17px,3vw,30px);box-shadow:0 2px 5px rgba(0,0,0,.04)}
+label{display:block;font-weight:700;font-size:14px;color:var(--navy);margin:1.15em 0 .4em}
+input[type=text],select{width:100%;font:16px 'Open Sans',sans-serif;color:var(--ink);background:#fff;border:1px solid #bfc8cf;border-radius:2px;padding:11px 12px}
+input[type=text]:focus,select:focus{outline:2px solid #9fc2e8;outline-offset:1px;border-color:var(--accent)}
+.modo,.toolbar{display:flex;flex-wrap:wrap;gap:7px;margin:18px 0}
+.modo label{margin:0;flex:1;text-align:center;border:1px solid #cbd2d8;border-radius:2px;padding:10px 12px;cursor:pointer;background:#f8f9fa;font-size:14px}
+.modo input{position:absolute;opacity:0}.modo label:has(input:checked){border-color:var(--accent);background:#edf4fb;box-shadow:inset 0 -3px 0 var(--accent)}
+.toolbar{padding:9px;border:1px solid #cbd2d8;border-bottom:0;border-radius:2px 2px 0 0;background:#edf0f2;margin:8px 0 0}
+.toolbar button,.toolbar select{font:600 13px 'Open Sans',sans-serif;padding:7px 10px;border:1px solid #c2cbd2;border-radius:2px;background:#fff;color:var(--navy);cursor:pointer;margin:0;width:auto}
+.toolbar button:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+#editor{min-height:420px;padding:22px;border:1px solid #cbd2d8;border-radius:0;background:#fff;font:17px/1.85 Georgia,serif;outline-offset:2px}
+#editor:focus{outline:2px solid var(--accent)}#editor:empty:before{content:"Comienza a escribir tu obra aquí…";color:#929da5;pointer-events:none}
+#editor h2{font-size:1.55em;margin:1.3em 0 .45em;color:var(--navy)}#editor h3{font-size:1.25em;margin:1.1em 0 .4em;color:var(--navy)}
+#editor blockquote{border-left:4px solid var(--accent);margin:1.2em 0;padding:.3em 1em;color:#65727c;background:#f7f9fb}
+#editor img{max-width:100%;height:auto;border:1px solid #ddd}#editor figure{text-align:center;margin:18px 0}#editor figcaption{font:italic 13px 'Open Sans',sans-serif;color:#687782}
+.archivo{padding:16px;border:1px dashed #9eabb5;border-radius:2px;background:#f8f9fa}.archivo input{max-width:100%}
+.hint,.nota{font-size:13px;color:#687782}.nota{padding:13px 15px;background:#f1f4f6;border-left:3px solid #7f8c8d;border-radius:0}
+button.publicar{font:700 15px 'Open Sans',sans-serif;background:#27ae60;color:#fff;border:0;border-bottom:3px solid #1e8449;border-radius:2px;padding:12px 23px;margin-top:1.5em;cursor:pointer}
+button.publicar:hover{background:#229954}button:disabled{opacity:.55}.msg{font-weight:700;font-size:14px;margin-top:1em}.err{color:var(--err)}.ok{color:var(--ok)}.oculto{display:none!important}
+:focus-visible{outline:3px solid #8bb9e8;outline-offset:2px}
+@media(max-width:600px){main{padding:18px 12px 45px}h1{font-size:29px}#editor{min-height:340px;padding:15px;font-size:16px}.modo{flex-direction:column}.toolbar button,.toolbar select{flex:1 1 auto}}
+</style></head><body><main><a class="volver" href="index.html">← Volver a El Ágora</a><h1>Escribir y publicar</h1><p class="lead">Crea tu obra directamente aquí, dale forma con títulos, capítulos, imágenes y citas, y publícala en El Archivo.</p>
 <section class="card"><form id="formObra">
 <label for="titulo">Título de la obra</label><input id="titulo" type="text" maxlength="150" required placeholder="Título">
 <label for="autoria">Autoría o seudónimo</label><input id="autoria" type="text" maxlength="80" required placeholder="Cómo quieres aparecer">
