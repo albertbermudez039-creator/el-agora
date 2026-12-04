@@ -52,50 +52,47 @@
         </div>
     </footer>
 
-    <!-- LÓGICA PARA LEER DESDE GITHUB -->
+    <style>
+      .obra-comunidad{background:#fff;border:1px solid #ddd;border-radius:12px;padding:20px;margin:14px 0;color:#222}
+      .obra-comunidad h3{margin:0 0 6px}.obra-comunidad p{white-space:pre-wrap}
+      .obra-comunidad a{display:inline-block;margin-top:8px}
+      .obra-meta{color:#666;font-size:.9rem}
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"><\/script>
     <script>
-        const REPO_OWNER = 'albertbermudez039-creator';
-        const REPO_NAME = 'el-agora';
-        const CARPETA = 'articulos';
-
-        async function cargarArticulos() {
-            const contenedor = document.getElementById('lista-articulos');
-            try {
-                // Pedimos la lista de archivos a la API de GitHub
-                const respuesta = await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${CARPETA}`);
-                const archivos = await respuesta.json();
-
-                if (!archivos || archivos.length === 0) {
-                    contenedor.innerHTML = '<p>Aún no hay artículos publicados. ¡Sé el primero en usar el Editor!</p>';
-                    return;
-                }
-
-                contenedor.innerHTML = ''; // Limpiamos el "Cargando..."
-
-                // Recorremos cada archivo
-                for (const archivo of archivos) {
-                    if (archivo.name.endsWith('.md')) {
-                        // Descargamos el contenido del archivo
-                        const resContenido = await fetch(archivo.download_url);
-                        const texto = await resContenido.text();
-                        
-                        // Creamos una tarjeta para el artículo
-                        const tarjeta = document.createElement('div');
-                        tarjeta.className = 'tarjeta-articulo';
-                        tarjeta.innerHTML = `
-                            <h3>${archivo.name.replace('.md', '').replace(/-/g, ' ').toUpperCase()}</h3>
-                            <pre>${texto}</pre>
-                        `;
-                        contenedor.appendChild(tarjeta);
-                    }
-                }
-            } catch (error) {
-                console.error(error);
-                contenedor.innerHTML = '<p>Error al cargar los artículos.</p>';
+      const AGORA_SUPABASE_URL = "https://fuounmhcefcihedcyfrm.supabase.co";
+      const AGORA_SUPABASE_KEY = "sb_publishable_UTg5R1cbof_dtn9YRrYPzg_5EJ9u2LA";
+      const db = supabase.createClient(AGORA_SUPABASE_URL, AGORA_SUPABASE_KEY);
+      async function cargarObrasComunidad(){
+        const cont = document.getElementById("lista-articulos");
+        try{
+          const {data: obras, error} = await db.from("obras").select("id,titulo,autoria,tipo,texto,archivo_path,created_at").eq("publicado",true).order("created_at",{ascending:false});
+          if(error) throw error;
+          cont.innerHTML = "";
+          if(!obras || obras.length===0){
+            cont.innerHTML = "<p>Aún no hay obras publicadas por la comunidad. ¡Puedes ser la primera persona en publicar!</p>";
+            return;
+          }
+          for(const obra of obras){
+            const card=document.createElement("article");
+            card.className="obra-comunidad";
+            const h=document.createElement("h3"); h.textContent=obra.titulo; card.appendChild(h);
+            const meta=document.createElement("div"); meta.className="obra-meta";
+            meta.textContent=(obra.tipo||"Obra")+" · "+(obra.autoria||"Autoría no indicada")+" · "+new Date(obra.created_at).toLocaleDateString("es-ES");
+            card.appendChild(meta);
+            if(obra.texto){const p=document.createElement("p");p.textContent=obra.texto;card.appendChild(p);}
+            if(obra.archivo_path){
+              const {data}=db.storage.from("obras").getPublicUrl(obra.archivo_path);
+              const a=document.createElement("a");a.href=data.publicUrl;a.target="_blank";a.rel="noopener noreferrer";a.textContent="Abrir archivo";card.appendChild(a);
             }
+            cont.appendChild(card);
+          }
+        }catch(error){
+          console.error(error);
+          cont.innerHTML="<p>No se pudieron cargar las obras. Comprueba que se ha ejecutado la configuración SQL de Supabase.</p>";
         }
-
-        cargarArticulos();
-    </script>
+      }
+      cargarObrasComunidad();
+    <\/script>
 </body>
 </html>
