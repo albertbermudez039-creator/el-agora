@@ -54,7 +54,7 @@
     <input id="buscar" type="search" placeholder="Buscar en la enciclopedia">
     <h4>Categorías</h4>
     <ul id="cats"></ul>
-    <a class="boton azul" href="enviar.html">Proponer una entrada</a>
+    <a class="boton azul" href="proponer.html">Proponer una entrada</a>
   </aside>
   <main class="articulo" id="vista"></main>
 </div>
@@ -88,7 +88,7 @@ cats.forEach(function(c){
 function lista(){
   var q=norm(buscar.value),h='<h1>Enciclopedia de El Ágora</h1>';
   var f=todas.filter(function(e){return norm(e.titulo+' '+(e.categoria||'')+' '+(e.resumen||'')).indexOf(q)>=0});
-  if(!todas.length)h+='<p>Todavía no hay entradas. <a href="enviar.html">Propón la primera</a>.</p>';
+  if(!todas.length)h+='<p>Todavía no hay entradas. <a href="proponer.html">Propón la primera</a>.</p>';
   else if(!f.length)h+='<p>No hay resultados para esa búsqueda.</p>';
   else{
     h+='<p>'+f.length+(f.length===1?' entrada.':' entradas.')+'</p>';
