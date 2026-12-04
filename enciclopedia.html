@@ -116,6 +116,39 @@ function mostrar(){
   window.scrollTo(0,0);
 }
 buscar.oninput=function(){if(location.hash.length>1)location.hash='';lista()};
+  var API='https://api.github.com/repos/albertbermudez039-creator/el-agora/contents/entradas.js';
+function adminBoton(e){
+  var tk=localStorage.getItem('agora_token');
+  if(!tk&&!e.borrador)return;
+  var p=document.createElement('p');
+  p.innerHTML='<button class="boton" id="del" style="background:#c0392b;border-bottom-color:#922b21">'+(e.borrador?'Eliminar borrador':'Eliminar entrada (administrador)')+'</button> <b id="delmsg"></b>';
+  vista.appendChild(p);
+  var msg=document.getElementById('delmsg');
+  document.getElementById('del').onclick=function(){
+    if(!confirm('¿Eliminar "'+e.titulo+'"? No se puede deshacer.'))return;
+    if(e.borrador){
+      var b=JSON.parse(localStorage.getItem('agora_borradores')||'[]').filter(function(x){return x.titulo!==e.titulo});
+      localStorage.setItem('agora_borradores',JSON.stringify(b));
+      location.hash='';location.reload();return;
+    }
+    msg.textContent='Eliminando...';
+    var cab={'Authorization':'Bearer '+tk,'Accept':'application/vnd.github+json'};
+    fetch(API,{headers:cab,cache:'no-store'}).then(function(r){
+      if(!r.ok)throw new Error('GitHub respondió '+r.status+'. Revisa el token.');
+      return r.json();
+    }).then(function(j){
+      var t=decodeURIComponent(escape(atob(j.content.replace(/\s/g,''))));
+      var lista=JSON.parse(t.slice(t.indexOf('['),t.lastIndexOf(']')+1).replace(/,(\s*[\]}])/g,'$1'));
+      var n=lista.filter(function(x){return x.titulo!==e.titulo});
+      var cuerpo=JSON.stringify({message:'Eliminar: '+e.titulo,content:btoa(unescape(encodeURIComponent('var ENTRADAS = '+JSON.stringify(n,null,1)+';\n'))),sha:j.sha});
+      return fetch(API,{method:'PUT',headers:{'Authorization':'Bearer '+tk,'Accept':'application/vnd.github+json','Content-Type':'application/json'},body:cuerpo}).then(function(r){
+        if(!r.ok)throw new Error('No se pudo eliminar ('+r.status+'). El token necesita Contents: Read and write.');
+      });
+    }).then(function(){msg.textContent='Eliminada. En uno o dos minutos desaparecerá de la lista.'})
+    .catch(function(x){msg.textContent=x.message});
+  };
+}
+
 window.onhashchange=mostrar;
 mostrar();
 </script>
