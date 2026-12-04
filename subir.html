@@ -43,18 +43,7 @@ button.link{background:none;color:var(--accent);padding:0;margin:0;text-decorati
 
   <section id="aviso" class="card oculto"></section>
 
-  <section id="acceso" class="card oculto">
-    <form id="formAcceso">
-      <label for="correo" style="margin-top:0">Tu correo</label>
-      <input type="email" id="correo" autocomplete="email" required>
-      <p class="hint">Te enviamos un enlace para entrar. No hace falta contraseña, y tu correo no se muestra a nadie.</p>
-      <button type="submit">Enviar enlace</button>
-      <p id="msgAcceso" class="msg" role="status"></p>
-    </form>
-  </section>
-
   <section id="subida" class="card oculto">
-    <div class="sesion"><span id="quien"></span><button type="button" class="link" id="salir">Cerrar sesión</button></div>
     <form id="formObra">
       <label for="titulo">Título</label>
       <input type="text" id="titulo" maxlength="150" required>
@@ -115,31 +104,6 @@ if (SUPABASE_URL.startsWith("PEGA") || SUPABASE_ANON_KEY.startsWith("PEGA")) {
 } else {
   const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-  function pintar(session) {
-    show("acceso", !session);
-    show("subida", !!session);
-    if (session) $("quien").textContent = "Sesión iniciada: " + session.user.email;
-  }
-  sb.auth.getSession().then(({ data }) => pintar(data.session));
-  sb.auth.onAuthStateChange((_e, session) => pintar(session));
-
-  $("formAcceso").addEventListener("submit", async e => {
-    e.preventDefault();
-    say("msgAcceso", "Enviando…");
-    const { error } = await sb.auth.signInWithOtp({
-      email: $("correo").value.trim(),
-      options: { emailRedirectTo: location.origin + location.pathname }
-    });
-    if (error) {
-      console.error("Supabase Auth:", error);
-      say("msgAcceso", "Supabase: " + (error.message || "No se pudo enviar el correo") + (error.status ? " (código " + error.status + ")" : ""), "err");
-    } else {
-      say("msgAcceso", "Listo. Revisa tu correo y abre el enlace.", "ok");
-    }
-  });
-
-  $("salir").addEventListener("click", () => sb.auth.signOut());
-
   document.querySelectorAll('input[name="modo"]').forEach(r => r.addEventListener("change", () => {
     const esTexto = document.querySelector('input[name="modo"]:checked').value === "texto";
     show("bloqueTexto", esTexto); show("bloqueArchivo", !esTexto);
@@ -161,11 +125,11 @@ if (SUPABASE_URL.startsWith("PEGA") || SUPABASE_ANON_KEY.startsWith("PEGA")) {
     $("enviar").disabled = true;
     say("msgObra", "Enviando…");
     try {
-      const { data: { user } } = await sb.auth.getUser();
+      const user = null;
       let path = null;
       if (modo === "archivo") {
         const limpio = file.name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-zA-Z0-9._-]/g, "_");
-        path = user.id + "/" + Date.now() + "-" + limpio;
+        path = "public/" + crypto.randomUUID() + "-" + limpio;
         const { error: eSub } = await sb.storage.from("obras").upload(path, file, { contentType: file.type });
         if (eSub) throw eSub;
       }
@@ -175,7 +139,7 @@ if (SUPABASE_URL.startsWith("PEGA") || SUPABASE_ANON_KEY.startsWith("PEGA")) {
         tipo: $("tipo").value,
         texto: modo === "texto" ? texto : null,
         archivo_path: path,
-        user_id: user.id,
+        user_id: null,
         publicado: true
       });
       if (error) {
@@ -187,7 +151,7 @@ if (SUPABASE_URL.startsWith("PEGA") || SUPABASE_ANON_KEY.startsWith("PEGA")) {
       say("msgObra", "¡Obra publicada! Ya está disponible para toda la comunidad en El Archivo.", "ok");
     } catch (err) {
       console.error(err);
-      say("msgObra", "No se pudo enviar la obra. Inténtalo de nuevo en unos minutos.", "err");
+      say("msgObra", "No se pudo publicar: " + (err.message || "error desconocido"), "err");
     } finally {
       $("enviar").disabled = false;
     }
