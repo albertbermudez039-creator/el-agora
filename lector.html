@@ -59,6 +59,7 @@
       .obra-meta{color:#666;font-size:.9rem}
     </style>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
     <script>
       const AGORA_SUPABASE_URL = "https://fuounmhcefcihedcyfrm.supabase.co";
       const AGORA_SUPABASE_KEY = "sb_publishable_UTg5R1cbof_dtn9YRrYPzg_5EJ9u2LA";
@@ -80,7 +81,7 @@
             const meta=document.createElement("div"); meta.className="obra-meta";
             meta.textContent=(obra.tipo||"Obra")+" · "+(obra.autoria||"Autoría no indicada")+" · "+new Date(obra.created_at).toLocaleDateString("es-ES");
             card.appendChild(meta);
-            if(obra.texto){const p=document.createElement("p");p.textContent=obra.texto;card.appendChild(p);}
+            if(obra.texto){const body=document.createElement("div");body.className="obra-contenido";body.innerHTML=DOMPurify.sanitize(obra.texto,{USE_PROFILES:{html:true}});card.appendChild(body);}
             if(obra.archivo_path){
               const {data}=db.storage.from("obras").getPublicUrl(obra.archivo_path);
               const a=document.createElement("a");a.href=data.publicUrl;a.target="_blank";a.rel="noopener noreferrer";a.textContent="Abrir archivo";card.appendChild(a);
