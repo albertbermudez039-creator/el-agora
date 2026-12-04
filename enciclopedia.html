@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Enciclopedia - El Ágora</title>
+<title>Enciclopedia Básica - El Ágora</title>
 <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,600,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="estilo.css">
 <style>
@@ -48,13 +48,13 @@
   </ul>
 </div></div>
 
-<section class="contenedor" style="margin-top:24px"><p><strong>La Enciclopedia</strong> reúne artículos informativos, investigaciones, conceptos y textos de consulta. Para poemas, relatos, novelas, obras teatrales, ensayos literarios y otras creaciones de autor, visita <a href="archivo.html">El Archivo</a>, la colección de obras de El Ágora.</p></section>
+<section class="contenedor" style="margin-top:24px"><p><strong>La Enciclopedia Básica de El Ágora</strong> reúne definiciones, conceptos fundamentales, explicaciones e introducciones al conocimiento. Sus artículos se organizan por materias para facilitar la consulta. Para poemas, relatos, novelas, obras teatrales, ensayos literarios y otras creaciones de autor, visita <a href="archivo.html">El Archivo</a>, la colección de obras de El Ágora.</p></section>
 <div class="contenedor wiki">
   <aside class="lateral">
     <input id="buscar" type="search" placeholder="Buscar en la enciclopedia">
     <h4>Categorías</h4>
     <ul id="cats"></ul>
-    <a class="boton azul" href="subir.html">Publicar una obra</a>
+    <a class="boton azul" href="subir.html">Publicar una entrada</a>
   </aside>
   <main class="articulo" id="vista"></main>
 </div>
@@ -87,7 +87,7 @@ cats.forEach(function(c){
 });
 
 function lista(){
-  var q=norm(buscar.value),h='<h1>Enciclopedia de El Ágora</h1>';
+  var q=norm(buscar.value),h='<h1>Enciclopedia Básica de El Ágora</h1>';
   var f=todas.filter(function(e){return norm(e.titulo+' '+(e.categoria||'')+' '+(e.resumen||'')).indexOf(q)>=0});
   if(!todas.length)h+='<p>Todavía no hay entradas. <a href="subir.html">Publica la primera</a>.</p>';
   else if(!f.length)h+='<p>No hay resultados para esa búsqueda.</p>';
