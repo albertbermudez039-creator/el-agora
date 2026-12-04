@@ -173,12 +173,20 @@ a:hover{text-decoration:underline}
       <input type="hidden" name="videos_archivo" id="videos-archivo-datos">
     </div>
 
-   <div class="pdf-section">
-  <label for="pdfFile">Archivo PDF (opcional)</label>
-  <input type="file" id="pdfFile" accept=".pdf,application/pdf">
-</div>
+  <div class="pdf-section">
+  <label class="pdf-label">Archivo PDF (opcional)</label>
 
-<style>
+  <label class="pdf-cuadrado" for="pdfFile">
+    <span class="pdf-boton">Choose Files</span>
+    <span id="pdf-nombre">No file chosen</span>
+    <input
+      type="file"
+      id="pdfFile"
+      accept=".pdf,application/pdf"
+    >
+  </label>
+</div>
+    <style>/* PDF CUADRADO */
 .pdf-section {
   display: flex;
   flex-direction: column;
@@ -186,25 +194,18 @@ a:hover{text-decoration:underline}
   margin: 15px 0;
 }
 
-.pdf-section label {
-  margin-bottom: 10px;
-  font-weight: 600;
-}
-
 .pdf-section input[type="file"] {
   width: 180px !important;
   height: 180px !important;
   min-width: 180px;
   max-width: 180px;
+  padding: 12px;
   border: 1px solid #ccc;
   border-radius: 4px;
   background: white;
-  padding: 12px;
   box-sizing: border-box;
-  overflow: hidden;
 }
-</style>
-    
+ 
     <div class="campo">
       <label>Vídeos de YouTube o Vimeo (opcional)
         <span class="nota">Si ya lo tienes en YouTube o Vimeo, pega aquí el enlace. Hasta 3.</span>
