@@ -250,53 +250,7 @@ a:hover{text-decoration:underline}
 </div>
 
     
-    <div class="acciones">
-  <button class="boton" type="submit" id="enviar">
-    Enviar propuesta
-  </button>
-  <p id="estado" role="status"></p>
-</div>
-      .acciones {
-  display: block !important;
-  margin-top: 28px;
-}
-
-.acciones button {
-  display: inline-block !important;
-  visibility: visible !important;
-}
-
-<div class="pie">
-  <div class="contenedor">
-    <div class="columnas">
-      <div>
-        <h4>El Ágora</h4>
-        <p>Un proyecto de Neoilustración para publicar y leer pensamiento, arte y literatura.</p>
-      </div>
-      <div>
-        <h4>Leer</h4>
-        <ul>
-          <li><a href="lector.html">Artículos</a></li>
-          <li><a href="enciclopedia.html">Enciclopedia</a></li>
-          <li><a href="archivo.html">El Archivo</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Participar</h4>
-        <ul>
-          <li><a href="talleres.html">Talleres</a></li>
-          <li><a href="museo.html">Museo</a></li>
-          <li><a href="proponer.html">Proponer</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="derechos">
-      <p>&copy; 2026 El Ágora. Un proyecto de Neoilustración. Creado por Andrea De la Rosa.</p>
-      <p>Todas las obras, textos y ensayos publicados en esta plataforma están protegidos por derechos de autor. Prohibida su reproducción total o parcial sin el consentimiento expreso del autor.</p>
-    </div>
-  </div>
-</div>
-
+  
 <script>
 document.getElementById('boton-menu').onclick = function () {
   document.getElementById('menu').classList.toggle('abierto');
@@ -560,6 +514,52 @@ function nuevaFilaVideo() {
 }
 masVideo.onclick = nuevaFilaVideo;
 nuevaFilaVideo();
+      <div class="pdf-section">
+  <label for="enlaceArchivo">
+    Archivo PDF (opcional)
+  </label>
+
+  <div class="pdf-cuadrado">
+    <strong>PDF</strong>
+    <input
+      type="url"
+      id="enlaceArchivo"
+      name="enlaceArchivo"
+      placeholder="Pega el enlace de Drive"
+    >
+  </div>
+
+  <small>
+    Sube tu PDF a Google Drive y pega aquí el enlace compartido.
+  </small>
+</div>
+    <style>.pdf-cuadrado {
+  width: 180px;
+  height: 180px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  background: white;
+  padding: 12px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+}
+
+.pdf-cuadrado strong {
+  font-size: 16px;
+  color: #444;
+}
+
+.pdf-cuadrado input {
+  width: 100%;
+  box-sizing: border-box;
+  font-size: 11px;
+  padding: 6px;
+}
+ 
 
 /* Devuelve los enlaces válidos, o null si alguno no es de YouTube/Vimeo */
 function recogerVideos() {
