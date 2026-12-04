@@ -130,8 +130,12 @@ if (SUPABASE_URL.startsWith("PEGA") || SUPABASE_ANON_KEY.startsWith("PEGA")) {
       email: $("correo").value.trim(),
       options: { emailRedirectTo: location.origin + location.pathname }
     });
-    error ? say("msgAcceso", "No se pudo enviar el enlace. Revisa el correo e inténtalo de nuevo.", "err")
-          : say("msgAcceso", "Listo. Revisa tu correo y abre el enlace.", "ok");
+    if (error) {
+      console.error("Supabase Auth:", error);
+      say("msgAcceso", "Supabase: " + (error.message || "No se pudo enviar el correo") + (error.status ? " (código " + error.status + ")" : ""), "err");
+    } else {
+      say("msgAcceso", "Listo. Revisa tu correo y abre el enlace.", "ok");
+    }
   });
 
   $("salir").addEventListener("click", () => sb.auth.signOut());
