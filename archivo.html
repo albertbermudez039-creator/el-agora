@@ -1,213 +1,53 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#17251f">
-  <title>El Archivo — El Ágora</title>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root{--ink:#1d2b25;--muted:#72776f;--paper:#f5f2e9;--white:#fffefa;--gold:#b8954b;--line:#e6e0d3;--green:#243b31}
-    *{box-sizing:border-box}
-    body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif}
-    a{color:inherit;text-decoration:none}
-    .topbar{background:#17251f;color:#f8f3e7;border-bottom:1px solid rgba(184,149,75,.5)}
-    .nav{max-width:1180px;margin:auto;min-height:76px;padding:0 28px;display:flex;align-items:center;justify-content:space-between;gap:22px}
-    .brand{display:flex;align-items:center;gap:11px;font-family:'Playfair Display',serif;font-size:25px;font-weight:700;white-space:nowrap}
-    .brand svg{width:35px;height:35px}
-    .links{display:flex;align-items:center;gap:25px;flex-wrap:wrap}
-    .links a{font-size:13px;color:#d9ddd5;transition:color .2s}
-    .links a:hover,.links a.active{color:#e2c47d}
-    .nav-cta{background:var(--gold);color:#17251f!important;padding:10px 15px;border-radius:3px;font-weight:700!important}
-    .hero{background:var(--green);color:#f8f3e7;padding:66px 24px 58px;position:relative;overflow:hidden}
-    .hero:after{content:"";position:absolute;width:420px;height:420px;border:1px solid rgba(226,196,125,.17);border-radius:50%;right:-120px;top:-210px;box-shadow:0 0 0 35px rgba(226,196,125,.035),0 0 0 70px rgba(226,196,125,.025)}
-    .hero-inner{max-width:1080px;margin:auto;position:relative;z-index:1}
-    .eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#dfc17b;font-weight:700}
-    h1{font-family:'Playfair Display',serif;font-size:clamp(42px,7vw,68px);line-height:1.08;font-weight:500;margin:13px 0 15px}
-    .hero p{max-width:590px;color:#d6dbd2;line-height:1.8;font-size:15px;margin:0}
-    .hero-bottom{display:flex;align-items:center;gap:13px;margin-top:27px;font-size:12px;color:#e3d5b5}
-    .ornament{width:34px;height:1px;background:var(--gold)}
-    main{max-width:1080px;margin:0 auto;padding:42px 24px 80px}
-    .tools{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:27px}
-    .search-wrap{position:relative;flex:1;min-width:220px;max-width:470px}
-    .search-wrap span{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:#888}
-    .search{width:100%;border:1px solid var(--line);background:var(--white);border-radius:4px;padding:14px 15px 14px 43px;font:inherit;font-size:13px;color:var(--ink);outline:none}
-    .search:focus,.filter:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(184,149,75,.12)}
-    .filter{border:1px solid var(--line);background:var(--white);padding:13px 35px 13px 14px;border-radius:4px;font:inherit;font-size:13px;color:var(--ink);min-width:165px}
-    .section-heading{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:13px;margin-bottom:23px}
-    .section-heading h2{font:600 24px 'Playfair Display',serif;margin:0}
-    .count{font-size:12px;color:var(--muted)}
-    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-    .card{background:var(--white);border:1px solid var(--line);border-radius:5px;overflow:hidden;transition:transform .22s,box-shadow .22s;display:flex;flex-direction:column;min-width:0}
-    .card:hover{transform:translateY(-4px);box-shadow:0 13px 30px rgba(39,48,39,.09)}
-    .cover{height:190px;background:#e8e2d4;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
-    .cover img{width:100%;height:100%;object-fit:cover}
-    .cover .symbol{font:500 49px 'Playfair Display',serif;color:#9a865e}
-    .cover .cover-label{position:absolute;left:13px;top:13px;background:rgba(23,37,31,.88);color:#f8f3e7;padding:6px 9px;font-size:9px;letter-spacing:1.5px;text-transform:uppercase}
-    .card-body{padding:19px 19px 18px;display:flex;flex-direction:column;flex:1}
-    .tag{font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:#9a7940;font-weight:700}
-    .card h3{font:600 21px/1.3 'Playfair Display',serif;margin:8px 0 7px;overflow-wrap:anywhere}
-    .author{font-size:12px;color:var(--muted);margin:0}
-    .excerpt{font-size:13px;line-height:1.65;color:#62675f;margin:14px 0 18px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-    .card-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid #eee9df;padding-top:13px;margin-top:auto}
-    .date{font-size:11px;color:#8b8d84}
-    .open{font-size:12px;color:#87682f;font-weight:700}
-    .open:hover{text-decoration:underline}
-    .empty{grid-column:1/-1;background:var(--white);border:1px dashed #d9cfba;padding:45px 20px;text-align:center;color:var(--muted);border-radius:5px}
-    .empty strong{display:block;font:600 22px 'Playfair Display',serif;color:var(--ink);margin-bottom:8px}
-    .publish{margin-top:42px;background:#eae4d6;border:1px solid #ddd2bc;padding:27px 30px;display:flex;align-items:center;justify-content:space-between;gap:20px;border-radius:5px}
-    .publish h3{font:600 21px 'Playfair Display',serif;margin:0 0 5px}
-    .publish p{font-size:12px;color:#6d7068;margin:0;line-height:1.6}
-    .publish a{background:var(--green);color:#fff;padding:12px 17px;border-radius:3px;font-size:12px;font-weight:700;white-space:nowrap}
-    footer{background:#17251f;color:#bfc7bd;padding:26px 24px;text-align:center;font-size:11px;line-height:1.7}
-    @media(max-width:760px){.nav{padding:15px 19px;align-items:flex-start;flex-direction:column}.links{gap:15px}.hero{padding:52px 21px 45px}main{padding:30px 17px 55px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.cover{height:160px}.card-body{padding:15px}.card h3{font-size:18px}}
-    @media(max-width:480px){.links{gap:11px 15px}.links a{font-size:12px}.grid{grid-template-columns:1fr}.cover{height:205px}.tools{align-items:stretch}.search-wrap{max-width:none}.filter{width:100%}.publish{align-items:flex-start;flex-direction:column;padding:23px}.publish a{width:100%;text-align:center}.section-heading h2{font-size:22px}}
-  </style>
-</head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2c3e50">
+<title>El Archivo - El Ágora</title>
+<link href="https://fonts.googleapis.com/css?family=Open+Sans:400,600,700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 'Open Sans',Helvetica,Arial,sans-serif;color:#333;background:#f2f2f2}a{color:#2a6ebb;text-decoration:none}a:hover{text-decoration:underline}
+.barra{background:#2c3e50;border-bottom:3px solid #2a6ebb}.contenedor{max-width:980px;margin:0 auto;padding:0 15px}.barra .contenedor{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}.logo{font: bold 26px Georgia,serif;color:#fff;padding:14px 0}.menu{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap}.menu a{display:block;padding:20px 11px;color:#ecf0f1;font-size:13px;font-weight:600}.menu a:hover,.menu a.activo{background:#2a6ebb;color:#fff;text-decoration:none}
+.banner{background:#2a6ebb;color:#fff;text-align:center;padding:55px 15px 58px;border-bottom:1px solid #1f5799}.banner .eyebrow{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#dce9f8}.banner h1{font:42px/1.2 Georgia,serif;margin:8px 0 12px}.banner p{font-size:17px;margin:0 auto;max-width:650px;color:#e3edf9}
+main{max-width:980px;margin:auto;padding:35px 15px 65px}.intro{background:#fff;border:1px solid #ddd;border-left:4px solid #2a6ebb;padding:18px 20px;margin-bottom:24px}.intro p{margin:0;color:#555}
+.tools{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 23px}.search{flex:1;min-width:220px}.search input,.filter{width:100%;padding:12px 13px;border:1px solid #ccc;border-radius:3px;background:#fff;font:inherit;color:#333}.filter{width:auto;min-width:180px}
+.heading{display:flex;align-items:baseline;justify-content:space-between;gap:10px;border-bottom:1px solid #d5d5d5;margin-bottom:20px}.heading h2{font:28px Georgia,serif;color:#2c3e50;margin:0 0 8px}.count{font-size:13px;color:#777}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.card{background:#fff;border:1px solid #ddd;border-top:4px solid #2a6ebb;padding:19px;display:flex;flex-direction:column;min-width:0}.card.poema{border-top-color:#27ae60}.meta{font-size:12px;color:#777;text-transform:uppercase;letter-spacing:1px;font-weight:700}.card h3{font: bold 23px/1.25 Georgia,serif;color:#2c3e50;margin:7px 0 3px;overflow-wrap:anywhere}.author{font-size:13px;color:#777;margin:0 0 13px}.excerpt{font:15px/1.75 Georgia,serif;color:#444;margin:0 0 17px;overflow-wrap:anywhere}.excerpt.poem{white-space:normal;padding:2px 0 2px 14px;border-left:2px solid #d8e8dc}.excerpt.poem p{margin:0 0 .45em}.excerpt.poem br{display:block;content:"";margin-top:0}.excerpt.prose{white-space:normal}.cover{max-height:220px;overflow:hidden;margin:0 0 14px;background:#eef2f5;text-align:center}.cover img{display:block;max-width:100%;max-height:220px;margin:auto;object-fit:contain}.foot{border-top:1px solid #eee;padding-top:12px;margin-top:auto;display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:12px;color:#888}.open{font-weight:700;color:#2a6ebb}.empty{grid-column:1/-1;background:#fff;border:1px dashed #bbb;padding:35px 20px;text-align:center;color:#777}.empty strong{display:block;font: bold 22px Georgia,serif;color:#2c3e50;margin-bottom:7px}.publish{margin-top:32px;background:#fff;border:1px solid #ddd;padding:22px;display:flex;align-items:center;justify-content:space-between;gap:18px}.publish h2{font:24px Georgia,serif;color:#2c3e50;margin:0 0 4px}.publish p{margin:0;color:#666;font-size:14px}.boton{display:inline-block;background:#27ae60;color:#fff;padding:11px 20px;font-weight:700;border-bottom:3px solid #1e8449;border-radius:3px;white-space:nowrap}.boton:hover{background:#2ecc71;text-decoration:none}.pie{background:#2c3e50;color:#bdc3c7;padding:25px 15px;text-align:center;font-size:13px;border-top:3px solid #2a6ebb}
+@media(max-width:700px){.barra .contenedor{display:block}.menu{display:flex;gap:0}.menu a{padding:10px 8px}.banner h1{font-size:34px}.grid{grid-template-columns:1fr}.publish{align-items:flex-start;flex-direction:column}.boton{width:100%;text-align:center}.filter{width:100%}}
+</style></head>
 <body>
-  <header class="topbar">
-    <nav class="nav" aria-label="Navegación principal">
-      <a class="brand" href="index.html">
-        <svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,10 10,35 90,35" fill="#d4af37"/><rect x="20" y="40" width="8" height="40" fill="#d4af37"/><rect x="46" y="40" width="8" height="40" fill="#d4af37"/><rect x="72" y="40" width="8" height="40" fill="#d4af37"/><rect x="10" y="85" width="80" height="8" fill="#d4af37"/></svg>
-        <span>El Ágora</span>
-      </a>
-      <div class="links">
-        <a href="index.html">Inicio</a>
-        <a href="talleres.html">Talleres</a>
-        <a href="museo.html">Museo</a>
-        <a href="enciclopedia.html">Enciclopedia</a>
-        <a class="active" href="archivo.html">El Archivo</a>
-        <a href="editor.html">Editor</a>
-        <a class="nav-cta" href="subir.html">Publicar una obra</a>
-      </div>
-    </nav>
-  </header>
-
-  <section class="hero">
-    <div class="hero-inner">
-      <div class="eyebrow">Biblioteca abierta · El Ágora</div>
-      <h1>El Archivo</h1>
-      <p>Un lugar para conservar, descubrir y compartir las ideas. Obras clásicas y creaciones de una comunidad que escribe, piensa e imagina.</p>
-      <div class="hero-bottom"><span class="ornament"></span><span>LECTURA · CONOCIMIENTO · CREACIÓN</span></div>
-    </div>
-  </section>
-
-  <main>
-    <div class="tools">
-      <label class="search-wrap"><span aria-hidden="true">⌕</span><input id="buscar" class="search" type="search" placeholder="Buscar por título, autor o palabra…" aria-label="Buscar obras"></label>
-      <select id="filtro-tipo" class="filter" aria-label="Filtrar por tipo de obra">
-        <option value="">Todos los géneros</option>
-      </select>
-    </div>
-    <div class="section-heading">
-      <h2>Obras de la biblioteca</h2>
-      <span class="count" id="contador">Cargando colección…</span>
-    </div>
-    <section class="grid" id="obras-comunidad" aria-live="polite">
-      <div class="empty"><strong>Abriendo las puertas del Archivo</strong>Estamos preparando la colección…</div>
-    </section>
-    <section class="publish">
-      <div><h3>Tu obra también tiene un lugar aquí</h3><p>Comparte un poema, relato, ensayo, novela o investigación con la comunidad.</p></div>
-      <a href="subir.html">Entrar al espacio de publicación →</a>
-    </section>
-  </main>
-
-  <footer>© 2026 El Ágora · Un proyecto de Neoilustración · Una biblioteca abierta a las ideas</footer>
-
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
-  <script>
-    const archivoDb = supabase.createClient(
-      "https://fuounmhcefcihedcyfrm.supabase.co",
-      "sb_publishable_UTg5R1cbof_dtn9YRrYPzg_5EJ9u2LA"
-    );
-    const grid = document.getElementById("obras-comunidad");
-    const contador = document.getElementById("contador");
-    const buscador = document.getElementById("buscar");
-    const filtro = document.getElementById("filtro-tipo");
-    let todasLasObras = [];
-
-    function textoPlano(html){
-      const limpio = DOMPurify.sanitize(html || "", {USE_PROFILES:{html:true}});
-      const nodo = document.createElement("div");
-      nodo.innerHTML = limpio;
-      return (nodo.textContent || "").replace(/\s+/g," ").trim();
-    }
-    function iconoTipo(tipo){
-      const t=(tipo||"").toLowerCase();
-      if(t.includes("poema")||t.includes("poes"))return "✧";
-      if(t.includes("novela")||t.includes("relato")||t.includes("cuento"))return "❧";
-      if(t.includes("tesis")||t.includes("ensayo")||t.includes("investig"))return "§";
-      if(t.includes("teatro")||t.includes("drama"))return "¶";
-      return "✦";
-    }
-    function crearTarjeta(obra){
-      const card=document.createElement("article");card.className="card";
-      const cover=document.createElement("div");cover.className="cover";
-      const label=document.createElement("span");label.className="cover-label";label.textContent=obra.tipo||"Obra";cover.appendChild(label);
-      if(obra.archivo_path && /\.(jpg|jpeg|png|webp)$/i.test(obra.archivo_path)){
-        const {data}=archivoDb.storage.from("obras").getPublicUrl(obra.archivo_path);
-        const img=document.createElement("img");img.src=data.publicUrl;img.alt="Portada de "+(obra.titulo||"la obra");img.loading="lazy";cover.appendChild(img);
-      }else{
-        const symbol=document.createElement("span");symbol.className="symbol";
-        symbol.textContent=obra.archivo_path ? (/\.pdf$/i.test(obra.archivo_path)?"PDF":"DOC") : iconoTipo(obra.tipo);
-        cover.appendChild(symbol);
-      }
-      const body=document.createElement("div");body.className="card-body";
-      const tag=document.createElement("div");tag.className="tag";tag.textContent=obra.tipo||"Obra";body.appendChild(tag);
-      const title=document.createElement("h3");title.textContent=obra.titulo||"Obra sin título";body.appendChild(title);
-      const author=document.createElement("p");author.className="author";author.textContent="Por "+(obra.autoria||"Autoría no indicada");body.appendChild(author);
-      if(obra.texto){
-        const excerpt=document.createElement("p");excerpt.className="excerpt";excerpt.textContent=textoPlano(obra.texto);body.appendChild(excerpt);
-      }else if(obra.archivo_path){
-        const excerpt=document.createElement("p");excerpt.className="excerpt";excerpt.textContent="Documento compartido con la comunidad de El Ágora.";body.appendChild(excerpt);
-      }
-      const foot=document.createElement("div");foot.className="card-foot";
-      const date=document.createElement("span");date.className="date";date.textContent=obra.created_at?new Date(obra.created_at).toLocaleDateString("es-ES",{day:"numeric",month:"short",year:"numeric"}):"";
-      foot.appendChild(date);
-      if(obra.archivo_path){
-        const {data}=archivoDb.storage.from("obras").getPublicUrl(obra.archivo_path);
-        const link=document.createElement("a");link.className="open";link.href=data.publicUrl;link.target="_blank";link.rel="noopener noreferrer";link.textContent="Leer obra ↗";foot.appendChild(link);
-      }else{
-        const marker=document.createElement("span");marker.className="open";marker.textContent="Texto completo";foot.appendChild(marker);
-      }
-      body.appendChild(foot);card.appendChild(cover);card.appendChild(body);return card;
-    }
-    function renderizar(){
-      const q=buscador.value.trim().toLocaleLowerCase("es");
-      const tipo=filtro.value;
-      const filtradas=todasLasObras.filter(o=>{
-        const coincideTipo=!tipo || (o.tipo||"Sin clasificar")===tipo;
-        const texto=[o.titulo,o.autoria,o.tipo,textoPlano(o.texto)].join(" ").toLocaleLowerCase("es");
-        return coincideTipo && texto.includes(q);
-      });
-      contador.textContent=filtradas.length+" "+(filtradas.length===1?"obra":"obras");
-      grid.innerHTML="";
-      if(!filtradas.length){
-        const empty=document.createElement("div");empty.className="empty";
-        const strong=document.createElement("strong");strong.textContent=todasLasObras.length?"No encontramos coincidencias":"El Archivo aún está esperando su primera obra";
-        const p=document.createElement("span");p.textContent=todasLasObras.length?"Prueba con otro término o cambia el género seleccionado.":"Puedes inaugurar la colección compartiendo tu creación.";
-        empty.appendChild(strong);empty.appendChild(p);grid.appendChild(empty);return;
-      }
-      filtradas.forEach(o=>grid.appendChild(crearTarjeta(o)));
-    }
-    async function cargarObrasArchivo(){
-      try{
-        const {data,error}=await archivoDb.from("obras").select("id,titulo,autoria,tipo,texto,archivo_path,created_at").eq("publicado",true).order("created_at",{ascending:false});
-        if(error)throw error;
-        todasLasObras=data||[];
-        const tipos=[...new Set(todasLasObras.map(o=>o.tipo||"Sin clasificar"))].sort((a,b)=>a.localeCompare(b,"es"));
-        tipos.forEach(tipo=>{const option=document.createElement("option");option.value=tipo;option.textContent=tipo;filtro.appendChild(option)});
-        renderizar();
-      }catch(err){
-        console.error("Error cargando El Archivo:",err);
-        contador.textContent="Colección no disponible";
-        grid.innerHTML='<div class="empty"><strong>No se pudo abrir el Archivo</strong>Comprueba la conexión y las políticas de lectura de Supabase. Recarga la página para intentarlo de nuevo.</div>';
-      }
-    }
-    buscador.addEventListener("input",renderizar);
-    filtro.addEventListener("change",renderizar);
-    cargarObrasArchivo();
-  </script>
-</body>
-</html>
+<header class="barra"><nav class="contenedor" aria-label="Navegación principal"><a class="logo" href="index.html">El Ágora</a><ul class="menu">
+<li><a href="index.html">Inicio</a></li><li><a href="lector.html">Artículos</a></li><li><a href="talleres.html">Talleres</a></li><li><a href="museo.html">Museo</a></li><li><a href="enciclopedia.html">Enciclopedia</a></li><li><a class="activo" href="archivo.html">El Archivo</a></li><li><a href="subir.html">Publicar</a></li>
+</ul></nav></header>
+<section class="banner"><div class="contenedor"><div class="eyebrow">Lectura · Conocimiento · Creación</div><h1>El Archivo</h1><p>La biblioteca abierta de El Ágora: poemas, relatos, novelas, ensayos, investigaciones y documentos compartidos por sus autores.</p></div></section>
+<main>
+<div class="intro"><p>Cada obra conserva su voz y su forma: <strong>la poesía se presenta en versos</strong>; los relatos, ensayos y demás textos se leen en prosa.</p></div>
+<div class="tools"><label class="search"><input id="buscar" type="search" placeholder="Buscar por título, autor o contenido…" aria-label="Buscar obras"></label><select id="filtro-tipo" class="filter" aria-label="Filtrar por tipo"><option value="">Todos los géneros</option></select></div>
+<div class="heading"><h2>Obras de la biblioteca</h2><span class="count" id="contador">Cargando colección…</span></div>
+<section class="grid" id="obras-comunidad" aria-live="polite"><div class="empty"><strong>Abriendo el Archivo</strong>Estamos preparando la colección…</div></section>
+<section class="publish"><div><h2>¿Tienes algo que compartir?</h2><p>Publica directamente tu poema, relato, ensayo, novela o investigación.</p></div><a class="boton" href="subir.html">Publicar una obra</a></section>
+</main><footer class="pie">© 2026 El Ágora · Un proyecto de Neoilustración · Una biblioteca abierta a las ideas</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+<script>
+const db=supabase.createClient("https://fuounmhcefcihedcyfrm.supabase.co","sb_publishable_UTg5R1cbof_dtn9YRrYPzg_5EJ9u2LA");
+const grid=document.getElementById("obras-comunidad"),contador=document.getElementById("contador"),buscar=document.getElementById("buscar"),filtro=document.getElementById("filtro-tipo");
+let obras=[];
+function esPoema(o){return /poema|poes[ií]a/i.test(o.tipo||"")}
+function limpio(html){return DOMPurify.sanitize(html||"",{USE_PROFILES:{html:true}})}
+function plano(html){const n=document.createElement("div");n.innerHTML=limpio(html);return(n.textContent||"").replace(/\s+/g," ").trim()}
+function tarjeta(o){
+ const card=document.createElement("article");card.className="card"+(esPoema(o)?" poema":"");
+ const tipo=document.createElement("div");tipo.className="meta";tipo.textContent=o.tipo||"Obra";card.appendChild(tipo);
+ const h=document.createElement("h3");h.textContent=o.titulo||"Obra sin título";card.appendChild(h);
+ const author=document.createElement("p");author.className="author";author.textContent="Por "+(o.autoria||"Autoría no indicada");card.appendChild(author);
+ if(o.archivo_path&&/\.(jpg|jpeg|png|webp)$/i.test(o.archivo_path)){const u=db.storage.from("obras").getPublicUrl(o.archivo_path).data.publicUrl;const wrap=document.createElement("div");wrap.className="cover";const img=document.createElement("img");img.src=u;img.alt="Imagen de "+(o.titulo||"la obra");img.loading="lazy";wrap.appendChild(img);card.appendChild(wrap)}
+ if(o.texto){const ex=document.createElement("div");ex.className="excerpt "+(esPoema(o)?"poem":"prose");if(esPoema(o)){ex.innerHTML=limpio(o.texto)}else{ex.textContent=plano(o.texto)}card.appendChild(ex)}
+ else if(o.archivo_path){const ex=document.createElement("p");ex.className="excerpt prose";ex.textContent="Documento compartido con la comunidad de El Ágora.";card.appendChild(ex)}
+ const foot=document.createElement("div");foot.className="foot";const date=document.createElement("span");date.textContent=o.created_at?new Date(o.created_at).toLocaleDateString("es-ES",{day:"numeric",month:"short",year:"numeric"}):"";foot.appendChild(date);
+ if(o.archivo_path){const url=db.storage.from("obras").getPublicUrl(o.archivo_path).data.publicUrl;const a=document.createElement("a");a.className="open";a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.textContent="Abrir obra ↗";foot.appendChild(a)}
+ card.appendChild(foot);return card
+}
+function render(){const q=buscar.value.trim().toLocaleLowerCase("es"),t=filtro.value;const list=obras.filter(o=>(!t||(o.tipo||"Sin clasificar")===t)&&[o.titulo,o.autoria,o.tipo,plano(o.texto)].join(" ").toLocaleLowerCase("es").includes(q));contador.textContent=list.length+" "+(list.length===1?"obra":"obras");grid.innerHTML="";if(!list.length){const e=document.createElement("div");e.className="empty";const b=document.createElement("strong");b.textContent=obras.length?"No hay coincidencias":"El Archivo espera su primera obra";const p=document.createElement("span");p.textContent=obras.length?"Prueba con otra búsqueda o género.":"Puedes inaugurar la colección compartiendo tu creación.";e.append(b,p);grid.appendChild(e);return}list.forEach(o=>grid.appendChild(tarjeta(o)))}
+async function cargar(){try{const{data,error}=await db.from("obras").select("id,titulo,autoria,tipo,texto,archivo_path,created_at").eq("publicado",true).order("created_at",{ascending:false});if(error)throw error;obras=data||[];[...new Set(obras.map(o=>o.tipo||"Sin clasificar"))].sort((a,b)=>a.localeCompare(b,"es")).forEach(t=>{const op=document.createElement("option");op.value=t;op.textContent=t;filtro.appendChild(op)});render()}catch(e){console.error(e);contador.textContent="Colección no disponible";grid.innerHTML='<div class="empty"><strong>No se pudo abrir el Archivo</strong>Comprueba la conexión y las políticas de lectura de Supabase.</div>'}}
+buscar.addEventListener("input",render);filtro.addEventListener("change",render);cargar();
+</script></body></html>
