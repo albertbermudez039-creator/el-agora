@@ -124,7 +124,7 @@ function conexion(){
     c.innerHTML='Conectado con GitHub. <br><button class="boton gris" id="quitar">Quitar token</button>';
     $('quitar').onclick=function(){localStorage.removeItem('agora_token');conexion()};
   }else{
-    c.innerHTML='<label for="tk" style="margin-top:0">Token de GitHub (solo se guarda en este navegador)</label><input type="password" id="tk" placeholder="github_pat_..."><button class="boton azul" id="gtk">Guardar token</button>';
+    c.innerHTML='<label for="tk" style="margin-top:0">Código secreto (solo se guarda en este navegador)</label><input type="password" id="tk" placeholder="github_pat_..."><button class="boton azul" id="gtk">Guardar token</button>';
     $('gtk').onclick=function(){
       var v=$('tk').value.trim();
       if(v){localStorage.setItem('agora_token',v);conexion();m('Token guardado.')}
