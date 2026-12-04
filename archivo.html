@@ -44,36 +44,12 @@
             <p>La biblioteca de la Neoilustración. Libros clásicos y obras creadas por nuestra comunidad.</p>
         </div>
 
-        <div class="grid-libros">
-            <!-- Libro 1 (Clásico) -->
+        <div class="grid-libros" id="obras-comunidad">
             <div class="libro">
-                <div class="portada" style="background-image: url('https://images.unsplash.com/photo-1544947950-fa07a98d237f?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80');"></div>
-                <div class="info-libro">
-                    <span class="etiqueta">Clásico</span>
-                    <h3>La vida es sueño</h3>
-                    <p>Calderón de la Barca</p>
-                </div>
+                <div class="portada" style="background-image:url('https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=400&q=80')"></div>
+                <div class="info-libro"><span class="etiqueta">Clásico</span><h3>La vida es sueño</h3><p>Calderón de la Barca</p></div>
             </div>
-
-            <!-- Libro 2 (Comunidad) -->
-            <div class="libro">
-                <div class="portada" style="background-image: url('https://images.unsplash.com/photo-1512820790803-83ca734da794?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80');"></div>
-                <div class="info-libro">
-                    <span class="etiqueta">Comunidad</span>
-                    <h3>El valor de las sociedades</h3>
-                    <p>Andrea De la Rosa</p>
-                </div>
-            </div>
-
-            <!-- Libro 3 (Comunidad) -->
-            <div class="libro">
-                <div class="portada" style="background-image: url('https://images.unsplash.com/photo-1519682337058-a94d519337bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80');"></div>
-                <div class="info-libro">
-                    <span class="etiqueta">Comunidad</span>
-                    <h3>Vanidades</h3>
-                    <p>Poemario de Andrea De la Rosa</p>
-                </div>
-            </div>
+            <p id="estado-obras">Cargando las obras de la comunidad…</p>
         </div>
     </main>
 
@@ -82,6 +58,67 @@
             <p>© 2026 El Ágora. Un proyecto de Neoilustración. Creado por Andrea De la Rosa.</p>
         </div>
     </footer>
+
+    <style>
+      #obras-comunidad .obra-publicada{background:#fff;border:1px solid #ddd;border-radius:10px;overflow:hidden;min-width:0}
+      #obras-comunidad .obra-portada{height:180px;background:#eef0ef;display:flex;align-items:center;justify-content:center;overflow:hidden}
+      #obras-comunidad .obra-portada img{width:100%;height:100%;object-fit:cover}
+      #obras-comunidad .obra-portada .tipo-archivo{font-size:3rem;color:#596b68}
+      #obras-comunidad .obra-info{padding:16px}
+      #obras-comunidad .obra-info h3{margin:6px 0}
+      #obras-comunidad .obra-info p{margin:5px 0;color:#666}
+      #obras-comunidad .obra-info a{display:inline-block;margin-top:8px}
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+    <script>
+      const archivoDb = supabase.createClient(
+        "https://fuounmhcefcihedcyfrm.supabase.co",
+        "sb_publishable_UTg5R1cbof_dtn9YRrYPzg_5EJ9u2LA"
+      );
+      async function cargarObrasArchivo(){
+        const grid=document.getElementById("obras-comunidad");
+        const estado=document.getElementById("estado-obras");
+        try{
+          const {data:obras,error}=await archivoDb.from("obras")
+            .select("id,titulo,autoria,tipo,texto,archivo_path,created_at")
+            .eq("publicado",true).order("created_at",{ascending:false});
+          if(error) throw error;
+          estado.remove();
+          if(!obras || !obras.length){
+            const p=document.createElement("p");p.textContent="Todavía no hay obras de la comunidad. ¡Publica la primera!";
+            grid.appendChild(p);return;
+          }
+          for(const obra of obras){
+            const card=document.createElement("article");card.className="obra-publicada";
+            const cover=document.createElement("div");cover.className="obra-portada";
+            const info=document.createElement("div");info.className="obra-info";
+            const title=document.createElement("h3");title.textContent=obra.titulo;info.appendChild(title);
+            const author=document.createElement("p");author.textContent=(obra.tipo||"Obra")+" · "+(obra.autoria||"Autoría no indicada");info.appendChild(author);
+            const date=document.createElement("p");date.textContent=new Date(obra.created_at).toLocaleDateString("es-ES");info.appendChild(date);
+            if(obra.archivo_path){
+              const {data}=archivoDb.storage.from("obras").getPublicUrl(obra.archivo_path);
+              const url=data.publicUrl;
+              if(/\.(jpg|jpeg|png|webp)$/i.test(obra.archivo_path)){
+                const img=document.createElement("img");img.src=url;img.alt=obra.titulo;cover.appendChild(img);
+              }else{
+                const symbol=document.createElement("span");symbol.className="tipo-archivo";symbol.textContent=/\.pdf$/i.test(obra.archivo_path)?"PDF":"DOC";cover.appendChild(symbol);
+              }
+              const link=document.createElement("a");link.href=url;link.target="_blank";link.rel="noopener noreferrer";link.textContent="Abrir obra";info.appendChild(link);
+            }else{
+              const symbol=document.createElement("span");symbol.className="tipo-archivo";symbol.textContent="✍";cover.appendChild(symbol);
+              if(obra.texto){
+                const excerpt=document.createElement("p");excerpt.textContent=obra.texto.length>180?obra.texto.slice(0,180)+"…":obra.texto;info.appendChild(excerpt);
+              }
+            }
+            card.appendChild(cover);card.appendChild(info);grid.appendChild(card);
+          }
+        }catch(err){
+          console.error("Error cargando El Archivo:",err);
+          estado.textContent="No se pudieron cargar las obras. Comprueba la configuración de Supabase.";
+        }
+      }
+      cargarObrasArchivo();
+    </script>
 
 </body>
 </html>
