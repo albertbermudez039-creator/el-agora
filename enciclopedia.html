@@ -25,6 +25,12 @@
 .indice ol{margin:0;padding-left:20px}
 .articulo blockquote{margin:15px 0;padding:6px 18px;border-left:4px solid #ccc;color:#555}
 .letra{font-family:Georgia,serif;font-size:22px;border-bottom:1px solid #ccc;margin:22px 0 8px}
+.articulo img,.articulo video{max-width:100%;height:auto}
+.articulo figure{margin:18px 0;text-align:center}
+.articulo figcaption{font-size:14px;color:#777;margin-top:6px}
+.articulo audio{width:100%}
+.video{position:relative;padding-bottom:56.25%;height:0;margin:18px 0}
+.video iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
 @media (max-width:800px){.wiki{flex-direction:column}.lateral{width:100%}.articulo{padding:18px}}
 </style>
 </head>
@@ -48,7 +54,7 @@
     <input id="buscar" type="search" placeholder="Buscar en la enciclopedia">
     <h4>Categorías</h4>
     <ul id="cats"></ul>
-   <a class="boton azul" href="enviar.html">Proponer una entrada</a>
+    <a class="boton azul" href="enviar.html">Proponer una entrada</a>
   </aside>
   <main class="articulo" id="vista"></main>
 </div>
@@ -82,15 +88,14 @@ cats.forEach(function(c){
 function lista(){
   var q=norm(buscar.value),h='<h1>Enciclopedia de El Ágora</h1>';
   var f=todas.filter(function(e){return norm(e.titulo+' '+(e.categoria||'')+' '+(e.resumen||'')).indexOf(q)>=0});
-  if(!todas.length)h+='<p>Todavía no hay entradas. <a href="editor.html">Escribe la primera</a>.</p>';
+  if(!todas.length)h+='<p>Todavía no hay entradas. <a href="enviar.html">Propón la primera</a>.</p>';
   else if(!f.length)h+='<p>No hay resultados para esa búsqueda.</p>';
   else{
     h+='<p>'+f.length+(f.length===1?' entrada.':' entradas.')+'</p>';
-    
     var l='';
     f.forEach(function(e){
       var i=e.titulo.charAt(0).toUpperCase();
-      if(i!==l){h+='<div class="letra">'+esc(i)+'</div>';l=i}
+      if(i!==l){if(f.length>10)h+='<div class="letra">'+esc(i)+'</div>';l=i}
       h+='<p style="margin:4px 0"><a href="#'+encodeURIComponent(e.titulo)+'">'+esc(e.titulo)+'</a>'+(e.resumen?' &ndash; '+esc(e.resumen):'')+'</p>';
     });
   }
@@ -103,7 +108,7 @@ function mostrar(){
   if(!e){lista();return}
   vista.innerHTML='<p class="ruta"><a href="#">Enciclopedia</a> &raquo; '+esc(e.categoria||'Sin categoría')+'</p>'
     +'<h1>'+esc(e.titulo)+'</h1>'
-    +(e.borrador?'<p class="aviso">Borrador: solo se ve en este navegador hasta que lo publiques en entradas.js.</p>':'')
+    +(e.borrador?'<p class="aviso">Borrador: solo se ve en este navegador hasta que lo publiques.</p>':'')
     +(e.resumen?'<p class="resumen">'+esc(e.resumen)+'</p>':'')
     +'<div id="ind"></div><div id="cont">'+e.contenido+'</div>';
   var hs=document.querySelectorAll('#cont h2');
@@ -115,8 +120,8 @@ function mostrar(){
   adminBoton(e);
   window.scrollTo(0,0);
 }
-buscar.oninput=function(){if(location.hash.length>1)location.hash='';lista()};
-  var API='https://api.github.com/repos/albertbermudez039-creator/el-agora/contents/entradas.js';
+
+var API='https://api.github.com/repos/albertbermudez039-creator/el-agora/contents/entradas.js';
 function adminBoton(e){
   var tk=localStorage.getItem('agora_token');
   if(!tk&&!e.borrador)return;
@@ -149,6 +154,7 @@ function adminBoton(e){
   };
 }
 
+buscar.oninput=function(){if(location.hash.length>1)location.hash='';lista()};
 window.onhashchange=mostrar;
 mostrar();
 </script>
