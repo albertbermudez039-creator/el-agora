@@ -305,7 +305,28 @@ a:hover{text-decoration:underline}
 document.getElementById('boton-menu').onclick = function () {
   document.getElementById('menu').classList.toggle('abierto');
 };
+<style>/* RECUPERAR BOTONES DEL FORMULARIO */
+.acciones {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  position: relative !important;
+  margin-top: 30px !important;
+  min-height: 60px;
+}
 
+#enviar {
+  display: inline-block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  background: #27ae60 !important;
+  color: white !important;
+  padding: 12px 28px !important;
+  border: none !important;
+  border-radius: 4px !important;
+  font-size: 16px !important;
+  cursor: pointer !important;
+}
 /* Imágenes: se reducen en el navegador y se envían dentro del formulario */
 var MAX_IMAGENES = 3, LADO_MAX = 800, CALIDAD = 0.7;
 var imagenes = [];
