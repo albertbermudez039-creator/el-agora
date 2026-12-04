@@ -13,14 +13,23 @@
 .editor input[type=text],.editor input[type=password],.editor select{width:100%;padding:9px;border:1px solid #bbb;font:inherit}
 .conexion{background:#f6f8fa;border:1px solid #ddd;padding:10px 14px;margin-bottom:8px;font-size:14px}
 .conexion button{margin-top:8px}
+details{margin:8px 0;font-size:14px}
+details textarea{width:100%;margin:8px 0}
 .boton.rojo{background:#c0392b;border-bottom-color:#922b21}
 .herr{background:#ecf0f1;border:1px solid #bbb;border-bottom:0;margin-top:16px;padding:6px;display:flex;flex-wrap:wrap;gap:5px}
 .herr button{background:#fff;border:1px solid #bbb;border-radius:3px;padding:6px 11px;font:inherit;font-size:14px;cursor:pointer}
 .herr button:hover{background:#2a6ebb;color:#fff;border-color:#2a6ebb}
+.herr .sep{width:1px;background:#bbb;margin:0 4px}
 #texto{min-height:340px;border:1px solid #bbb;padding:15px 20px;outline:none;font-size:17px}
 #texto:focus{border-color:#2a6ebb}
 #texto h2{font-family:Georgia,serif;font-weight:normal;border-bottom:1px solid #ccc}
 #texto blockquote{margin:12px 0;padding:4px 16px;border-left:4px solid #ccc;color:#555}
+#texto img,#texto video{max-width:100%;height:auto}
+#texto figure{margin:16px 0;text-align:center}
+#texto figcaption{font-size:14px;color:#777;margin-top:6px}
+#texto audio{width:100%}
+.video{position:relative;padding-bottom:56.25%;height:0;margin:16px 0}
+.video iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
 .acc{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px}
 #msg{margin:14px 0 0;font-size:15px;font-weight:600}
 </style>
@@ -44,6 +53,11 @@
  <div class="editor">
   <h2>Editor de entradas</h2>
   <div class="conexion" id="conexion"></div>
+  <details>
+    <summary>Cargar una entrada recibida</summary>
+    <textarea id="recibida" rows="4" placeholder="Pega aquí el campo «entrada» del correo"></textarea>
+    <button class="boton azul" id="cargar" type="button">Cargar</button>
+  </details>
   <label for="abrir">Abrir una entrada</label>
   <select id="abrir"></select>
   <label for="titulo">Título</label>
@@ -64,8 +78,14 @@
     <button data-c="formatBlock" data-v="blockquote">Cita</button>
     <button data-c="link">Enlace</button>
     <button data-c="removeFormat">Quitar formato</button>
+    <span class="sep"></span>
+    <button data-c="imagen">Imagen</button>
+    <button data-c="audio">Audio</button>
+    <button data-c="video">Vídeo</button>
+    <button data-c="youtube">YouTube</button>
   </div>
   <div id="texto" contenteditable="true"></div>
+  <input type="file" id="archivo" hidden>
 
   <div class="acc">
     <button class="boton" id="publicar">Publicar</button>
@@ -87,16 +107,17 @@ document.getElementById('bm').onclick=function(){document.getElementById('menu')
 var $=function(i){return document.getElementById(i)};
 var texto=$('texto');
 var OWNER='albertbermudez039-creator',REPO='el-agora';
-var API='https://api.github.com/repos/'+OWNER+'/'+REPO+'/contents/entradas.js';
+var BASE='https://api.github.com/repos/'+OWNER+'/'+REPO+'/contents/';
+var API=BASE+'entradas.js';
 var pub=(typeof ENTRADAS!=='undefined')?ENTRADAS.slice():[];
 
 function m(t){$('msg').textContent=t}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function token(){return localStorage.getItem('agora_token')||''}
 function cab(){return {'Authorization':'Bearer '+token(),'Accept':'application/vnd.github+json'}}
 function aTexto(b){return decodeURIComponent(escape(atob(b.replace(/\s/g,''))))}
 function aB64(s){return btoa(unescape(encodeURIComponent(s)))}
 
-/* Conexión con GitHub */
 function conexion(){
   var c=$('conexion');
   if(token()){
@@ -111,7 +132,6 @@ function conexion(){
   }
 }
 
-/* Leer y escribir entradas.js en GitHub */
 function leerRepo(){
   return fetch(API,{headers:cab(),cache:'no-store'}).then(function(r){
     if(r.status===401)throw new Error('GitHub no acepta el token (bad credentials). Crea uno nuevo y guárdalo otra vez.');
@@ -136,13 +156,105 @@ function escribirRepo(lista,sha,mensaje){
   });
 }
 
-/* Editor */
+/* ---- Imágenes, audio y vídeo ---- */
+var rango=null,tipoMedia='';
+function guardarRango(){
+  var s=getSelection();
+  rango=(s.rangeCount&&texto.contains(s.anchorNode))?s.getRangeAt(0).cloneRange():null;
+}
+function insertar(h){
+  texto.focus();
+  var s=getSelection(),r=rango;
+  if(!r){r=document.createRange();r.selectNodeContents(texto);r.collapse(false)}
+  r.deleteContents();
+  var t=document.createElement('template');t.innerHTML=h;
+  var f=t.content,ultimo=f.lastChild;
+  r.insertNode(f);
+  if(ultimo){var n=document.createRange();n.setStartAfter(ultimo);n.collapse(true);s.removeAllRanges();s.addRange(n)}
+  rango=null;
+}
+function aBase64(blob){
+  return new Promise(function(ok,ko){
+    var f=new FileReader();
+    f.onload=function(){ok(f.result.split(',')[1])};
+    f.onerror=ko;f.readAsDataURL(blob);
+  });
+}
+function reducir(archivo){
+  return new Promise(function(ok){
+    if(!/^image\/(jpeg|png|webp)$/.test(archivo.type)){ok(archivo);return}
+    var img=new Image(),u=URL.createObjectURL(archivo);
+    img.onload=function(){
+      var k=Math.min(1,1600/Math.max(img.width,img.height));
+      var c=document.createElement('canvas');
+      c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+      c.toBlob(function(b){URL.revokeObjectURL(u);ok(b||archivo)},'image/jpeg',0.85);
+    };
+    img.onerror=function(){ok(archivo)};
+    img.src=u;
+  });
+}
+function subir(blob,nombre){
+  var n=nombre.toLowerCase().replace(/[^a-z0-9.]+/g,'-');
+  if(blob.type==='image/jpeg'&&!/\.jpe?g$/.test(n))n=n.replace(/\.[^.]+$/,'')+'.jpg';
+  var ruta='media/'+Date.now()+'-'+n;
+  return aBase64(blob).then(function(b64){
+    return fetch(BASE+ruta,{method:'PUT',headers:Object.assign({'Content-Type':'application/json'},cab()),body:JSON.stringify({message:'Archivo: '+n,content:b64})});
+  }).then(function(r){
+    if(r.status===401)throw new Error('GitHub no acepta el token (bad credentials).');
+    if(r.status===403||r.status===404)throw new Error('El token no tiene permiso de escritura (Contents: Read and write).');
+    if(r.status===413||r.status===422)throw new Error('GitHub no aceptó el archivo (demasiado grande o ya existe).');
+    if(!r.ok)throw new Error('Error de GitHub ('+r.status+').');
+    return ruta;
+  });
+}
+function elegir(tipo,accept){
+  if(!token()){m('Para subir archivos primero guarda tu token de GitHub (arriba).');return}
+  guardarRango();tipoMedia=tipo;
+  var a=$('archivo');a.accept=accept;a.value='';a.click();
+}
+$('archivo').onchange=function(){
+  var f=this.files[0];if(!f)return;
+  var tipo=tipoMedia,blob;
+  if(tipo!=='imagen'&&f.size>25*1024*1024){m('Ese archivo pesa más de 25 MB. Para vídeos largos usa el botón YouTube.');return}
+  var pie=tipo==='imagen'?(prompt('Pie de foto (déjalo vacío si no quieres)')||''):'';
+  m('Subiendo archivo...');
+  (tipo==='imagen'?reducir(f):Promise.resolve(f)).then(function(b){
+    blob=b;return subir(b,f.name);
+  }).then(function(ruta){
+    var u=URL.createObjectURL(blob),h;
+    if(tipo==='imagen')h='<figure><img src="'+u+'" data-ruta="'+ruta+'" alt="'+esc(pie)+'">'+(pie?'<figcaption>'+esc(pie)+'</figcaption>':'')+'</figure><p><br></p>';
+    else if(tipo==='audio')h='<p><audio controls src="'+u+'" data-ruta="'+ruta+'"></audio></p>';
+    else h='<p><video controls src="'+u+'" data-ruta="'+ruta+'"></video></p>';
+    insertar(h);
+    m('Archivo subido e insertado. Pulsa Publicar para que se vea en la enciclopedia.');
+  }).catch(function(e){m(e.message)});
+};
+function contenidoFinal(){
+  var c=texto.cloneNode(true);
+  c.querySelectorAll('[data-ruta]').forEach(function(n){n.setAttribute('src',n.getAttribute('data-ruta'));n.removeAttribute('data-ruta')});
+  return c.innerHTML;
+}
+
+/* ---- Barra de herramientas ---- */
 $('herr').onmousedown=function(e){e.preventDefault()};
 $('herr').onclick=function(e){
   var b=e.target.closest('button');if(!b)return;
   var c=b.getAttribute('data-c'),v=b.getAttribute('data-v');
+  if(c==='imagen'){elegir('imagen','image/*');return}
+  if(c==='audio'){elegir('audio','audio/*');return}
+  if(c==='video'){elegir('video','video/mp4,video/webm');return}
+  if(c==='youtube'){
+    guardarRango();
+    var u=prompt('Pega el enlace del vídeo de YouTube');
+    var id=u&&u.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);
+    if(!id){if(u)m('No reconozco ese enlace de YouTube.');return}
+    insertar('<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/'+id[1]+'" allowfullscreen loading="lazy"></iframe></div><p><br></p>');
+    return;
+  }
   texto.focus();
-  if(c==='link'){var u=prompt('Dirección del enlace (https://...)');if(u)document.execCommand('createLink',false,u)}
+  if(c==='link'){var l=prompt('Dirección del enlace (https://...)');if(l)document.execCommand('createLink',false,l)}
   else if(c==='formatBlock')document.execCommand(c,false,v);
   else document.execCommand(c,false,null);
 };
@@ -150,8 +262,10 @@ texto.addEventListener('paste',function(e){
   e.preventDefault();
   document.execCommand('insertText',false,(e.clipboardData||window.clipboardData).getData('text'));
 });
+
+/* ---- Borradores y publicación ---- */
 function borradores(){try{return JSON.parse(localStorage.getItem('agora_borradores')||'[]')}catch(e){return[]}}
-function datos(){return {titulo:$('titulo').value.trim(),categoria:$('categoria').value.trim(),resumen:$('resumen').value.trim(),contenido:texto.innerHTML}}
+function datos(){return {titulo:$('titulo').value.trim(),categoria:$('categoria').value.trim(),resumen:$('resumen').value.trim(),contenido:contenidoFinal()}}
 function refrescar(){
   var s=$('abrir'),h='<option value="">Nueva entrada</option>';
   if(pub.length){h+='<optgroup label="Publicadas">';pub.forEach(function(e,i){h+='<option value="p'+i+'"></option>'});h+='</optgroup>'}
@@ -166,7 +280,7 @@ $('abrir').onchange=function(){
   $('titulo').value=e?e.titulo:'';$('categoria').value=e?e.categoria:'';
   $('resumen').value=e?e.resumen:'';texto.innerHTML=e?e.contenido:'';
 };
-function vacio(d){if(!d.titulo||!texto.textContent.trim()){m('Falta el título o el texto.');return true}}
+function vacio(d){if(!d.titulo||(!texto.textContent.trim()&&!texto.querySelector('img,audio,video,iframe'))){m('Falta el título o el texto.');return true}}
 
 $('publicar').onclick=function(){
   var d=datos();
@@ -208,6 +322,26 @@ $('guardar').onclick=function(){
 };
 $('nuevo').onclick=function(){
   if(confirm('¿Vaciar el editor? Lo no guardado se perderá.')){$('abrir').value='';$('abrir').onchange();m('')}
+};
+
+function limpiar(h){
+  var d=new DOMParser().parseFromString(h,'text/html');
+  d.querySelectorAll('script,style,iframe,object,embed,link,meta,form').forEach(function(n){n.remove()});
+  d.querySelectorAll('*').forEach(function(n){
+    Array.from(n.attributes).forEach(function(a){
+      var k=a.name.toLowerCase();
+      if(k.indexOf('on')===0||k==='src'||k==='srcdoc'||k==='style'||(k==='href'&&!/^(https?:|mailto:|#)/i.test(a.value.trim())))n.removeAttribute(a.name);
+    });
+  });
+  return d.body.innerHTML;
+}
+$('cargar').onclick=function(){
+  try{
+    var e=JSON.parse($('recibida').value.trim());
+    $('abrir').value='';$('titulo').value=e.titulo||'';$('categoria').value=e.categoria||'';
+    $('resumen').value=e.resumen||'';texto.innerHTML=limpiar(e.contenido||'');
+    $('recibida').value='';m('Entrada cargada. Revísala y pulsa Publicar.');
+  }catch(x){m('Eso no es una entrada válida. Copia el campo «entrada» completo del correo.')}
 };
 conexion();refrescar();
 </script>
