@@ -24,6 +24,29 @@ alter table public.obras add column if not exists archivo_path text;
 alter table public.obras add column if not exists texto text;
 alter table public.obras add column if not exists descripcion text;
 
+-- Mantener sincronizados los tipos permitidos con el selector de subir.html.
+-- Esto corrige el error: violates check constraint "obras_tipo_check".
+alter table public.obras drop constraint if exists obras_tipo_check;
+alter table public.obras
+  add constraint obras_tipo_check
+  check (tipo in (
+    'poema',
+    'relato',
+    'novela',
+    'ensayo',
+    'tesis',
+    'teatro',
+    'pintura',
+    'fotografia',
+    'escultura',
+    'arte digital',
+    'música',
+    'literatura',
+    'articulo',
+    'otro'
+  ));
+
+
 create index if not exists obras_publicadas_fecha_idx on public.obras (publicado, created_at desc);
 alter table public.obras enable row level security;
 
