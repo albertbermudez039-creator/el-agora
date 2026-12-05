@@ -59,6 +59,14 @@
 .video{position:relative;padding-bottom:56.25%;height:0;margin:18px 0}
 .video iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
 @media (max-width:800px){.wiki{flex-direction:column}.lateral{width:100%}.articulo{padding:18px}}
+
+/* Imágenes y gráficas de los artículos */
+.articulo #cont .obra-figura{margin:24px auto 28px;max-width:760px;text-align:center}
+.articulo #cont .obra-figura img{display:block;width:auto;max-width:100%;max-height:760px;margin:0 auto;border:1px solid #ddd;background:#f7f7f7}
+.articulo #cont .obra-figura figcaption,.articulo #cont .grafica-limite figcaption{font-size:13px;line-height:1.55;color:#666;margin:8px auto 0;max-width:700px}
+.articulo #cont .grafica-limite{margin:24px auto;padding:14px 12px 10px;max-width:720px;border:1px solid #e1e5e9;background:#fff;text-align:center}
+.articulo #cont .grafica-limite svg{display:block;width:100%;height:auto;max-width:640px;margin:auto}
+
 </style>
 </head>
 <body>
@@ -91,7 +99,7 @@
   <p>Todas las obras, textos y ensayos publicados en esta plataforma están protegidos por derechos de autor. Prohibida su reproducción total o parcial sin el consentimiento expreso del autor.</p>
 </div></div>
 
-<script src="entradas.js?v=20261205-limites-692b785"></script>
+<script src="entradas.js?v=20261205-4dad8da"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 document.getElementById('bm').onclick=function(){document.getElementById('menu').classList.toggle('abierto')};
