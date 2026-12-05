@@ -10,6 +10,7 @@ create table if not exists public.obras (
   tipo text not null,
   texto text,
   archivo_path text,
+  descripcion text,
   user_id uuid not null references auth.users(id) on delete cascade,
   publicado boolean not null default true,
   created_at timestamptz not null default now()
@@ -21,6 +22,7 @@ alter table public.obras add column if not exists publicado boolean not null def
 alter table public.obras add column if not exists created_at timestamptz not null default now();
 alter table public.obras add column if not exists archivo_path text;
 alter table public.obras add column if not exists texto text;
+alter table public.obras add column if not exists descripcion text;
 
 create index if not exists obras_publicadas_fecha_idx on public.obras (publicado, created_at desc);
 alter table public.obras enable row level security;
