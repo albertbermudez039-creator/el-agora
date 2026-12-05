@@ -51,8 +51,12 @@ create index if not exists obras_publicadas_fecha_idx on public.obras (publicado
 alter table public.obras enable row level security;
 
 drop policy if exists "Lectura pública de obras publicadas" on public.obras;
-create policy "Lectura pública de obras publicadas" on public.obras
-for select using (publicado = true or auth.uid() = user_id);
+drop policy if exists "Ver obras publicadas sin cuenta" on public.obras;
+create policy "Ver obras publicadas sin cuenta" on public.obras
+for select to anon, authenticated
+using (publicado = true or auth.uid() = user_id);
+
+grant select on public.obras to anon, authenticated;
 
 drop policy if exists "Publicar obra propia" on public.obras;
 create policy "Publicar obra propia" on public.obras
