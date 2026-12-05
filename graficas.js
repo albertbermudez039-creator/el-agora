@@ -48,5 +48,5 @@ function draw(el){
  if(o.title)out.push('<text x="'+(m.l+W-8)+'" y="'+(m.t+19)+'" text-anchor="end" font-size="15" font-weight="600" fill="#222">'+esc(o.title)+'</text>');
  out.push('</svg>');el.innerHTML=out.join("");
 }
-window.AgoraGraph={render:function(el){try{draw(el)}catch(e){el.textContent="No se pudo dibujar la gráfica: "+e.message}},renderAll:function(root){(root||document).querySelectorAll(".grafica-matematica").forEach(draw)},compile:compile};
+window.AgoraGraph={render:function(el){try{draw(el)}catch(e){el.innerHTML="<p style=\"color:#a00;padding:12px\">Error al dibujar: "+String(e.message||e)+"</p>"}},renderAll:function(root){var nodes=(root||document).querySelectorAll(".grafica-matematica");for(var i=0;i<nodes.length;i++){this.render(nodes[i])}return nodes.length},compile:compile};
 })();
