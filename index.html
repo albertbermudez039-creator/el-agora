@@ -78,11 +78,14 @@ h2{font-family:Georgia,'Times New Roman',serif;font-size:28px;color:#2c3e50;marg
 <div class="barra">
   <div class="contenedor">
     <a class="logo" href="index.html">El Ágora</a>
-    <button class="boton-menu" id="boton-menu">Menú</button>
+    <button class="boton-menu" id="boton-menu" type="button" aria-controls="menu" aria-expanded="false">Menú</button>
     <ul class="menu" id="menu">
       <li><a class="activo" href="index.html">Inicio</a></li>
-      <li><a href="lector.html">Artículos</a></li>
+      <li><a href="museo.html">Museo</a></li>
       <li><a href="enciclopedia.html">Enciclopedia</a></li>
+          <li><a href="estudiantes.html">Estudiantes</a></li>
+          <li><a href="museo.html">Museo</a></li>
+      <li><a href="estudiantes.html">Estudiantes</a></li>
       <li><a href="archivo.html">El Archivo</a></li>
       <li><a href="subir.html">Subir</a></li>
       <li><a href="admin.html">Administración</a></li>
@@ -106,12 +109,12 @@ h2{font-family:Georgia,'Times New Roman',serif;font-size:28px;color:#2c3e50;marg
   <div class="cajas">
     <div class="caja verde">
       <p class="tema">Filosofía / Ciencia</p>
-      <h3><a href="lector.html">El valor de las sociedades</a></h3>
+      <h3><a href="museo.html">El valor de las sociedades</a></h3>
       <p>Un tratado sobre la Neoilustración, la pérdida de comunidad y los retos de la Europa actual.</p>
-      <a class="mas" href="lector.html">Leer más &raquo;</a>
+      <a class="mas" href="museo.html">Leer más &raquo;</a>
     </div>
-    <div class="caja">
-      <p class="tema">Biblioteca abierta</p>
+    <div class="caja roja"><p class="tema">Arte y mirada</p><h3><a href="museo.html">Museo</a></h3><p>Un espacio para compartir obras originales e interpretaciones personales de obras pictóricas.</p><a class="mas" href="museo.html">Visitar el Museo &raquo;</a></div>
+    <div class="caja"><p class="tema">Biblioteca abierta</p>
       <h3><a href="archivo.html">El Archivo</a></h3>
       <p>Lee y comparte poemas en verso, relatos, novelas, ensayos, tesis y otras obras de la comunidad.</p>
       <a class="mas" href="archivo.html">Entrar en El Archivo &raquo;</a>
@@ -148,7 +151,7 @@ h2{font-family:Georgia,'Times New Roman',serif;font-size:28px;color:#2c3e50;marg
       <div>
         <h4>Leer</h4>
         <ul>
-          <li><a href="lector.html">Artículos</a></li>
+          <li><a href="museo.html">Artículos</a></li>
           <li><a href="enciclopedia.html">Enciclopedia</a></li>
           <li><a href="archivo.html">El Archivo</a></li>
         </ul>
@@ -170,7 +173,7 @@ h2{font-family:Georgia,'Times New Roman',serif;font-size:28px;color:#2c3e50;marg
 
 <script>
 document.getElementById('boton-menu').onclick = function () {
-  document.getElementById('menu').classList.toggle('abierto');
+  var m=document.getElementById('menu');var abierto=m.classList.toggle('abierto');this.setAttribute('aria-expanded',abierto?'true':'false');
 };
 </script>
 </body>
