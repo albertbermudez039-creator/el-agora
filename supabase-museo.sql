@@ -19,3 +19,13 @@ drop policy if exists "Museo subir imágenes" on storage.objects;
 create policy "Museo subir imágenes" on storage.objects for insert to anon,authenticated with check (bucket_id='obras' and name like 'public/museo/%');
 drop policy if exists "Museo leer imágenes" on storage.objects;
 create policy "Museo leer imágenes" on storage.objects for select to anon,authenticated using (bucket_id='obras' and name like 'public/museo/%');
+
+-- Permitir que la cuenta administradora elimine las imágenes asociadas a obras del Museo.
+drop policy if exists "Museo eliminar imágenes administración" on storage.objects;
+create policy "Museo eliminar imágenes administración"
+on storage.objects for delete to authenticated
+using (
+  bucket_id = 'obras'
+  and name like 'public/museo/%'
+  and (auth.jwt()->>'email') = 'andrearosadel000@gmail.com'
+);
