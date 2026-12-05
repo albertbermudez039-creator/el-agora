@@ -16,7 +16,13 @@
 .lateral,.contenido{background:white;border:1px solid #d9dee3;padding:18px;min-width:0}
 .lateral{position:sticky;top:12px}.lateral h3{font:normal 20px Georgia,serif;margin:0 0 12px}
 .lateral a{display:block;color:#2a5f91;padding:5px 0;text-decoration:none}
-.articulo{padding:4px 0 25px;border-bottom:1px solid #dce1e5;margin-bottom:24px;scroll-margin-top:15px}
+.articulo{padding:0 0 12px;border-bottom:1px solid #dce1e5;margin-bottom:14px;scroll-margin-top:15px}
+.articulo>summary{display:block;cursor:pointer;list-style:none;font:normal 25px Georgia,serif;color:#24384b;padding:13px 34px 13px 4px;position:relative;border-bottom:1px solid #dce1e5}
+.articulo>summary::-webkit-details-marker{display:none}
+.articulo>summary:after{content:"＋";position:absolute;right:8px;top:12px;color:#2a6ebb;font:600 22px "Open Sans",sans-serif}
+.articulo[open]>summary:after{content:"−"}
+.articulo[open]>summary{border-bottom-color:#bfc8d0}
+.articulo .cuerpo-articulo{padding-top:8px}
 .articulo h2{font:normal 27px Georgia,serif;border-bottom:1px solid #bfc8d0;padding-bottom:8px;color:#24384b}
 .articulo h3{font:normal 20px Georgia,serif;color:#2c4c68;margin-top:24px}
 .articulo p,.articulo li{line-height:1.78}
@@ -36,7 +42,7 @@
 .termino strong{color:#294c68}
 .formula{font-family:"Cambria Math","STIX Two Math","Latin Modern Math","Times New Roman",serif;text-align:center;background:#fafbfc;border-block:1px solid #d7dce0;padding:10px;line-height:1.9;overflow-wrap:anywhere}
 .vacio{color:#687785}
-@media(max-width:760px){.layout{grid-template-columns:1fr}.lateral{position:static}.presentacion{margin:14px 10px}.layout{margin:0 10px}.contenido,.lateral{padding:14px}.articulo h2{font-size:24px}}
+@media(max-width:760px){.articulo>summary{font-size:22px}.layout{grid-template-columns:1fr}.lateral{position:static}.presentacion{margin:14px 10px}.layout{margin:0 10px}.contenido,.lateral{padding:14px}.articulo h2{font-size:24px}}
 </style>
 </head>
 <body>
@@ -70,14 +76,19 @@ function secciones(html){
 function render(){
  var q=$('buscar').value.toLocaleLowerCase('es'),cat=$('materia').value;
  var lista=articulos.filter(function(a){return (!cat||a.categoria===cat)&&(!q||(a.titulo+' '+a.categoria+' '+a.resumen+' '+texto(a.contenido)).toLocaleLowerCase('es').includes(q))});
- $('indice').innerHTML=lista.map(function(a){return '<a href="#'+slug(a.titulo)+'">'+limpio(a.titulo)+'</a>'}).join('')||'<p class="vacio">No hay conceptos con esos filtros.</p>';
+ $('indice').innerHTML=lista.map(function(a){return '<a href="#'+slug(a.titulo)+'" data-concepto="'+slug(a.titulo)+'">'+limpio(a.titulo)+'</a>'}).join('')||'<p class="vacio">No hay conceptos con esos filtros.</p>';
  $('articulos').innerHTML=lista.map(function(a){
    var sec=secciones(a.contenido),intro=(function(){var d=document.createElement('div');d.innerHTML=a.contenido||'';return texto(d.querySelector('p')?.innerHTML||a.resumen)})();
    var esquema=sec.length?sec.map(function(s,i){return '<div class="paso"><b>Paso '+(i+1)+': '+limpio(s.titulo)+'</b><p>'+limpio(s.explicacion||'Este apartado desarrolla una parte del concepto y la relaciona con la idea general.')+'</p></div>'}).join(''):'<div class="paso"><b>Idea principal</b><p>'+limpio(a.resumen||intro)+'</p></div>';
    var desarrollo=sec.map(function(s,i){return '<div class="desarrollo"><h4>'+(i+1)+'. '+limpio(s.titulo)+'</h4><p>'+limpio(s.explicacion||'Consulta el desarrollo completo que aparece a continuación.')+'</p></div>'}).join('');
-   return '<article class="articulo" id="'+slug(a.titulo)+'"><h2>'+limpio(a.titulo)+'</h2><p class="vacio">'+limpio(a.categoria||'Concepto general')+'</p><div class="idea"><strong>Idea central</strong><p>'+limpio(a.resumen||intro)+'</p><p><strong>Para empezar:</strong> identifica qué objeto, fenómeno o problema estudia este concepto. El resto del artículo explica sus partes y las relaciones entre ellas.</p></div><div class="esquema"><h3>Esquema de comprensión</h3><div class="pasos">'+esquema+'</div></div><h3>Desarrollo explicado</h3>'+desarrollo+'<details open><summary>Consultar también el texto completo</summary><div class="texto-original">'+(a.contenido||'')+'</div></details></article>';
+   return '<details class="articulo" id="'+slug(a.titulo)+'"><summary>'+limpio(a.titulo)+'</summary><div class="cuerpo-articulo"><p class="vacio">'+limpio(a.categoria||'Concepto general')+'</p><div class="idea"><strong>Idea central</strong><p>'+limpio(a.resumen||intro)+'</p><p><strong>Para empezar:</strong> identifica qué objeto, fenómeno o problema estudia este concepto. El resto del artículo explica sus partes y las relaciones entre ellas.</p></div><div class="esquema"><h3>Esquema de comprensión</h3><div class="pasos">'+esquema+'</div></div><h3>Desarrollo explicado</h3>'+desarrollo+'<details open><summary>Consultar también el texto completo</summary><div class="texto-original">'+(a.contenido||'')+'</div></details></div></details>';
  }).join('')||'<p class="vacio">No se encontraron artículos.</p>';
 }
+$('indice').addEventListener('click',function(e){
+ var enlace=e.target.closest('a[data-concepto]');if(!enlace)return;
+ var id=enlace.getAttribute('data-concepto'),articulo=$(id);
+ if(articulo){articulo.open=true;setTimeout(function(){articulo.scrollIntoView({behavior:'smooth',block:'start'})},0)}
+});
 var categorias=Array.from(new Set(articulos.map(function(a){return a.categoria}).filter(Boolean))).sort(function(a,b){return a.localeCompare(b,'es')});
 categorias.forEach(function(c){var o=document.createElement('option');o.value=c;o.textContent=c;$('materia').appendChild(o)});
 $('buscar').addEventListener('input',render);$('materia').addEventListener('change',render);
