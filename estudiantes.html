@@ -52,7 +52,7 @@
 </section>
 <div class="contenedor layout">
 <aside class="lateral"><h3>Materias y conceptos</h3><div id="indice"></div></aside>
-<main class="contenido"><div id="articulos"></div><section class="glosa" id="glosario"><h2>Glosario general</h2><p>Definiciones breves de los conceptos y términos esenciales que aparecen en los artículos.</p><div id="terminos"></div></section></main>
+<main class="contenido"><div id="articulos"></div><section class="glosa" id="glosario"><h2>Glosario general</h2><p>Definiciones breves de los conceptos y términos esenciales que aparecen en los artículos.</p><input id="buscarGlosario" type="search" placeholder="Buscar una palabra del glosario" aria-label="Buscar en el glosario" style="width:100%;padding:10px;border:1px solid #c8d0d8;font:inherit;margin:10px 0 16px"><p id="cuentaGlosario" class="vacio" aria-live="polite"></p><div id="terminos"></div></section></main>
 </div>
 <div class="pie"><div class="contenedor"><p>&copy; 2026 El Ágora. Un proyecto de Neoilustración.</p></div></div>
 <script src="entradas.js?v=20261205-edicion-estudiantes-1"></script>
@@ -81,20 +81,74 @@ function render(){
 var categorias=Array.from(new Set(articulos.map(function(a){return a.categoria}).filter(Boolean))).sort(function(a,b){return a.localeCompare(b,'es')});
 categorias.forEach(function(c){var o=document.createElement('option');o.value=c;o.textContent=c;$('materia').appendChild(o)});
 $('buscar').addEventListener('input',render);$('materia').addEventListener('change',render);
+var DEFINICIONES_GLOSARIO = [
+["Arte en el siglo XXI","Conjunto plural de prácticas artísticas contemporáneas. Incluye artes visuales, literatura, música, escultura, medios digitales y formas híbridas; no corresponde a un único estilo."],
+["Barroco","Movimiento cultural y artístico desarrollado, con diferencias regionales, principalmente entre los siglos XVII y comienzos del XVIII. Se reconoce por la variedad de sus formas, el dinamismo, los contrastes y la relación entre arte, sociedad y poder."],
+["Concepto de límite","Idea matemática que describe el valor al que se aproxima una función cuando la variable se acerca a un punto o crece o decrece sin límite. No exige que la función alcance ese valor."],
+["El Antiguo Régimen","Nombre dado al conjunto de estructuras políticas, sociales y económicas predominantes en buena parte de Europa antes de las revoluciones liberales. Incluía sociedades estamentales y privilegios, aunque variaba según el territorio."],
+["Ensayo (género literario)","Texto en prosa en el que una persona desarrolla, examina y argumenta una interpretación o reflexión sobre un asunto. No se limita a enumerar información: organiza una perspectiva razonada."],
+["Equivalencia psíquica","Modo de funcionamiento descrito en la teoría de la mentalización en el que una experiencia interna se vive como si reflejara directamente la realidad externa. Una emoción intensa, por ejemplo, puede sentirse como prueba de que algo es cierto."],
+["Error absoluto y relativo","El error absoluto mide la diferencia en valor absoluto entre una medida aproximada y el valor de referencia. El error relativo compara esa diferencia con el valor de referencia y permite valorar su tamaño proporcional."],
+["Ficcionalidad","Propiedad por la que una obra construye un mundo representado. Los hechos de ese mundo pueden ser inventados o combinar elementos reales e imaginarios; el autor, el narrador y la voz de los personajes no son necesariamente la misma instancia."],
+["Hidrocarburos","Compuestos químicos formados exclusivamente por carbono e hidrógeno. Se clasifican atendiendo a su estructura y a sus enlaces, por ejemplo en alcanos, alquenos, alquinos y compuestos aromáticos."],
+["Interés simple y compuesto","Dos formas de calcular el rendimiento de un capital. En el interés simple, los intereses se calculan sobre el capital inicial; en el compuesto, los intereses acumulados se incorporan al capital para periodos posteriores."],
+["La célula","Unidad estructural y funcional básica de los seres vivos. Está delimitada por una membrana y contiene material genético y componentes que realizan funciones vitales; su organización varía entre tipos celulares."],
+["Lírica (género literario)","Género literario en el que una voz poética presenta experiencias, emociones, percepciones o reflexiones mediante un lenguaje elaborado. La voz poética no debe identificarse automáticamente con el autor biográfico."],
+["Logaritmo","Operación inversa de la potenciación: logaritmo de un número positivo en una base admisible es el exponente al que hay que elevar esa base para obtener dicho número."],
+["Metacognición","Conocimiento que una persona tiene sobre sus propios procesos cognitivos y capacidad para regularlos. Incluye planificar, supervisar y evaluar cómo se comprende, recuerda o resuelve una tarea."],
+["Moral y ética","La moral reúne normas, valores y prácticas mediante los que una comunidad o persona orienta su conducta. La ética es la reflexión crítica y razonada sobre esas normas, valores y decisiones."],
+["Monomios y polinomios","Un monomio es una expresión algebraica formada por un producto de un número y potencias de variables con exponentes enteros no negativos. Un polinomio es una suma finita de monomios."],
+["Niveles de organización de la materia viva","Formas jerárquicas de organizar la materia relacionada con la vida, desde moléculas y orgánulos hasta células, tejidos, órganos, organismos, poblaciones, comunidades y ecosistemas. La clasificación puede variar según el nivel estudiado."],
+["Notación científica","Forma de escribir números como el producto de un coeficiente y una potencia de diez, normalmente con el valor absoluto del coeficiente mayor o igual que uno y menor que diez."],
+["Número áureo y sucesión de Fibonacci","El número áureo es la constante φ=(1+√5)/2. La sucesión de Fibonacci se define porque cada término, desde el tercero, es la suma de los dos anteriores; el cociente de términos consecutivos se aproxima a φ."],
+["Orientación sexual","Patrón de atracción sexual que una persona puede experimentar. No es lo mismo que conducta, identidad de género o etiqueta elegida, y no todas las personas utilizan una denominación fija."],
+["Proporcionalidad","Relación entre magnitudes en la que un cambio en una de ellas se vincula de una manera determinada con el cambio de la otra. Puede ser directa, inversa o responder a modelos más complejos; no toda relación entre magnitudes es proporcional."],
+["Romanticismo","Movimiento cultural y artístico de amplia diversidad, desarrollado desde finales del siglo XVIII y durante el XIX en distintas regiones. Dio especial importancia a la imaginación, la subjetividad, la naturaleza, la historia y las tensiones entre individuo y sociedad."],
+["Símbolo y cómputo","Un símbolo es una representación que puede remitir a un objeto, idea o relación. El cómputo consiste en operar siguiendo reglas sobre representaciones; que un sistema manipule símbolos no garantiza por sí solo que comprenda su significado."],
+["Simbolismo","Movimiento literario y artístico de finales del siglo XIX que recurrió a símbolos, correspondencias, sugerencias y asociaciones para expresar dimensiones de la experiencia que no siempre se presentan de forma directa."],
+["Vasos comunicantes","Recipientes conectados por su parte inferior que permiten el paso de un fluido. En equilibrio, para un mismo fluido en reposo y bajo la misma presión externa, las superficies libres alcanzan la misma altura."]
+];
+var TERMINOS_COMPLEMENTARIOS = [
+["Alegoría","Representación continuada en la que personajes, acciones u objetos adquieren un sentido que remite a ideas abstractas."],
+["Aromaticidad","Propiedad electrónica de ciertos sistemas cíclicos conjugados que les confiere una estabilidad característica; no significa simplemente que una sustancia tenga olor."],
+["Asíntota","Recta a la que una curva se aproxima en determinadas condiciones. Puede ser vertical, horizontal u oblicua."],
+["Base de un logaritmo","Número positivo distinto de uno que se eleva al exponente buscado para obtener el argumento del logaritmo."],
+["Capital","Cantidad de dinero inicial o principal sobre la que se calcula un interés."],
+["Claroscuro","Uso de contrastes entre zonas iluminadas y oscuras para modelar volúmenes, crear profundidad o dirigir la atención."],
+["Coeficiente","Factor numérico que multiplica a una variable o expresión. En notación científica, es el número que multiplica a la potencia de diez."],
+["Deslocalización electrónica","Distribución de electrones sobre varios átomos de una molécula, en lugar de quedar asociados a un único enlace entre dos átomos."],
+["Dominio","Conjunto de valores de entrada para los que una función o expresión matemática está definida."],
+["Ética normativa","Rama de la ética que estudia qué acciones, normas o principios pueden considerarse correctos y por qué."],
+["Función","Relación que asigna a cada elemento de un conjunto de partida exactamente un elemento de un conjunto de llegada."],
+["Función exponencial","Función en la que la variable aparece en el exponente, como a elevado a x, con base positiva."],
+["Función logarítmica","Función inversa de una función exponencial de base positiva distinta de uno; su dominio real está formado por los números positivos."],
+["Interés","Cantidad que se paga o se recibe por el uso de un capital durante un periodo."],
+["Límite lateral","Valor al que se aproxima una función cuando la variable se acerca a un punto únicamente por la izquierda o por la derecha."],
+["Mentalización","Capacidad de interpretar la conducta propia y ajena considerando estados mentales como deseos, emociones, intenciones y creencias."],
+["Monomio semejante","Monomio que tiene la misma parte literal que otro: las mismas variables elevadas a los mismos exponentes. Solo cambia el coeficiente."],
+["Narrador","Instancia textual que cuenta los acontecimientos de una narración. No tiene por qué coincidir con el autor real."],
+["Número irracional","Número real que no puede expresarse como cociente de dos enteros. Su desarrollo decimal es infinito y no periódico."],
+["Panteísmo","Posición filosófica o religiosa que identifica a Dios o lo divino con la totalidad de la realidad, aunque existen distintas formulaciones."],
+["Polinomio","Suma finita de monomios. En una variable, sus exponentes son enteros no negativos."],
+["Proporcionalidad directa","Relación expresada por y=kx, con k constante: al multiplicar una magnitud por un factor, la otra queda multiplicada por el mismo factor."],
+["Proporcionalidad inversa","Relación expresada por y=k/x, con k constante y x distinto de cero: el producto de las dos magnitudes permanece constante."],
+["Raíz de un polinomio","Valor de la variable que hace que el polinomio sea igual a cero."],
+["Sucesión","Lista ordenada de términos definidos mediante una regla o una relación entre sus posiciones."],
+["Tasa de interés","Porcentaje o proporción aplicado al capital para calcular el interés durante un periodo determinado."],
+["Voz poética","Instancia que habla en un poema. Puede expresar emociones o ideas sin ser una reproducción directa de la persona autora."]
+];
 function glosario(){
  var mapa=new Map();
- articulos.forEach(function(a){
-   var nombre=a.titulo.trim();mapa.set(nombre.toLocaleLowerCase('es'),{t:nombre,d:a.resumen||'Concepto desarrollado en el artículo correspondiente: '+nombre+'.'});
-   var d=document.createElement('div');d.innerHTML=a.contenido||'';
-   d.querySelectorAll('strong').forEach(function(st){
-     var t=texto(st.innerHTML).replace(/:$/,'').trim();if(t.length<3||t.length>70)return;
-     var p=st.closest('p,li')||st.parentElement,frase=texto(p.innerHTML);
-     if(!frase||frase.length<25)return;
-     var def=frase.replace(/^'+t+'\s*:?\s*/i,'').trim();
-     if(!mapa.has(t.toLocaleLowerCase('es')))mapa.set(t.toLocaleLowerCase('es'),{t:t,d:def.length>320?def.slice(0,317)+'…':def});
-   });
- });
- $('terminos').innerHTML=Array.from(mapa.values()).sort(function(a,b){return a.t.localeCompare(b.t,'es')}).map(function(x){return '<div class="termino"><strong>'+limpio(x.t)+'.</strong> '+limpio(x.d)+'</div>'}).join('');
+ DEFINICIONES_GLOSARIO.concat(TERMINOS_COMPLEMENTARIOS).forEach(function(x){mapa.set(x[0].toLocaleLowerCase('es'),{t:x[0],d:x[1]})});
+ articulos.forEach(function(a){var k=a.titulo.toLocaleLowerCase('es');if(!mapa.has(k))mapa.set(k,{t:a.titulo,d:a.resumen||'Consulta el artículo para estudiar este concepto.'})});
+ var todos=Array.from(mapa.values()).sort(function(a,b){return a.t.localeCompare(b.t,'es',{sensitivity:'base'})});
+ function pintar(){
+  var q=$('buscarGlosario').value.trim().toLocaleLowerCase('es');
+  var filtrados=todos.filter(function(x){return (x.t+' '+x.d).toLocaleLowerCase('es').includes(q)});
+  $('cuentaGlosario').textContent=filtrados.length+' términos'+(q?' encontrados':' en el glosario');
+  $('terminos').innerHTML=filtrados.map(function(x){return '<div class="termino"><strong>'+limpio(x.t)+'.</strong> '+limpio(x.d)+'</div>'}).join('')||'<p class="vacio">No se encontraron términos.</p>';
+ }
+ $('buscarGlosario').addEventListener('input',pintar);pintar();
 }
 glosario();render();
 </script>
