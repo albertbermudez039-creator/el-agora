@@ -73,6 +73,33 @@
 .articulo #cont .grafica-limite{margin:24px auto;padding:14px 12px 10px;max-width:720px;border:1px solid #e1e5e9;background:#fff;text-align:center}
 .articulo #cont .grafica-limite svg{display:block;width:100%;height:auto;max-width:640px;margin:auto}
 
+
+/* Ajuste estricto para pantallas estrechas y zoom de iOS */
+html,body{width:100%;max-width:100%;min-width:0;overflow-x:hidden}
+body{ -webkit-text-size-adjust:100%; }
+.contenedor{width:100%;max-width:980px;min-width:0}
+.wiki{width:100%;max-width:980px;min-width:0}
+.articulo{width:0;max-width:100%;min-width:0;flex:1 1 0;overflow:hidden}
+.articulo #cont,.articulo #cont *{max-width:100%;box-sizing:border-box}
+.articulo #cont p,.articulo #cont li,.articulo #cont blockquote{overflow-wrap:anywhere}
+.articulo #cont pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.articulo #cont table{display:block;width:100%;max-width:100%;overflow-x:auto}
+.articulo #cont img,.articulo #cont video,.articulo #cont iframe{max-width:100%;height:auto}
+.figura-grafica,.grafica-matematica{display:block;width:100%;max-width:100%;min-width:0}
+.grafica-matematica svg{display:block;width:100%;max-width:100%;height:auto}
+@media(max-width:800px){
+ .contenedor{padding-left:12px;padding-right:12px}
+ .wiki{display:flex;flex-direction:column;align-items:stretch;gap:12px}
+ .lateral,.articulo{width:100%;max-width:100%;min-width:0;flex:0 0 auto}
+ .articulo{padding:14px 12px}
+ .articulo h1{font-size:clamp(24px,7vw,32px);overflow-wrap:anywhere}
+ .articulo h2{font-size:clamp(20px,5.5vw,25px);overflow-wrap:anywhere}
+ .articulo #cont{width:100%;min-width:0}
+ .figura-grafica{margin:18px 0}
+ .grafica-matematica{padding:2px}
+ .pie-grafica{font-size:14px}
+}
+
 </style>
 </head>
 <body>
@@ -105,8 +132,8 @@
   <p>Todas las obras, textos y ensayos publicados en esta plataforma están protegidos por derechos de autor. Prohibida su reproducción total o parcial sin el consentimiento expreso del autor.</p>
 </div></div>
 
-<script src="entradas.js?v=20261205-motor-graficas"></script>
-<script src="graficas.js?v=20261205-3"></script>
+<script src="entradas.js?v=20261205-motor-graficas-4"></script>
+<script src="graficas.js?v=20261205-4"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 document.getElementById('bm').onclick=function(){document.getElementById('menu').classList.toggle('abierto')};
