@@ -99,7 +99,8 @@
   <p>Todas las obras, textos y ensayos publicados en esta plataforma están protegidos por derechos de autor. Prohibida su reproducción total o parcial sin el consentimiento expreso del autor.</p>
 </div></div>
 
-<script src="entradas.js?v=20261205-graficas-limite-3"></script>
+<script src="entradas.js?v=20261205-motor-graficas"></script>
+<script src="graficas.js?v=20261205-1"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 document.getElementById('bm').onclick=function(){document.getElementById('menu').classList.toggle('abierto')};
@@ -154,6 +155,7 @@ function mostrar(){
     document.getElementById('ind').innerHTML=o+'</ol></div>';
   }
   adminBoton(e);
+  if(window.AgoraGraph) AgoraGraph.renderAll(document.getElementById('cont'));
   window.scrollTo(0,0);
 }
 
