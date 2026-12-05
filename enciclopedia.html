@@ -106,7 +106,7 @@
 </div></div>
 
 <script src="entradas.js?v=20261205-motor-graficas"></script>
-<script src="graficas.js?v=20261205-1"></script>
+<script src="graficas.js?v=20261205-2"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 document.getElementById('bm').onclick=function(){document.getElementById('menu').classList.toggle('abierto')};
@@ -161,7 +161,9 @@ function mostrar(){
     document.getElementById('ind').innerHTML=o+'</ol></div>';
   }
   adminBoton(e);
-  if(window.AgoraGraph) AgoraGraph.renderAll(document.getElementById('cont'));
+  function dibujarGraficas(){if(window.AgoraGraph){var n=AgoraGraph.renderAll(document.getElementById('cont'));console.log('Gráficas de El Ágora:',n)}else{document.querySelectorAll('#cont .grafica-matematica').forEach(function(el){el.textContent='Cargando motor de gráficas…'})}}
+  dibujarGraficas();
+  if(window.requestAnimationFrame)requestAnimationFrame(dibujarGraficas);
   window.scrollTo(0,0);
 }
 
