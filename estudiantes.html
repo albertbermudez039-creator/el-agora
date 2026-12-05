@@ -17,11 +17,11 @@
 .lateral{position:sticky;top:12px}.lateral h3{font:normal 20px Georgia,serif;margin:0 0 12px}
 .lateral a{display:block;color:#2a5f91;padding:5px 0;text-decoration:none}
 .articulo{padding:0 0 12px;border-bottom:1px solid #dce1e5;margin-bottom:14px;scroll-margin-top:15px}
-.articulo>summary{display:block;cursor:pointer;list-style:none;font:normal 25px Georgia,serif;color:#24384b;padding:13px 34px 13px 4px;position:relative;border-bottom:1px solid #dce1e5}
-.articulo>summary::-webkit-details-marker{display:none}
-.articulo>summary:after{content:"＋";position:absolute;right:8px;top:12px;color:#2a6ebb;font:600 22px "Open Sans",sans-serif}
-.articulo[open]>summary:after{content:"−"}
-.articulo[open]>summary{border-bottom-color:#bfc8d0}
+.articulo-titulo{display:block;width:100%;text-align:left;cursor:pointer;background:#fff;border:0;border-bottom:1px solid #dce1e5;font:normal 25px Georgia,serif;color:#24384b;padding:13px 42px 13px 4px;position:relative}
+.articulo-titulo:after{content:"＋";position:absolute;right:10px;top:12px;color:#2a6ebb;font:600 22px "Open Sans",sans-serif}
+.articulo-titulo[aria-expanded="true"]:after{content:"−"}
+.articulo-titulo:hover{background:#f6f9fb}
+.cuerpo-articulo[hidden]{display:none}
 .articulo .cuerpo-articulo{padding-top:8px}
 .articulo h2{font:normal 27px Georgia,serif;border-bottom:1px solid #bfc8d0;padding-bottom:8px;color:#24384b}
 .articulo h3{font:normal 20px Georgia,serif;color:#2c4c68;margin-top:24px}
@@ -42,13 +42,14 @@
 .termino strong{color:#294c68}
 .formula{font-family:"Cambria Math","STIX Two Math","Latin Modern Math","Times New Roman",serif;text-align:center;background:#fafbfc;border-block:1px solid #d7dce0;padding:10px;line-height:1.9;overflow-wrap:anywhere}
 .vacio{color:#687785}
-@media(max-width:760px){.articulo>summary{font-size:22px}.layout{grid-template-columns:1fr}.lateral{position:static}.presentacion{margin:14px 10px}.layout{margin:0 10px}.contenido,.lateral{padding:14px}.articulo h2{font-size:24px}}
+@media(max-width:800px){.navegacion{width:100%}.menu{display:none;width:100%;flex-direction:column}.menu.abierto{display:flex}.menu a{padding:12px 10px;border-top:1px solid #3d566e}.barra .contenedor{flex-wrap:wrap}}
+@media(max-width:760px){.articulo-titulo{font-size:22px}.layout{grid-template-columns:1fr}.lateral{position:static}.presentacion{margin:14px 10px}.layout{margin:0 10px}.contenido,.lateral{padding:14px}.articulo h2{font-size:24px}}
 </style>
 </head>
 <body>
 <div class="barra"><div class="contenedor">
-<a class="logo" href="index.html">El Ágora</a><button class="boton-menu" id="bm">Menú</button>
-<ul class="menu" id="menu"><li><a href="index.html">Inicio</a></li><li><a href="lector.html">Artículos</a></li><li><a href="enciclopedia.html">Enciclopedia</a></li><li><a class="activo" href="estudiantes.html">Estudiantes</a></li><li><a href="archivo.html">El Archivo</a></li><li><a href="subir.html">Subir</a></li></ul>
+<a class="logo" href="index.html">El Ágora</a><button class="boton-menu" id="bm" type="button" aria-controls="menu" aria-expanded="false">Menú</button>
+<nav class="navegacion" aria-label="Navegación principal"><ul class="menu" id="menu"><li><a href="index.html">Inicio</a></li><li><a href="lector.html">Artículos</a></li><li><a href="enciclopedia.html">Enciclopedia</a></li><li><a class="activo" aria-current="page" href="estudiantes.html">Estudiantes</a></li><li><a href="archivo.html">El Archivo</a></li><li><a href="subir.html">Subir</a></li><li><a href="admin.html">Administración</a></li></ul></nav>
 </div></div>
 <section class="contenedor presentacion">
 <h1>Enciclopedia para estudiantes</h1>
@@ -61,9 +62,9 @@
 <main class="contenido"><div id="articulos"></div><section class="glosa" id="glosario"><h2>Glosario general</h2><p>Definiciones breves de los conceptos y términos esenciales que aparecen en los artículos.</p><input id="buscarGlosario" type="search" placeholder="Buscar una palabra del glosario" aria-label="Buscar en el glosario" style="width:100%;padding:10px;border:1px solid #c8d0d8;font:inherit;margin:10px 0 16px"><p id="cuentaGlosario" class="vacio" aria-live="polite"></p><div id="terminos"></div></section></main>
 </div>
 <div class="pie"><div class="contenedor"><p>&copy; 2026 El Ágora. Un proyecto de Neoilustración.</p></div></div>
-<script src="entradas.js?v=20261205-edicion-estudiantes-1"></script>
+<script src="entradas.js?v=20261205-estudiantes-render-fix-3"></script>
 <script>
-document.getElementById('bm').onclick=function(){document.getElementById('menu').classList.toggle('abierto')};
+document.getElementById('bm').onclick=function(){var m=document.getElementById('menu'),b=this;var abierto=m.classList.toggle('abierto');b.setAttribute('aria-expanded',abierto?'true':'false')};
 var articulos=Array.isArray(ENTRADAS)?ENTRADAS.slice():[];
 var $=function(id){return document.getElementById(id)};
 function texto(html){var d=document.createElement('div');d.innerHTML=html||'';return (d.textContent||'').replace(/\s+/g,' ').trim()}
@@ -79,15 +80,21 @@ function render(){
  $('indice').innerHTML=lista.map(function(a){return '<a href="#'+slug(a.titulo)+'" data-concepto="'+slug(a.titulo)+'">'+limpio(a.titulo)+'</a>'}).join('')||'<p class="vacio">No hay conceptos con esos filtros.</p>';
  $('articulos').innerHTML=lista.map(function(a){
    var sec=secciones(a.contenido),intro=(function(){var d=document.createElement('div');d.innerHTML=a.contenido||'';return texto(d.querySelector('p')?.innerHTML||a.resumen)})();
-   var esquema=sec.length?sec.map(function(s,i){return '<div class="paso"><b>Paso '+(i+1)+': '+limpio(s.titulo)+'</b><p>'+limpio(s.explicacion||'Este apartado desarrolla una parte del concepto y la relaciona con la idea general.')+'</p></div>'}).join(''):'<div class="paso"><b>Idea principal</b><p>'+limpio(a.resumen||intro)+'</p></div>';
-   var desarrollo=sec.map(function(s,i){return '<div class="desarrollo"><h4>'+(i+1)+'. '+limpio(s.titulo)+'</h4><p>'+limpio(s.explicacion||'Consulta el desarrollo completo que aparece a continuación.')+'</p></div>'}).join('');
-   return '<details class="articulo" id="'+slug(a.titulo)+'"><summary>'+limpio(a.titulo)+'</summary><div class="cuerpo-articulo"><p class="vacio">'+limpio(a.categoria||'Concepto general')+'</p><div class="idea"><strong>Idea central</strong><p>'+limpio(a.resumen||intro)+'</p><p><strong>Para empezar:</strong> identifica qué objeto, fenómeno o problema estudia este concepto. El resto del artículo explica sus partes y las relaciones entre ellas.</p></div><div class="esquema"><h3>Esquema de comprensión</h3><div class="pasos">'+esquema+'</div></div><h3>Desarrollo explicado</h3>'+desarrollo+'<details open><summary>Consultar también el texto completo</summary><div class="texto-original">'+(a.contenido||'')+'</div></details></div></details>';
- }).join('')||'<p class="vacio">No se encontraron artículos.</p>';
+   var esquema=sec.length?sec.map(function(x,i){return '<div class="paso"><b>Paso '+(i+1)+': '+limpio(x.titulo)+'</b><p>'+limpio(x.explicacion||'Este apartado desarrolla una parte del concepto y la relaciona con la idea general.')+'</p></div>'}).join(''):'<div class="paso"><b>Idea principal</b><p>'+limpio(a.resumen||intro)+'</p></div>';
+   var desarrollo=sec.map(function(x,i){return '<div class="desarrollo"><h4>'+(i+1)+'. '+limpio(x.titulo)+'</h4><p>'+limpio(x.explicacion||'Consulta el desarrollo completo que aparece a continuación.')+'</p></div>'}).join('');
+   var id=slug(a.titulo);
+   return '<article class="articulo" id="'+id+'"><button type="button" class="articulo-titulo" data-toggle="'+id+'" aria-expanded="false" aria-controls="cuerpo-'+id+'">'+limpio(a.titulo)+'</button><div class="cuerpo-articulo" id="cuerpo-'+id+'" hidden><p class="vacio">'+limpio(a.categoria||'Concepto general')+'</p><div class="idea"><strong>Idea central</strong><p>'+limpio(a.resumen||intro)+'</p><p><strong>Para empezar:</strong> identifica qué objeto, fenómeno o problema estudia este concepto. El resto del artículo explica sus partes y las relaciones entre ellas.</p></div><div class="esquema"><h3>Esquema de comprensión</h3><div class="pasos">'+esquema+'</div></div><h3>Desarrollo explicado</h3>'+desarrollo+'<details open><summary>Consultar también el texto completo</summary><div class="texto-original">'+(a.contenido||'')+'</div></details></div></article>';
+ }).join('')||'<p class="vacio">No se encontraron conceptos. Comprueba la búsqueda o selecciona otra materia.</p>';
 }
+$('articulos').addEventListener('click',function(e){
+ var b=e.target.closest('button[data-toggle]');if(!b)return;
+ var id=b.getAttribute('data-toggle'),panel=$('cuerpo-'+id),abrir=b.getAttribute('aria-expanded')!=='true';
+ if(panel){panel.hidden=!abrir;b.setAttribute('aria-expanded',abrir?'true':'false')}
+});
 $('indice').addEventListener('click',function(e){
  var enlace=e.target.closest('a[data-concepto]');if(!enlace)return;
  var id=enlace.getAttribute('data-concepto'),articulo=$(id);
- if(articulo){articulo.open=true;setTimeout(function(){articulo.scrollIntoView({behavior:'smooth',block:'start'})},0)}
+ if(articulo){var boton=articulo.querySelector('button[data-toggle]'),panel=$('cuerpo-'+id);if(boton&&panel){panel.hidden=false;boton.setAttribute('aria-expanded','true')}setTimeout(function(){articulo.scrollIntoView({behavior:'smooth',block:'start'})},0)}
 });
 var categorias=Array.from(new Set(articulos.map(function(a){return a.categoria}).filter(Boolean))).sort(function(a,b){return a.localeCompare(b,'es')});
 categorias.forEach(function(c){var o=document.createElement('option');o.value=c;o.textContent=c;$('materia').appendChild(o)});
