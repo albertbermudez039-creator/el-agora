@@ -24,6 +24,18 @@
 .indice strong{display:block;text-align:center;margin-bottom:4px}
 .indice ol{margin:0;padding-left:20px}
 .articulo blockquote{margin:15px 0;padding:6px 18px;border-left:4px solid #ccc;color:#555}
+
+/* Fórmulas: tipografía matemática diferenciada del texto explicativo */
+.articulo #cont p.formula{
+  margin:16px auto;padding:10px 14px;max-width:720px;overflow-wrap:anywhere;
+  text-align:center;
+  font-family:"Cambria Math","STIX Two Math","Latin Modern Math","Times New Roman",serif;
+  font-size:1.12em;line-height:1.9;color:#172b3a;background:#fafbfc;
+  border-top:1px solid #d7dce0;border-bottom:1px solid #d7dce0;
+}
+.articulo #cont p.formula strong{font-family:inherit;font-weight:500}
+.articulo #cont p.formula sub,.articulo #cont p.formula sup{font-family:inherit}
+
 /* Notación matemática con apariencia de libro de texto */
 .articulo #cont sub,.articulo #cont sup{
   font-family:"Cambria Math","STIX Two Math","Times New Roman",serif;
@@ -132,7 +144,7 @@ body{ -webkit-text-size-adjust:100%; }
   <p>Todas las obras, textos y ensayos publicados en esta plataforma están protegidos por derechos de autor. Prohibida su reproducción total o parcial sin el consentimiento expreso del autor.</p>
 </div></div>
 
-<script src="entradas.js?v=20261205-matematicas-nuevas-1"></script>
+<script src="entradas.js?v=20261205-revision-matematica-1"></script>
 <script src="graficas.js?v=20261205-limites-refinados"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
