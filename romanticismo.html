@@ -7,17 +7,25 @@
 <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,600,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="estilo.css">
 <style>
-.romantico{max-width:900px;margin:38px auto;padding:30px;background:#fff;border:1px solid #ddd}
-.romantico h1,.romantico h2{font-family:Georgia,'Times New Roman',serif;color:#2c3e50}
-.romantico h1{font-size:36px;font-weight:normal;border-bottom:1px solid #ddd;padding-bottom:12px}
-.romantico h2{font-size:24px;margin-top:30px}
-.romantico p{line-height:1.85}
+.romantico{max-width:940px;margin:34px auto;padding:clamp(20px,4vw,38px);background:#fff;border:1px solid #ddd}
+.romantico h1,.romantico h2,.romantico h3{font-family:Georgia,'Times New Roman',serif;color:#2c3e50}
+.romantico h1{font-size:clamp(30px,5vw,39px);font-weight:normal;border-bottom:1px solid #ddd;padding-bottom:13px}
+.romantico h2{font-size:25px;font-weight:normal;margin:38px 0 12px;border-bottom:1px solid #e2e2e2;padding-bottom:7px}
+.romantico h3{font-size:20px;font-weight:normal;margin:25px 0 8px}
+.romantico p,.romantico li{line-height:1.85}
 .romantico figure{margin:28px auto;text-align:center}
 .romantico figure img{display:block;width:auto;max-width:100%;max-height:850px;margin:auto;border:1px solid #ddd}
 .romantico figcaption{font-size:13px;color:#666;line-height:1.6;margin-top:9px}
 .romantico a{color:#2a6ebb}
-.romantico .nota{padding:12px 16px;border-left:4px solid #2a6ebb;background:#f4f7fa;color:#465564}
-@media(max-width:650px){.romantico{margin:18px 10px;padding:20px}.romantico h1{font-size:30px}}
+.romantico .nota{padding:13px 17px;border-left:4px solid #2a6ebb;background:#f4f7fa;color:#465564}
+.romantico blockquote{margin:18px 0;padding:16px 22px;border-left:3px solid #9aa8b5;background:#fafafa;font-family:Georgia,'Times New Roman',serif;font-size:17px;line-height:1.8;white-space:normal}
+.romantico blockquote p{margin:0 0 12px;line-height:1.8}
+.romantico blockquote p:last-child{margin-bottom:0}
+.romantico .referencia{font-size:13px;color:#666}
+.romantico .indice{padding:15px 20px;background:#f7f8fa;border:1px solid #e2e5e8}
+.romantico .indice ul{columns:2;column-gap:35px}
+.romantico .indice li{break-inside:avoid}
+@media(max-width:650px){.romantico{margin:18px 10px;padding:20px}.romantico .indice ul{columns:1}.romantico blockquote{padding:13px 15px}}
 </style>
 </head>
 <body>
@@ -25,28 +33,130 @@
 <main class="romantico">
 <p><a href="index.html">Inicio</a> » Romanticismo</p>
 <h1>Romanticismo</h1>
-<p class="nota">Una aproximación histórica y estética al Romanticismo a través de la relación entre el individuo, la naturaleza y lo desconocido.</p>
-<h2>El movimiento romántico</h2>
-<p>El <strong>Romanticismo</strong> fue un movimiento cultural y artístico que se desarrolló en Europa entre finales del siglo XVIII y la primera mitad del XIX. No constituyó un estilo único ni una doctrina uniforme: reunió tendencias diversas que otorgaron especial importancia a la imaginación, la emoción, la libertad creadora y la experiencia subjetiva.</p>
-<h2>La naturaleza y lo sublime</h2>
-<p>Para comprender una parte esencial de la pintura romántica conviene partir de la relación entre el ser humano y la naturaleza. Esta deja de aparecer únicamente como un escenario ordenado y agradable: puede manifestarse como una fuerza inmensa, imprevisible y difícil de dominar. Ante ella, el individuo descubre a la vez su pequeñez, su capacidad de contemplación y el deseo de ir más allá de lo conocido. Esta experiencia se relaciona con la categoría estética de lo <em>sublime</em>.</p>
-<p>El <a href="https://www.metmuseum.org/es/essays/romanticism" target="_blank" rel="noopener">Metropolitan Museum of Art</a> explica que la naturaleza, con su poder incontrolable y sus extremos, ofreció a los artistas románticos una alternativa al ideal ilustrado de orden. La emoción y la imaginación adquirieron así una función decisiva en la creación artística.</p>
-<h2>El caminante sobre el mar de nubes</h2>
-<figure><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Caspar%20David%20Friedrich%20-%20Wanderer%20above%20the%20sea%20of%20fog.jpg?width=1100" alt="Un caminante contempla un mar de niebla desde una cumbre rocosa, pintura de Caspar David Friedrich" loading="lazy"><figcaption>Caspar David Friedrich, <em>El caminante sobre el mar de nubes</em> (<em>Wanderer über dem Nebelmeer</em>), hacia 1817–1818. Óleo sobre lienzo. Hamburger Kunsthalle.</figcaption></figure>
-<p>La escena nos muestra un paisaje agreste acompañado de un individuo. Aunque existen varias interpretaciones, la escena no tiene por qué entenderse literalmente como una escalada. Puede leerse simbólicamente como el esfuerzo humano por alcanzar aquello que desea: el individuo se sitúa ante una extensión inmensa, contempla lo que todavía desconoce y parece encontrarse en el umbral de una posibilidad.</p>
-<p>Esta lectura no debe confundirse con una explicación definitiva de la intención del pintor. La figura aparece de espaldas y no conocemos con certeza sus pensamientos ni el objeto exacto de su mirada. Precisamente esa indeterminación permite que el espectador proyecte en ella sus propias aspiraciones, dudas y expectativas. La <a href="https://www.hamburger-kunsthalle.de/en/longing" target="_blank" rel="noopener">Hamburger Kunsthalle</a> describe al caminante como una figura de búsqueda y anhelo, abierta a la identificación de quienes contemplan la obra.</p>
-<h2>De la descripción a la interpretación</h2>
-<p>El razonamiento puede ordenarse en tres momentos. Primero, la descripción: una figura solitaria ocupa una posición elevada y contempla un paisaje montañoso cubierto de niebla. Segundo, la relación simbólica: la altura, la distancia y la amplitud del horizonte pueden asociarse con una meta, un futuro incierto o algo todavía inalcanzado. Tercero, la interpretación: el caminante puede representar al ser humano que se esfuerza por aproximarse a sus aspiraciones, aun cuando no pueda dominar por completo aquello que tiene delante.</p>
-<p>Por tanto, la lectura del esfuerzo humano es una interpretación coherente con la sensibilidad romántica, pero no un dato literal contenido en la pintura. El paisaje no se reduce a una montaña que alguien debe escalar: funciona como una experiencia interior en la que se encuentran deseo, incertidumbre, libertad y conciencia de los propios límites.</p>
-<h2>El individuo ante lo desconocido</h2>
-<p>La obra permite advertir una tensión característica del Romanticismo: el individuo desea avanzar y conocer, pero se enfrenta a una realidad que lo supera. La naturaleza no es simplemente un obstáculo que deba vencerse; también es aquello que despierta admiración y revela que el mundo excede la medida humana. De este modo, la aspiración no consiste necesariamente en conquistar el paisaje, sino en enfrentarse a lo desconocido y reconocer la amplitud de lo posible.</p>
-<h2>Fuentes</h2>
+<p class="nota">Estudio general de un movimiento internacional que transformó la literatura, las artes, la música y el pensamiento entre los siglos XVIII y XIX, y cuya recepción continuó en otras culturas y épocas.</p>
+
+<nav class="indice" aria-label="Índice del artículo"><strong>Contenido</strong><ul>
+<li><a href="#definicion">Definición y alcance</a></li><li><a href="#origenes">Orígenes históricos</a></li><li><a href="#ideas">Ideas fundamentales</a></li><li><a href="#literatura">Literatura internacional</a></li><li><a href="#poemas">Tres textos románticos</a></li><li><a href="#artes">Pintura y otras artes</a></li><li><a href="#musica">Música</a></li><li><a href="#mundo">Expansión y transformaciones mundiales</a></li><li><a href="#legado">Legado</a></li><li><a href="#fuentes">Fuentes</a></li>
+</ul></nav>
+
+<h2 id="definicion">1. Definición y alcance</h2>
+<p>El <strong>Romanticismo</strong> fue un movimiento cultural, artístico, literario, musical y filosófico que surgió en Europa durante las últimas décadas del siglo XVIII y alcanzó una gran influencia durante el siglo XIX. No fue una escuela homogénea, ni un conjunto de reglas compartidas por todos sus autores. Fue una constelación de corrientes que modificó la manera de concebir al individuo, la naturaleza, la historia, la imaginación y la creación artística.</p>
+<p>Su punto de partida puede comprenderse mediante una oposición histórica: frente a la confianza ilustrada en la razón ordenadora, la clasificación y las normas universales, los románticos destacaron dimensiones de la experiencia que no se dejan reducir a un sistema racional: la emoción, la imaginación, la memoria, el deseo, la intuición, la libertad creadora y la singularidad de los pueblos. Esta oposición no significa que el Romanticismo rechazara toda razón o todo conocimiento; significa que discutió que la razón abstracta bastara para explicar la totalidad de la vida humana.</p>
+<p>Por eso resulta más exacto hablar de <em>romanticismos</em> en plural cuando se comparan países, épocas y disciplinas. El movimiento nació en contextos europeos concretos, pero sus ideas circularon, fueron traducidas y adquirieron sentidos nuevos en otras sociedades. La investigación contemporánea estudia precisamente esas conexiones transnacionales, sin suponer que todas las culturas vivieron un Romanticismo idéntico.</p>
+
+<h2 id="origenes">2. Orígenes y contexto histórico</h2>
+<p>Las primeras manifestaciones se desarrollaron especialmente en el ámbito alemán y británico. En Alemania, el movimiento <em>Sturm und Drang</em> —«tempestad e ímpetu»— había reivindicado ya la intensidad afectiva, la genialidad creadora y la resistencia a las convenciones. En torno a Jena, a finales del siglo XVIII, escritores y filósofos reflexionaron sobre una poesía abierta, capaz de reunir géneros, pensamiento y experiencia. En Gran Bretaña, la publicación de <em>Baladas líricas</em>, de William Wordsworth y Samuel Taylor Coleridge, en 1798, se convirtió en un hito de la renovación poética.</p>
+<p>La Revolución francesa de 1789, las guerras napoleónicas, las transformaciones económicas y la industrialización alteraron las estructuras políticas y sociales. Estos procesos suscitaron esperanzas de libertad, pero también desencanto, nostalgia, temor ante la transformación acelerada y preguntas sobre la identidad colectiva. El Romanticismo no tuvo una posición política única: en distintos lugares inspiró impulsos liberales y revolucionarios, reivindicaciones nacionales, críticas sociales y, en otros casos, nostalgia por tradiciones monárquicas o religiosas.</p>
+<p>Su cronología varía según el país y la disciplina. En términos generales, sus primeras formulaciones aparecen a finales del siglo XVIII; su gran expansión europea se produce durante las primeras décadas del XIX, y sus efectos continúan más allá de la mitad de ese siglo.</p>
+
+<h2 id="ideas">3. Ideas fundamentales</h2>
+<h3>La subjetividad y el individuo</h3>
+<p>Si la experiencia humana no se agota en reglas generales, entonces la conciencia individual adquiere valor como fuente de conocimiento y creación. El yo romántico observa, recuerda, desea, sufre y juzga desde una perspectiva propia. De ahí la importancia de la intimidad, la autobiografía, la confesión, el sueño y la exploración de los conflictos interiores.</p>
+<h3>La imaginación y la libertad creadora</h3>
+<p>La imaginación no se limita a copiar el mundo: puede transformarlo, establecer relaciones inesperadas y revelar significados que la percepción ordinaria no advierte. De esta premisa se deriva la defensa de la originalidad y la ruptura de normas artísticas rígidas. La obra puede mezclar lo sublime y lo grotesco, lo trágico y lo cómico, la prosa y la poesía.</p>
+<h3>La naturaleza y lo sublime</h3>
+<p>La naturaleza deja de ser únicamente un paisaje armónico o un escenario decorativo. Puede presentarse como una fuerza inmensa, cambiante e indomable: tormentas, montañas, mares, bosques, ruinas y nieblas hacen visible la desproporción entre el mundo y el individuo. Lo <em>sublime</em> nombra una experiencia de asombro y sobrecogimiento ante aquello que excede nuestra capacidad de dominio. No equivale simplemente a lo bello: puede incluir temor, desorientación y fascinación.</p>
+<h3>La historia, la memoria y la identidad</h3>
+<p>El interés por las leyendas, la Edad Media, las tradiciones populares, las lenguas y los paisajes históricos procede de una idea: una comunidad no se comprende únicamente mediante leyes abstractas, sino también a través de su memoria y sus formas de vida. Esta recuperación del pasado contribuyó a la formación de identidades nacionales, aunque también pudo idealizar épocas anteriores o excluir a grupos sociales.</p>
+<h3>La libertad y el conflicto</h3>
+<p>El héroe romántico suele enfrentarse a normas sociales, poderes políticos, límites morales o circunstancias que parecen impedir la realización de sus deseos. La libertad se convierte así en aspiración y conflicto. Pero el Romanticismo también explora la contradicción: el individuo desea una plenitud que quizá no pueda alcanzar y descubre que su propia interioridad puede ser fuente de incertidumbre.</p>
+
+<h2 id="literatura">4. Literatura romántica en distintas tradiciones</h2>
+<p>La literatura fue uno de los principales medios de difusión del Romanticismo. La poesía, la novela histórica, el drama y la narración sentimental permitieron expresar la experiencia individual y, al mismo tiempo, representar las tensiones de una sociedad en transformación.</p>
 <ul>
-<li><a href="https://www.metmuseum.org/es/essays/romanticism" target="_blank" rel="noopener">The Metropolitan Museum of Art, “Romanticism”</a>: contexto del movimiento, imaginación, emoción y naturaleza sublime.</li>
-<li><a href="https://www.hamburger-kunsthalle.de/en/longing" target="_blank" rel="noopener">Hamburger Kunsthalle, “Longing?”</a>: lectura del caminante como figura de búsqueda, anhelo y proyección del espectador.</li>
-<li><a href="https://www.hamburger-kunsthalle.de/en/nineteenth-century" target="_blank" rel="noopener">Hamburger Kunsthalle, colección del siglo XIX</a>: identificación de la obra, autoría, datación aproximada y técnica.</li>
+<li><strong>Ámbito alemán:</strong> Johann Wolfgang von Goethe, Friedrich Schiller, Novalis y los hermanos Schlegel exploraron la subjetividad, la imaginación, el ideal, la naturaleza y los límites del individuo. <em>Las desventuras del joven Werther</em> (1774), de Goethe, convirtió la experiencia sentimental y la crisis interior en materia literaria de enorme influencia.</li>
+<li><strong>Ámbito británico:</strong> William Wordsworth, Samuel Taylor Coleridge, Lord Byron, Percy Bysshe Shelley, John Keats y Walter Scott renovaron la poesía y la novela. La naturaleza, la libertad, el viaje, la memoria y el pasado histórico ocuparon un lugar central.</li>
+<li><strong>Francia:</strong> Victor Hugo, Alphonse de Lamartine, Alfred de Vigny y Alfred de Musset desarrollaron una literatura de pasión, conflicto histórico, libertad formal y reflexión sobre la sociedad.</li>
+<li><strong>Italia:</strong> Ugo Foscolo y Giacomo Leopardi, entre otros, abordaron la memoria, la patria, la pérdida, la naturaleza y la condición humana, aunque sus obras no se reducen a una misma doctrina.</li>
+<li><strong>España:</strong> José de Espronceda, Mariano José de Larra, el duque de Rivas, Rosalía de Castro y Gustavo Adolfo Bécquer representan momentos y formas diversas del Romanticismo y de su prolongación. En Bécquer, la intimidad, el amor imposible y la idealización adquieren una expresión más contenida y musical.</li>
+<li><strong>Europa central y oriental:</strong> Adam Mickiewicz en Polonia y Aleksandr Pushkin y Mijaíl Lérmontov en Rusia muestran cómo la poesía romántica se relacionó con la memoria histórica, la identidad, el exilio, la libertad y el conflicto entre individuo y sociedad.</li>
+<li><strong>Estados Unidos:</strong> Washington Irving, James Fenimore Cooper, Edgar Allan Poe, Nathaniel Hawthorne y Herman Melville desarrollaron formas propias de romanticismo, con especial atención a la imaginación, lo misterioso, la frontera, la naturaleza y los conflictos morales.</li>
+<li><strong>América Latina:</strong> Esteban Echeverría, José Mármol, Jorge Isaacs, José de Alencar y otros escritores adaptaron recursos románticos a sociedades marcadas por las independencias, la formación de los Estados, la discusión sobre la esclavitud, la diversidad cultural y la búsqueda de una literatura nacional. En esta región, Romanticismo y construcción de identidad política estuvieron estrechamente relacionados.</li>
 </ul>
-<p class="nota"><strong>Nota de interpretación:</strong> la lectura del esfuerzo humano expuesta aquí es una interpretación razonada de la imagen, apoyada en el carácter abierto y subjetivo que señala el museo; no se presenta como la única interpretación posible ni como una declaración documentada del artista.</p>
+<p>Estas tradiciones no son copias idénticas de un modelo europeo. Cada una seleccionó y transformó temas y formas de acuerdo con su lengua, sus conflictos históricos y sus debates culturales.</p>
+
+<h2 id="poemas">5. Tres textos para observar la sensibilidad romántica</h2>
+<p>Los siguientes fragmentos permiten reconocer tres formas distintas de expresar la subjetividad romántica: el deseo de un ideal inalcanzable, la angustia del amor no correspondido y la agitación interior del individuo.</p>
+<h3>Gustavo Adolfo Bécquer: Rima XI</h3>
+<blockquote>
+<p>Yo soy ardiente, yo soy morena,<br>
+yo soy el símbolo de la pasión;<br>
+de ansia de goces mi alma está llena.<br>
+—¿A mí me buscas?<br>
+—No es a ti, no.</p>
+</blockquote>
+<p>En la <em>Rima XI</em>, Bécquer presenta tres figuras femeninas que ofrecen distintas formas de belleza y amor. La voz poética rechaza las dos primeras y se inclina por una figura ideal, imposible e intangible. El deseo no se dirige a una realidad que pueda poseerse, sino a una imagen que parece existir más allá de lo concreto. El fragmento enviado corresponde a la primera estrofa; el poema completo desarrolla ese contraste hasta revelar la atracción por lo inalcanzable.</p>
+<p class="referencia">La identificación y el texto pueden contrastarse en la <a href="https://poemas.uned.es/poema/rima-xi-gustavo-adolfo-becquer/" target="_blank" rel="noopener">antología PoeMAS de la UNED</a> y en la <a href="https://www.cervantesvirtual.com/portales/gustavo_adolfo_becquer/" target="_blank" rel="noopener">Biblioteca Virtual Miguel de Cervantes</a>.</p>
+
+<h3>William Wordsworth: «¿Por qué estás silenciosa?»</h3>
+<blockquote>
+<p>¿Por qué estás silenciosa? ¿Es una planta<br>
+tu amor, tan deleznable y pequeñita,<br>
+que el aire de la ausencia lo marchita?<br>
+Oye gemir la voz en mi garganta:</p>
+<p>Yo te he servido como a regia Infanta.<br>
+Mendigo soy que amores solicita…<br>
+¡Oh limosna de amor! Piensa y medita<br>
+que sin tu amor mi vida se quebranta.</p>
+</blockquote>
+<p>En este fragmento, atribuido a William Wordsworth en la versión española consultada, el hablante convierte el amor no correspondido en una experiencia de súplica y desolación. La comparación del amor con una planta vulnerable expresa su fragilidad; la imagen del mendigo representa la dependencia afectiva. El paisaje y la naturaleza, frecuentes en Wordsworth, no son aquí el centro del fragmento: lo es la voz individual que intenta comunicar su sufrimiento.</p>
+<p class="referencia">Texto completo y atribución: <a href="https://ciudadseva.com/texto/por-que-estas-silenciosa/" target="_blank" rel="noopener">Ciudad Seva, «¿Por qué estás silenciosa?»</a>. La traducción puede variar entre ediciones.</p>
+
+<h3>Johann Wolfgang von Goethe: <em>Las desventuras del joven Werther</em></h3>
+<p><strong>Carta del 12 de diciembre</strong></p>
+<blockquote>
+<p>Querido Guillermo: Me encuentro en un estado que debe parecerse al de los desgraciados que antiguamente se creían poseídos del espíritu maligno. No es el pesar, no es tampoco un deseo ardiente, sino una rabia sorda y sin nombre que me desgarra el pecho, me anuda la garganta y me sofoca. Sufro, quisiera huir de mí mismo, y paso las noches vagando por los parajes desiertos y sombríos en que abunda esta estación enemiga.</p>
+</blockquote>
+<p>El pasaje pertenece a la novela epistolar <em>Las desventuras del joven Werther</em> (1774). La forma de carta acerca al lector a la conciencia del protagonista: no recibimos una explicación distante de sus sentimientos, sino su propia voz. La emoción aparece como una fuerza corporal y psicológica que desborda al sujeto. La naturaleza sombría acompaña y exterioriza su estado interior, una relación característica de muchas obras románticas.</p>
+<p class="referencia">Texto de la carta del 12 de diciembre en un recurso educativo de la Junta de Andalucía: <a href="https://edea.juntadeandalucia.es/bancorecursos/file/3bc5c906-efdd-428c-865a-dee5df0083ff/1/es-an_2010110813_9101251.zip/ODE-c55defa3-4c2a-3af6-8f91-5d2e6d074784/12_novela_romntica_obras_i.html" target="_blank" rel="noopener">Novela romántica: obras (I)</a>.</p>
+
+<h2 id="artes">6. Pintura y otras artes visuales</h2>
+<p>En pintura, el Romanticismo amplió los temas y las formas de representar la experiencia. La historia, la literatura, la revolución, el viaje, el mar, las montañas, las ruinas y los fenómenos naturales se convirtieron en motivos para explorar emociones y conflictos. La pincelada, el color, la luz y la composición podían contribuir a transmitir movimiento, tensión o incertidumbre.</p>
+<ul>
+<li><strong>Alemania:</strong> Caspar David Friedrich representó paisajes en los que la figura humana aparece ante la inmensidad natural. Sus cuadros invitan a pensar en la contemplación, la finitud y lo desconocido.</li>
+<li><strong>Francia:</strong> Eugène Delacroix empleó el color, el movimiento y los asuntos históricos para expresar conflicto y energía; Théodore Géricault abordó la tragedia y la experiencia humana.</li>
+<li><strong>Gran Bretaña:</strong> J. M. W. Turner exploró la luz, la atmósfera y la fuerza de los fenómenos naturales; John Constable observó el paisaje y sus variaciones.</li>
+<li><strong>España:</strong> Francisco de Goya, figura de transición y de enorme singularidad, desarrolló imágenes de guerra, violencia, irracionalidad y crítica que dialogan con preocupaciones centrales de la sensibilidad romántica.</li>
+<li><strong>Estados Unidos:</strong> la Escuela del río Hudson convirtió los paisajes americanos en espacios de contemplación, identidad y reflexión sobre la naturaleza.</li>
+</ul>
+<figure><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Caspar%20David%20Friedrich%20-%20Wanderer%20above%20the%20sea%20of%20fog.jpg?width=1100" alt="El caminante sobre el mar de nubes, de Caspar David Friedrich" loading="lazy"><figcaption>Caspar David Friedrich, <em>El caminante sobre el mar de nubes</em>, hacia 1818. Óleo sobre lienzo, Hamburger Kunsthalle. Se incluye como un ejemplo entre muchas manifestaciones de la pintura romántica, no como definición del movimiento.</figcaption></figure>
+<p>En esta obra, una figura contempla un paisaje montañoso cubierto de niebla. La descripción visible no obliga a una única interpretación. Puede leerse como una imagen de contemplación, incertidumbre o aspiración; la idea del esfuerzo humano por alcanzar una meta es una interpretación simbólica posible, no un significado literal demostrado ni la explicación exclusiva del cuadro.</p>
+<p>La escultura y la arquitectura también recibieron impulsos románticos: se recuperaron estilos medievales, especialmente el neogótico, y se valoraron monumentos, ruinas y edificios como signos de memoria histórica e identidad cultural.</p>
+
+<h2 id="musica">7. Música romántica</h2>
+<p>En música, el Romanticismo amplió las posibilidades expresivas de la composición y la interpretación. La música instrumental fue considerada por muchos autores un medio privilegiado para sugerir emociones, imágenes y estados interiores que no podían expresarse mediante conceptos precisos. Crecieron las dimensiones de algunas formas orquestales, se exploraron nuevas armonías y se desarrollaron piezas de carácter íntimo y virtuoso.</p>
+<p>Ludwig van Beethoven ocupa una posición decisiva en la transición entre el Clasicismo y el Romanticismo. Franz Schubert, Frédéric Chopin, Robert Schumann, Hector Berlioz, Franz Liszt, Felix Mendelssohn y Johannes Brahms representan caminos diversos de la música del siglo XIX. La ópera también se transformó con compositores como Carl Maria von Weber, Giuseppe Verdi y Richard Wagner, aunque sus trayectorias y fechas no coinciden exactamente con las del primer Romanticismo literario.</p>
+
+<h2 id="mundo">8. Expansión y transformaciones mundiales</h2>
+<p>El Romanticismo se difundió mediante libros, traducciones, revistas, viajes, instituciones educativas, conciertos y redes intelectuales. Sin embargo, su circulación no produjo una uniformidad mundial. Las ideas románticas fueron apropiadas de manera selectiva y se combinaron con tradiciones locales, proyectos políticos y lenguas distintas.</p>
+<h3>Europa</h3>
+<p>En Europa, el movimiento adoptó expresiones diferentes según las historias nacionales. En algunos lugares se vinculó con la libertad política y la emancipación; en otros, con el rescate de tradiciones, la religión, la memoria medieval o la construcción de una identidad nacional. La diversidad de posiciones impide reducirlo a una ideología única.</p>
+<h3>América del Norte</h3>
+<p>En Estados Unidos, la literatura romántica desarrolló temas como la frontera, la naturaleza, el individuo, lo misterioso y la tensión entre civilización y mundo natural. En pintura, el paisaje adquirió un valor cultural y simbólico. Estas expresiones se relacionaron con la construcción de una identidad nacional, pero también con contradicciones históricas como la expansión territorial y la exclusión de pueblos indígenas.</p>
+<h3>América Latina</h3>
+<p>En las nuevas repúblicas latinoamericanas, el Romanticismo se relacionó con la independencia, la formación de Estados y la búsqueda de una cultura propia. La literatura representó paisajes, costumbres, conflictos sociales y debates sobre ciudadanía y nación. En Brasil, el movimiento contribuyó de manera decisiva a la formación de una historiografía y una tradición literaria nacionales después de la independencia de 1822. En los países hispanoamericanos, los círculos literarios y las publicaciones periódicas impulsaron debates sobre libertad, nacionalidad y expresión artística.</p>
+<h3>Asia: recepción y reelaboración</h3>
+<p>En Asia no debe suponerse la existencia de un único movimiento romántico equivalente al europeo. Lo que puede documentarse es la recepción y transformación de ideas y formas literarias europeas en contextos concretos. En Japón, durante la era Meiji, las traducciones y los cambios en la vida intelectual favorecieron la incorporación del Romanticismo a la literatura de finales del siglo XIX. En la India, distintas corrientes intelectuales del siglo XIX dialogaron con teorías románticas europeas, pero las combinaron con tradiciones lingüísticas, poéticas y filosóficas propias. Estos procesos deben estudiarse como intercambios y apropiaciones, no como una simple extensión uniforme de Europa.</p>
+<h3>Un movimiento internacional, no una cultura única</h3>
+<p>La expansión mundial del Romanticismo demuestra que las ideas viajan, pero también cambian al entrar en contacto con otras sociedades. Una misma defensa de la imaginación o de la libertad puede servir para expresar una reivindicación nacional en un lugar, una crítica social en otro o una renovación poética en otro contexto. Por ello, una historia mundial del Romanticismo debe atender tanto a las conexiones internacionales como a las diferencias locales.</p>
+
+<h2 id="legado">9. Legado</h2>
+<p>El Romanticismo transformó de manera duradera la concepción moderna del artista y de la obra. Reforzó la idea de que la creación puede expresar una experiencia singular, cuestionar convenciones y explorar zonas ambiguas de la existencia. Su atención a la naturaleza, la memoria, las identidades colectivas y los conflictos del individuo influyó en movimientos posteriores, desde el simbolismo y el modernismo hasta diversas formas de literatura, música y arte contemporáneos.</p>
+<p>Su legado no consiste en haber sustituido la razón por el sentimiento, sino en haber ampliado el campo de lo que se considera digno de pensamiento y representación. La imaginación, la emoción y la singularidad se convirtieron en dimensiones esenciales para comprender la experiencia humana, sin que por ello desaparecieran la crítica, el conocimiento ni la reflexión racional.</p>
+
+<h2 id="fuentes">10. Fuentes y bibliografía de consulta</h2>
+<ul>
+<li><a href="https://academic.oup.com/reference/62285/reference-article-abstract/552014003" target="_blank" rel="noopener">Oxford Bibliographies, «Romanticism»</a>: síntesis académica sobre orígenes, diversidad nacional y cronologías del movimiento.</li>
+<li><a href="https://www.metmuseum.org/es/essays/romanticism" target="_blank" rel="noopener">The Metropolitan Museum of Art, «Romanticism»</a>: contexto artístico, imaginación, emoción y naturaleza.</li>
+<li><a href="https://www.cambridge.org/core/books/abs/an-introduction-to-spanishamerican-literature/literature-and-nationalism/21E043A2E1D4DE3B0BC23B7A16205EA2" target="_blank" rel="noopener">Cambridge University Press, Jean Franco, «Literature and Nationalism»</a>: Romanticismo, libertad e identidad en la América hispana.</li>
+<li><a href="https://academic.oup.com/edited-volume/61883/chapter-abstract/547806357" target="_blank" rel="noopener">Oxford Research Encyclopedia of Literature, «Literature and National Formation in 19th-Century Latin America»</a>: literatura y formación nacional en América Latina.</li>
+<li><a href="https://academic.oup.com/hawaii-scholarship-online/book/20674/chapter-abstract/179997427" target="_blank" rel="noopener">University of Hawai‘i Press / Oxford Academic, «The Meiji Literary Scene»</a>: recepción del Romanticismo en Japón durante la era Meiji.</li>
+<li><a href="https://compass.onlinelibrary.wiley.com/doi/abs/10.1111/lic3.12615" target="_blank" rel="noopener">Katherine Bergren, «Global Romanticism: Out of bounds in the transnational 19th century», <em>Literature Compass</em> (2021)</a>: perspectiva transnacional y global.</li>
+<li><a href="https://poemas.uned.es/poema/rima-xi-gustavo-adolfo-becquer/" target="_blank" rel="noopener">UNED, PoeMAS: Gustavo Adolfo Bécquer, «Rima XI»</a>.</li>
+<li><a href="https://ciudadseva.com/texto/por-que-estas-silenciosa/" target="_blank" rel="noopener">Ciudad Seva: William Wordsworth, «¿Por qué estás silenciosa?»</a>.</li>
+<li><a href="https://edea.juntadeandalucia.es/bancorecursos/file/3bc5c906-efdd-428c-865a-dee5df0083ff/1/es-an_2010110813_9101251.zip/ODE-c55defa3-4c2a-3af6-8f91-5d2e6d074784/12_novela_romntica_obras_i.html" target="_blank" rel="noopener">Junta de Andalucía: fragmento de <em>Las desventuras del joven Werther</em>, carta del 12 de diciembre</a>.</li>
+</ul>
+<p class="nota"><strong>Criterio histórico:</strong> las fechas y fronteras del Romanticismo cambian según la región y el campo artístico. Las referencias a Asia se presentan como procesos de recepción y reelaboración cultural, no como prueba de que todas las sociedades compartieran un mismo movimiento.</p>
 </main>
 <footer class="pie"><div class="contenedor"><p>© 2026 El Ágora. Un proyecto de Neoilustración.</p></div></footer>
 <script>document.getElementById('boton-menu').onclick=function(){document.getElementById('menu').classList.toggle('abierto')};</script>
