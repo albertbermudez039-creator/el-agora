@@ -146,6 +146,7 @@ body{ -webkit-text-size-adjust:100%; }
 
 <script src="entradas.js?v=20261205-revision-deductiva-2"></script>
 <script src="graficas.js?v=20261205-limites-refinados"></script>
+<script src="descargar-pdf.js?v=1"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 document.getElementById('bm').onclick=function(){document.getElementById('menu').classList.toggle('abierto')};
@@ -193,6 +194,14 @@ function mostrar(){
     +(e.borrador?'<p class="aviso">Borrador: solo se ve en este navegador hasta que lo publiques.</p>':'')
     +(e.resumen?'<p class="resumen">'+esc(e.resumen)+'</p>':'')
     +'<div id="ind"></div><div id="cont">'+e.contenido+'</div>';
+  var botonPDF=document.createElement('button');
+  botonPDF.type='button';botonPDF.className='boton agora-pdf-button';
+  botonPDF.textContent='Descargar PDF ↓';
+  botonPDF.style.cssText='display:inline-block;margin:12px 0 18px;padding:10px 16px;border:0;border-radius:3px;background:#247a4b;color:#fff;font:600 14px Arial,sans-serif;cursor:pointer;';
+  botonPDF.addEventListener('click',function(){
+    window.AgoraPDF.descargar({boton:botonPDF,titulo:e.titulo,categoria:e.categoria||'Enciclopedia básica',resumen:e.resumen||'',coleccion:'ENCICLOPEDIA BÁSICA',contenido:document.getElementById('cont')});
+  });
+  vista.insertBefore(botonPDF,document.getElementById('ind'));
   var hs=document.querySelectorAll('#cont h2');
   if(hs.length>1){
     var o='<div class="indice"><strong>Contenido</strong><ol>';
