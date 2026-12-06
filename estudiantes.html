@@ -1182,4 +1182,33 @@ que sin tu amor mi vida se quebranta.</p>
  });
 })();
 </script>
+<script src="descargar-pdf.js?v=1"></script>
+<script>
+(function(){
+  function prepararDescargas(){
+    document.querySelectorAll('details.articulo').forEach(function(articulo){
+      var cuerpo=articulo.querySelector('.cuerpo-articulo');
+      var titulo=articulo.querySelector(':scope > summary');
+      if(!cuerpo||!titulo||cuerpo.querySelector('.agora-pdf-button'))return;
+      var boton=document.createElement('button');
+      boton.type='button';boton.className='agora-pdf-button';
+      boton.textContent='Descargar PDF ↓';
+      boton.style.cssText='display:inline-block;margin:12px 0 18px;padding:10px 16px;border:0;border-radius:3px;background:#247a4b;color:#fff;font:600 14px Arial,sans-serif;cursor:pointer;';
+      boton.addEventListener('click',function(){
+        var categoria=cuerpo.querySelector('.categoria');
+        window.AgoraPDF.descargar({
+          boton:boton,
+          titulo:titulo.textContent.trim(),
+          categoria:categoria?categoria.textContent.trim():'Enciclopedia de estudiantes',
+          coleccion:'ENCICLOPEDIA DE ESTUDIANTES',
+          contenido:cuerpo
+        });
+      });
+      cuerpo.insertBefore(boton,cuerpo.firstChild);
+    });
+  }
+  prepararDescargas();
+  document.addEventListener('DOMContentLoaded',prepararDescargas);
+})();
+</script>
 </body></html>
