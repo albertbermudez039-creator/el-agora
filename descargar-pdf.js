@@ -21,7 +21,7 @@
       await cargarMotor();
       zona=document.createElement('section');
       zona.className='agora-pdf-documento';
-      zona.style.cssText='position:fixed;left:-100000px;top:0;width:180mm;padding:0 0 8mm;background:#fff;color:#202b35;font-family:Georgia,serif;font-size:11pt;line-height:1.65;z-index:-1;';
+      zona.style.cssText='position:absolute;left:0;top:0;width:180mm;padding:0 0 8mm;background:#fff;color:#202b35;font-family:Georgia,serif;font-size:11pt;line-height:1.65;z-index:-1;';
       var cab=document.createElement('header');
       cab.style.cssText='border-top:5px solid #2a6ebb;padding:12mm 0 7mm;margin-bottom:8mm;border-bottom:1px solid #cbd4dc;';
       var marca=document.createElement('div');marca.textContent='EL ÁGORA · '+(op.coleccion||'ENCICLOPEDIA');marca.style.cssText='font: bold 9pt Arial,sans-serif;letter-spacing:1.5px;color:#2a6ebb;margin-bottom:7mm;';
