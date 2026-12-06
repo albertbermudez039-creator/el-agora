@@ -147,7 +147,6 @@ body{ -webkit-text-size-adjust:100%; }
 <script src="entradas.js?v=20261205-revision-deductiva-2"></script>
 <script src="graficas.js?v=20261205-limites-refinados"></script>
 <script src="descargar-pdf.js?v=20261206-2"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 document.getElementById('bm').onclick=function(){document.getElementById('menu').classList.toggle('abierto')};
 var borr=[];
@@ -233,8 +232,20 @@ function mostrar(){
 
 buscar.oninput=function(){if(location.hash.length>1)location.hash='';lista()};
 window.onhashchange=mostrar;
+function cargarClienteSupabase(){
+  if(window.supabase&&window.supabase.createClient)return Promise.resolve();
+  return new Promise(function(resolve,reject){
+    var s=document.createElement('script'),terminado=false;
+    var limite=setTimeout(function(){if(!terminado){terminado=true;s.onerror=null;reject(new Error('Tiempo de espera al conectar con el servicio de publicaciones.'))}},8000);
+    s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js';
+    s.onload=function(){if(!terminado){terminado=true;clearTimeout(limite);resolve()}};
+    s.onerror=function(){if(!terminado){terminado=true;clearTimeout(limite);reject(new Error('No se pudo cargar el servicio de publicaciones.'))}};
+    document.head.appendChild(s);
+  });
+}
 async function cargarEntradasPublicas(){
   try{
+    await cargarClienteSupabase();
     var sb=supabase.createClient('https://fuounmhcefcihedcyfrm.supabase.co','sb_publishable_UTg5R1cbof_dtn9YRrYPzg_5EJ9u2LA');
     var r=await sb.from('entradas_enciclopedia').select('id,titulo,autoria,categoria,resumen,contenido,created_at').eq('publicado',true).order('titulo');
     if(r.error)throw r.error;
@@ -246,6 +257,7 @@ async function cargarEntradasPublicas(){
     mostrar();
   }catch(err){console.error('No se pudieron cargar entradas públicas',err);mostrar()}
 }
+mostrar(); // Mostrar primero el contenido local sin esperar a la conexión.
 cargarEntradasPublicas();
 </script>
 </body>
