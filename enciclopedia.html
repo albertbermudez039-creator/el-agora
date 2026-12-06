@@ -146,7 +146,7 @@ body{ -webkit-text-size-adjust:100%; }
 
 <script src="entradas.js?v=20261205-revision-deductiva-2"></script>
 <script src="graficas.js?v=20261205-limites-refinados"></script>
-<script src="descargar-pdf.js?v=1"></script>
+<script src="descargar-pdf.js?v=20261206-2"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 document.getElementById('bm').onclick=function(){document.getElementById('menu').classList.toggle('abierto')};
@@ -183,6 +183,23 @@ function lista(){
     });
   }
   vista.innerHTML=h;
+  f.forEach(function(e){
+    var enlace=Array.prototype.find.call(vista.querySelectorAll('a[href^="#"]'),function(a){
+      try{return decodeURIComponent(a.getAttribute('href').slice(1))===e.titulo}catch(err){return false}
+    });
+    if(!enlace)return;
+    var boton=document.createElement('button');
+    boton.type='button';boton.className='agora-pdf-button';
+    boton.textContent='PDF ↓';
+    boton.setAttribute('aria-label','Descargar '+e.titulo+' en PDF');
+    boton.style.cssText='display:inline-block;margin:2px 0 8px 8px;padding:5px 10px;border:0;border-radius:4px;background:#247a4b;color:#fff;font:600 12px Arial,sans-serif;cursor:pointer;';
+    boton.addEventListener('click',function(){
+      var contenido=document.createElement('div');
+      contenido.innerHTML=e.contenido||'';
+      window.AgoraPDF.descargar({boton:boton,titulo:e.titulo,categoria:e.categoria||'Enciclopedia básica',resumen:e.resumen||'',coleccion:'ENCICLOPEDIA BÁSICA',contenido:contenido});
+    });
+    enlace.parentNode.appendChild(boton);
+  });
 }
 
 function mostrar(){
