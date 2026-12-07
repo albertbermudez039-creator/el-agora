@@ -1,28 +1,13 @@
 (function(){
-  var cargaPDF=null;
-  function cargarMotor(){
-    if(window.jspdf&&window.jspdf.jsPDF)return Promise.resolve(window.jspdf.jsPDF);
-    if(!cargaPDF){
-      cargaPDF=new Promise(function(resolve,reject){
-        var terminado=false,s=document.createElement('script');
-        var limite=setTimeout(function(){if(!terminado){terminado=true;cargaPDF=null;reject(new Error('El generador de PDF tardó demasiado en cargar. Comprueba la conexión e inténtalo otra vez.'))}},12000);
-        s.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
-        s.onload=function(){if(terminado)return;terminado=true;clearTimeout(limite);if(window.jspdf&&window.jspdf.jsPDF)resolve(window.jspdf.jsPDF);else{cargaPDF=null;reject(new Error('No se pudo iniciar el generador de PDF.'))}};
-        s.onerror=function(){if(terminado)return;terminado=true;clearTimeout(limite);cargaPDF=null;reject(new Error('No se pudo descargar el generador de PDF. Comprueba tu conexión.'))};
-        document.head.appendChild(s);
-      });
-    }
-    return cargaPDF;
+  function escapar(s){
+    return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
   }
-  function nombreSeguro(s){
-    return String(s||'articulo').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^a-zA-Z0-9_-]+/g,'_').replace(/^_+|_+$/g,'').slice(0,90)||'articulo';
+  function texto(s){
+    return String(s||'').replace(/\\u00a0/g,' ').replace(/[\\u200b\\ufeff]/g,'').trim();
   }
-  function textoPlano(s){
-    return String(s||'').replace(/\\u00a0/g,' ').replace(/[“”]/g,'"').replace(/[‘’]/g,"'").replace(/[—–]/g,'-').replace(/…/g,'...').replace(/[\\u200b\\ufeff]/g,'').trim();
-  }
-  function extraer(contenido){
+  function extraer(html){
     var raiz=document.createElement('div');
-    raiz.innerHTML=typeof contenido==='string'?contenido:(contenido&&contenido.innerHTML)||'';
+    raiz.innerHTML=typeof html==='string'?html:(html&&html.innerHTML)||'';
     raiz.querySelectorAll('button,.agora-pdf-button,script,style,iframe,video,audio').forEach(function(n){n.remove()});
     raiz.querySelectorAll('[hidden]').forEach(function(n){n.hidden=false});
     var bloques=[];
@@ -31,114 +16,67 @@
       n.childNodes.forEach(function(ch){
         if(ch.nodeType===3)out+=ch.nodeValue;
         else if(ch.nodeType===1){
-          var tag=ch.tagName;
-          if(tag==='BR')out+='\\n';
-          else if(tag==='IMG'){var alt=ch.getAttribute('alt');if(alt)out+=' [Imagen: '+alt+'] ';}
+          if(ch.tagName==='BR')out+='\\n';
+          else if(ch.tagName==='IMG'){var alt=ch.getAttribute('alt');if(alt)out+=' [Imagen: '+alt+'] ';}
           else out+=inline(ch);
         }
       });
       return out;
     }
-    function walk(n){
+    function recorrer(n){
       n.childNodes.forEach(function(ch){
-        if(ch.nodeType===3){if(textoPlano(ch.nodeValue))bloques.push({tipo:'P',texto:textoPlano(ch.nodeValue)});return}
+        if(ch.nodeType===3){var tx=texto(ch.nodeValue);if(tx)bloques.push({tag:'P',text:tx});return}
         if(ch.nodeType!==1)return;
         var tag=ch.tagName;
-        if(tag==='IMG'){var alt=ch.getAttribute('alt');if(alt)bloques.push({tipo:'P',texto:'[Imagen: '+alt+']'});return}
+        if(tag==='IMG'){var alt=ch.getAttribute('alt');if(alt)bloques.push({tag:'P',text:'[Imagen: '+alt+']'});return}
         if(/^H[1-6]$/.test(tag)||['P','LI','BLOCKQUOTE','PRE','FIGCAPTION','DT','DD'].indexOf(tag)>=0){
-          var t=textoPlano(inline(ch));if(t)bloques.push({tipo:tag,texto:t});return;
+          var tx=texto(inline(ch));if(tx)bloques.push({tag:tag,text:tx});return;
         }
         if(tag==='TR'){
-          var celdas=Array.prototype.map.call(ch.querySelectorAll('th,td'),function(td){return textoPlano(inline(td))}).filter(Boolean);
-          if(celdas.length)bloques.push({tipo:'P',texto:celdas.join('  |  ')});return;
+          var cells=Array.prototype.map.call(ch.querySelectorAll('th,td'),function(td){return texto(inline(td))}).filter(Boolean);
+          if(cells.length)bloques.push({tag:'P',text:cells.join('  |  ')});return;
         }
-        if(tag==='SVG'){var st=textoPlano(ch.textContent);if(st)bloques.push({tipo:'P',texto:st});return}
-        walk(ch);
+        recorrer(ch);
       });
     }
-    walk(raiz);
+    recorrer(raiz);
     return bloques;
   }
-  function construirPDF(op,JS){
-    var pdf=new JS({orientation:'portrait',unit:'mm',format:'a4',compress:true});
-    var W=210,H=297,L=19,R=19,ancho=W-L-R,y=25,total=1;
-    var paginas=[];
-    function nuevaPagina(){pdf.addPage();total++;y=23}
-    function comprobar(h){if(y+h>H-22)nuevaPagina()}
-    function escribir(texto,estilo){
-      texto=textoPlano(texto);if(!texto)return;
-      estilo=estilo||{};
-      var size=estilo.size||11,alto=estilo.line||6.1;
-      pdf.setFont('times',estilo.font||'normal');pdf.setFontSize(size);
-      pdf.setTextColor.apply(pdf,estilo.color||[42,48,55]);
-      var lineas=pdf.splitTextToSize(texto,ancho-(estilo.indent||0));
-      lineas.forEach(function(linea){comprobar(alto);pdf.text(linea,L+(estilo.indent||0),y);y+=alto});
-      y+=estilo.after===undefined?3:estilo.after;
-    }
-    function cabecera(titulo,subtitulo,primera){
-      pdf.setFillColor(36,56,75);pdf.rect(0,0,W,5,'F');
-      pdf.setFont('helvetica','bold');pdf.setFontSize(8);pdf.setTextColor(42,110,187);
-      pdf.text('EL ÁGORA  /  '+String(op.coleccion||'ENCICLOPEDIA').toLocaleUpperCase('es'),L,15);
-      pdf.setFont('times','bold');pdf.setFontSize(24);pdf.setTextColor(36,56,75);
-      var ls=pdf.splitTextToSize(textoPlano(titulo||'Artículo'),ancho);
-      pdf.text(ls,L,29);y=29+ls.length*10+2;
-      if(subtitulo){pdf.setFont('helvetica','normal');pdf.setFontSize(9);pdf.setTextColor(100,112,122);pdf.text(textoPlano(subtitulo),L,y);y+=8}
-      pdf.setDrawColor(42,110,187);pdf.setLineWidth(.5);pdf.line(L,y,W-R,y);y+=10;
-    }
-    function articulo(item,index){
-      if(index>0||y>30)nuevaPagina();
-      cabecera(item.titulo,item.categoria||'',true);
-      if(item.resumen)escribir(item.resumen,{font:'italic',size:11,color:[88,101,113],after:8});
-      var bloques=extraer(item.contenido);
-      bloques.forEach(function(b){
-        var t=b.tipo,heading=/^H[1-6]$/.test(t),style={};
-        if(heading){style={font:'bold',size:t==='H1'?17:t==='H2'?15:t==='H3'?13:12,color:[36,56,75],line:t==='H1'?8:7,after:3};}
-        else if(t==='LI'){style={indent:5,after:2};b.text='• '+b.text;}
-        else if(t==='BLOCKQUOTE'){style={font:'italic',indent:7,color:[85,99,112],after:5};}
-        else if(t==='FIGCAPTION'||t==='DT'||t==='DD'){style={size:10,color:[85,99,112],after:3};}
-        else if(t==='PRE'){style={size:9,font:'normal',line:5.2,after:5};}
-        escribir(b.text,style);
-      });
-      y+=5;
-    }
-    if(op.articulos){
-      cabecera(op.titulo||'Enciclopedia',op.subtitulo||'Edición completa',true);
-      escribir('Esta edición reúne los artículos de consulta de El Ágora.',{font:'italic',color:[88,101,113],after:10});
-      op.articulos.forEach(function(item,i){articulo(item,i)});
-    }else{
-      cabecera(op.titulo,op.categoria||'',true);
-      if(op.resumen)escribir(op.resumen,{font:'italic',size:11,color:[88,101,113],after:8});
-      extraer(op.contenido).forEach(function(b){
-        var t=b.tipo,heading=/^H[1-6]$/.test(t),style={};
-        if(heading)style={font:'bold',size:t==='H1'?17:t==='H2'?15:t==='H3'?13:12,color:[36,56,75],line:7,after:3};
-        else if(t==='LI'){style={indent:5,after:2};b.text='• '+b.text}
-        else if(t==='BLOCKQUOTE')style={font:'italic',indent:7,color:[85,99,112],after:5};
-        else if(t==='FIGCAPTION'||t==='DT'||t==='DD')style={size:10,color:[85,99,112],after:3};
-        else if(t==='PRE')style={size:9,line:5.2,after:5};
-        escribir(b.text,style);
-      });
-    }
-    var paginasTotal=pdf.internal.getNumberOfPages();
-    for(var i=1;i<=paginasTotal;i++){
-      pdf.setPage(i);pdf.setDrawColor(220,225,230);pdf.setLineWidth(.3);pdf.line(L,H-15,W-R,H-15);
-      pdf.setFont('helvetica','normal');pdf.setFontSize(8);pdf.setTextColor(125,135,145);
-      pdf.text('EL ÁGORA  ·  '+textoPlano(op.coleccion||'ENCICLOPEDIA'),L,H-9);
-      pdf.text(i+' / '+paginasTotal,W-R,H-9,{align:'right'});
-    }
-    return pdf;
+  function htmlArticulo(item){
+    var html='<article class="articulo"><header><div class="marca">EL ÁGORA · '+escapar(item.coleccion||'ENCICLOPEDIA')+'</div><h1>'+escapar(item.titulo||'Artículo')+'</h1>';
+    if(item.categoria)html+='<p class="categoria">'+escapar(item.categoria)+'</p>';
+    if(item.resumen)html+='<p class="resumen">'+escapar(item.resumen)+'</p>';
+    html+='</header><main>';
+    extraer(item.contenido).forEach(function(b){
+      var tag=b.tag;
+      if(tag==='LI')html+='<p class="lista">• '+escapar(b.text)+'</p>';
+      else if(tag==='BLOCKQUOTE')html+='<blockquote>'+escapar(b.text).replace(/\\n/g,'<br>')+'</blockquote>';
+      else if(tag==='PRE')html+='<pre>'+escapar(b.text)+'</pre>';
+      else if(/^H[1-6]$/.test(tag))html+='<h2>'+escapar(b.text)+'</h2>';
+      else if(tag==='FIGCAPTION')html+='<p class="pie">'+escapar(b.text)+'</p>';
+      else html+='<p>'+escapar(b.text).replace(/\\n/g,'<br>')+'</p>';
+    });
+    return html+'</main><footer>EL ÁGORA</footer></article>';
   }
-  async function ejecutar(op){
+  function ejecutar(op){
     var boton=op.boton,etiqueta=boton?boton.textContent:'';
-    if(boton){if(boton.disabled)return;boton.disabled=true;boton.textContent='Preparando PDF…';}
+    if(boton){if(boton.disabled)return;boton.disabled=true;boton.textContent='Preparando documento…';}
     try{
-      var JS=await cargarMotor();
-      if(boton)boton.textContent='Generando páginas…';
-      var pdf=construirPDF(op,JS);
-      if(boton)boton.textContent='Guardando PDF…';
-      pdf.save(nombreSeguro(op.nombreArchivo||op.titulo||'el_agora')+'.pdf');
+      var articulos=op.articulos||[op];
+      var ventana=window.open('','_blank');
+      if(!ventana){
+        alert('Safari ha bloqueado la ventana del PDF. Permite las ventanas emergentes para el sitio El Ágora y vuelve a pulsar el botón.');
+        return;
+      }
+      var html='<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+escapar(op.titulo||'El Ágora')+'</title><style>'+
+      '@page{size:A4;margin:19mm 18mm 20mm}*{box-sizing:border-box}body{font-family:Georgia,"Times New Roman",serif;color:#2a3037;font-size:11pt;line-height:1.55;margin:0}.articulo{page-break-after:always;break-after:page}.articulo:last-child{page-break-after:auto;break-after:auto}.marca{font:700 8pt Arial,sans-serif;letter-spacing:1.2px;color:#2a6ebb;border-bottom:1px solid #2a6ebb;padding-bottom:8px;margin-bottom:17px}h1{font-size:23pt;line-height:1.2;color:#24384b;margin:0 0 8px}h2{font-size:15pt;line-height:1.3;color:#24384b;margin:18px 0 7px;break-after:avoid}.categoria{font:9pt Arial,sans-serif;color:#667580;margin:0 0 10px}.resumen{font-style:italic;color:#586571}.articulo p{margin:0 0 9px;white-space:normal}.lista{padding-left:12px}blockquote{margin:12px 0 14px;padding-left:14px;border-left:2px solid #9aa8b4;color:#566675;font-style:italic}pre{white-space:pre-wrap;font:9pt monospace;background:#f3f5f7;padding:9px}.pie{font-size:9pt;color:#667580;font-style:italic}footer{position:fixed;bottom:-13mm;left:0;right:0;border-top:1px solid #dce1e6;padding-top:5px;font:8pt Arial,sans-serif;color:#89939c}@media screen{body{max-width:820px;margin:28px auto;padding:25px}.articulo{padding:28px;margin-bottom:25px;border:1px solid #ddd}footer{display:none}}'+
+      '</style></head><body>';
+      articulos.forEach(function(item){html+=htmlArticulo(Object.assign({coleccion:op.coleccion},item))});
+      html+='<script>window.onload=function(){setTimeout(function(){window.focus();window.print()},700)};<\/script></body></html>';
+      ventana.document.open();ventana.document.write(html);ventana.document.close();
     }catch(err){
-      console.error('Error al generar PDF:',err);
-      alert(err&&err.message?err.message:'No se pudo crear el PDF. Inténtalo de nuevo.');
+      console.error('Error al preparar el PDF:',err);
+      alert('No se pudo preparar el documento: '+(err&&err.message?err.message:'error desconocido'));
     }finally{
       if(boton){boton.disabled=false;boton.textContent=etiqueta||'Descargar PDF ↓';}
     }
