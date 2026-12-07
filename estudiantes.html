@@ -68,6 +68,7 @@
 <section class="contenedor presentacion">
 <h1>Enciclopedia para estudiantes</h1>
 <p>Esta edición reúne los mismos conceptos y materias de la Enciclopedia Básica, pero los presenta como una ruta de aprendizaje. Cada tema comienza por su idea central, continúa con un esquema que ordena sus partes y desarrolla después las explicaciones completas. Al final encontrarás un glosario general para consultar los términos fundamentales.</p>
+<button id="descargarTodosEstudiantes" type="button" class="agora-pdf-button" style="display:inline-block;margin:4px 0 12px;padding:10px 15px;border:0;border-radius:3px;background:#247a4b;color:#fff;font:600 14px Arial,sans-serif;cursor:pointer">Descargar todos los artículos en PDF ↓</button>
 <div class="controles"><input id="buscar" type="search" placeholder="Buscar conceptos o palabras clave"><select id="materia"><option value="">Todas las materias</option></select></div>
 <p class="vacio">Método de lectura: primero identifica qué pregunta resuelve el concepto; después sigue cada paso del esquema y, por último, lee el desarrollo para comprender por qué se obtiene cada conclusión.</p>
 </section>
@@ -1182,9 +1183,22 @@ que sin tu amor mi vida se quebranta.</p>
  });
 })();
 </script>
-<script src="descargar-pdf.js?v=20261206-2"></script>
+<script src="descargar-pdf.js?v=20261207-1"></script>
 <script>
 (function(){
+  var botonTodos=document.getElementById('descargarTodosEstudiantes');
+  if(botonTodos)botonTodos.addEventListener('click',function(){
+    var articulos=Array.prototype.map.call(document.querySelectorAll('details.articulo'),function(articulo){
+      var cuerpo=articulo.querySelector('.cuerpo-articulo');
+      var titulo=articulo.querySelector(':scope > summary');
+      return {titulo:titulo?titulo.textContent.trim():'Artículo',categoria:(cuerpo&&cuerpo.querySelector('.categoria')||{}).textContent||'Enciclopedia de estudiantes',contenido:cuerpo||''};
+    });
+    window.AgoraPDF.descargarColeccion({
+      boton:botonTodos,titulo:'Enciclopedia para estudiantes de El Ágora',
+      coleccion:'ENCICLOPEDIA DE ESTUDIANTES',subtitulo:articulos.length+' artículos',
+      nombreArchivo:'enciclopedia_estudiantes_completa',articulos:articulos
+    });
+  });
   function prepararDescargas(){
     document.querySelectorAll('details.articulo').forEach(function(articulo){
       var cuerpo=articulo.querySelector('.cuerpo-articulo');
