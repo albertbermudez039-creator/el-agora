@@ -146,7 +146,7 @@ body{ -webkit-text-size-adjust:100%; }
 
 <script src="entradas.js?v=20261205-revision-deductiva-2"></script>
 <script src="graficas.js?v=20261205-limites-refinados"></script>
-<script src="descargar-pdf.js?v=20261206-2"></script>
+<script src="descargar-pdf.js?v=20261207-1"></script>
 <script>
 document.getElementById('bm').onclick=function(){document.getElementById('menu').classList.toggle('abierto')};
 var borr=[];
@@ -182,6 +182,19 @@ function lista(){
     });
   }
   vista.innerHTML=h;
+  var botonTodos=document.createElement('button');
+  botonTodos.type='button';botonTodos.className='agora-pdf-button';
+  botonTodos.textContent='Descargar toda la enciclopedia en PDF ↓';
+  botonTodos.style.cssText='display:inline-block;margin:10px 0 16px;padding:10px 15px;border:0;border-radius:3px;background:#247a4b;color:#fff;font:600 14px Arial,sans-serif;cursor:pointer;';
+  botonTodos.addEventListener('click',function(){
+    window.AgoraPDF.descargarColeccion({
+      boton:botonTodos,titulo:'Enciclopedia Básica de El Ágora',
+      coleccion:'ENCICLOPEDIA BÁSICA',subtitulo:todas.length+' artículos',
+      nombreArchivo:'enciclopedia_basica_completa',
+      articulos:todas.map(function(item){return {titulo:item.titulo,categoria:item.categoria||'',resumen:item.resumen||'',contenido:item.contenido||''};})
+    });
+  });
+  vista.insertBefore(botonTodos,vista.firstChild?vista.children[1]:null);
   f.forEach(function(e){
     var enlace=Array.prototype.find.call(vista.querySelectorAll('a[href^="#"]'),function(a){
       try{return decodeURIComponent(a.getAttribute('href').slice(1))===e.titulo}catch(err){return false}
