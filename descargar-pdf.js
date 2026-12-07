@@ -3,7 +3,7 @@
     return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
   }
   function texto(s){
-    return String(s||'').replace(/\\u00a0/g,' ').replace(/[\\u200b\\ufeff]/g,'').trim();
+    return String(s||'').replace(/\u00a0/g,' ').replace(/[\u200b\ufeff]/g,'').trim();
   }
   function extraer(html){
     var raiz=document.createElement('div');
