@@ -15,7 +15,7 @@
 <main class="contenedor">
 <h1>Diccionario general</h1>
 <p class="intro">Repertorio de palabras existentes en español, independiente del diccionario de neologismos de El Ágora. Las definiciones se han redactado de nuevo y ofrecen una selección de voces del <em>Diccionario de la lengua española</em> (edición del tricentenario, 2014).</p>
-<div class="nota"><strong>Alcance del diccionario.</strong> Las entradas que aparecen abajo son una selección de la edición de 2014 de la RAE. Para ampliar las consultas, se incorpora un buscador conectado a Wikcionario en español, un repertorio colaborativo de licencia libre. Los resultados se consultan en su fuente y no se presentan como una importación de los 93.000 lemas de la RAE. <a href="https://es.wiktionary.org/wiki/Wikcionario:Copyright" target="_blank" rel="noopener">Licencia y condiciones de reutilización de Wikcionario</a>. También puedes consultar el <a href="https://dle.rae.es/" target="_blank" rel="noopener">diccionario oficial de la RAE</a>.</div>
+<div class="nota"><strong>Alcance del diccionario.</strong> Las 18 entradas iniciales son una selección de la edición de 2014 de la RAE. A continuación comienza una ampliación independiente basada en el conjunto abierto «Formas del español», de Wordkers: el archivo contiene 129.876 registros y 111.782 lemas distintos; los registros repetidos corresponden a distintas categorías gramaticales. Se incorporan por tandas, con sus categorías y atribución. No es una reproducción del DLE ni una lista de 93.000 lemas oficiales. <a href="https://datos.wordkers.com/formas/" target="_blank" rel="noopener">Fuente y datos de Formas del español</a>. Licencia del conjunto: <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener">CC BY 4.0</a>. También puedes consultar el <a href="https://dle.rae.es/" target="_blank" rel="noopener">diccionario oficial de la RAE</a>.</div>
 <section class="buscador" aria-labelledby="buscar-titulo" style="background:#fff;border:1px solid #ddd;padding:22px;margin:0 0 30px">
 <h2 id="buscar-titulo" style="margin:0 0 10px">Consultar el diccionario general</h2>
 <p>Busca una palabra para consultar su entrada en Wikcionario en español.</p>
@@ -49,6 +49,16 @@
 <article class="entrada"><h2>maritates</h2><p class="tipo">s. m. pl. · Uso regional</p><p><strong>Definición:</strong> En varios países de Centroamérica, enseres personales de escaso valor; también, trastos viejos o trebejos.</p></article>
 <article class="entrada"><h2>retranca</h2><p class="tipo">s. f.</p><p><strong>Definición:</strong> Intención disimulada u oculta. También designa una correa del atalaje que ayuda a frenar un vehículo.</p></article>
 <article class="entrada"><h2>retraimiento</h2><p class="tipo">s. m.</p><p><strong>Definición:</strong> Acción de retraerse; reserva, timidez o poca disposición a comunicarse. También puede designar un lugar interior y apartado.</p></article>
+
+</section>
+<section class="lote" aria-labelledby="lote-001" style="margin-top:34px">
+<h2 id="lote-001">Ampliación abierta · Lote 1</h2>
+<p>Primeros 100 lemas del conjunto «Formas del español». Se muestran los lemas y sus categorías gramaticales; esta fuente no proporciona aquí definiciones completas.</p>
+<label for="filtro-lote">Filtrar este lote</label>
+<input id="filtro-lote" type="search" placeholder="Escribe para filtrar…" style="display:block;width:100%;max-width:500px;padding:11px;border:1px solid #bbb;font:inherit;margin:8px 0 16px">
+<p id="estado-lote" aria-live="polite">Cargando el lote…</p>
+<div id="lista-lote"></div>
+<p style="font-size:13px;color:#666">Fuente: «Formas del español», Karb y Sil (Wordkers), conjunto de datos CC BY 4.0. El conjunto reúne lemas atestiguados en Wiktionary (CC BY-SA), WordNet del MCR 3.0 (CC BY 3.0) y diccionarios de dominio público; cada fuente conserva sus condiciones. Consulta la <a href="https://datos.wordkers.com/formas/" target="_blank" rel="noopener">descripción y atribución completa</a>.</p>
 </section>
 </main><footer class="pie"><div class="contenedor">El Ágora · Diccionario general.</div></footer>
 <script>document.getElementById('boton-menu').onclick=function(){var m=document.getElementById('menu');var abierto=m.classList.toggle('abierto');this.setAttribute('aria-expanded',abierto?'true':'false');};</script>
@@ -80,6 +90,29 @@ var enlace=document.createElement('a');enlace.href='https://es.wiktionary.org/wi
 salida.replaceChildren(titulo,definicion,enlace);
 }catch(error){salida.textContent='No ha sido posible realizar la consulta. Comprueba tu conexión e inténtalo de nuevo.';}
 });
+})();
+</script>
+
+<script>
+(function(){
+var filtro=document.getElementById('filtro-lote');
+var lista=document.getElementById('lista-lote');
+var estado=document.getElementById('estado-lote');
+var datos=[];
+function pintar(){
+ var q=filtro.value.trim().toLocaleLowerCase('es');
+ var encontrados=datos.filter(function(x){return x.lema.toLocaleLowerCase('es').includes(q);});
+ lista.replaceChildren();
+ encontrados.forEach(function(x){
+  var art=document.createElement('article');art.className='entrada';
+  var h=document.createElement('h2');h.textContent=x.lema;
+  var p=document.createElement('p');p.className='tipo';p.textContent=x.categorias.join(' · ');
+  art.append(h,p);lista.append(art);
+ });
+ estado.textContent=encontrados.length+' de '+datos.length+' lemas mostrados.';
+}
+filtro.addEventListener('input',pintar);
+fetch('data/diccionario-general-lote-001.json').then(function(r){if(!r.ok)throw new Error();return r.json();}).then(function(d){datos=d;pintar();}).catch(function(){estado.textContent='No se ha podido cargar el lote. Recarga la página o inténtalo más tarde.';});
 })();
 </script>
 </body></html>
