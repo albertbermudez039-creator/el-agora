@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diccionario de nuevos términos - El Ágora</title>
+<link href="https://fonts.googleapis.com/css?family=Open+Sans:400,600,700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Open Sans',Helvetica,Arial,sans-serif;font-size:16px;line-height:1.65;color:#333;background:#f2f2f2}
+a{color:#2a6ebb;text-decoration:none}a:hover{text-decoration:underline}
+.contenedor{max-width:900px;margin:0 auto;padding:0 15px}
+.barra{background:#2c3e50;border-bottom:3px solid #2a6ebb}
+.barra .contenedor{display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:Georgia,serif;font-size:26px;font-weight:bold;color:#fff;padding:14px 0}
+.menu{list-style:none;margin:0;padding:0;display:flex}
+.menu a{display:block;padding:20px 11px;color:#ecf0f1;font-size:13px;font-weight:600}
+.menu a:hover,.menu a.activo{background:#2a6ebb;color:#fff;text-decoration:none}
+.boton-menu{display:none;background:#2a6ebb;color:#fff;border:0;padding:8px 14px;font:inherit;font-weight:600}
+main{padding:42px 15px 65px}
+h1,h2{font-family:Georgia,'Times New Roman',serif;color:#2c3e50}
+h1{font-size:38px;line-height:1.2;margin:0 0 12px}
+.intro{color:#666;max-width:720px;margin:0 0 30px}
+.nota{background:#e8eef4;border-left:4px solid #2a6ebb;padding:13px 17px;margin:25px 0 30px;color:#34495e}
+.entrada{background:#fff;border:1px solid #ddd;border-left:4px solid #2a6ebb;padding:21px 24px;margin:0 0 17px}
+.entrada h2{font-size:27px;margin:0 0 3px}
+.tipo{font-size:13px;color:#777;font-style:italic;margin:0 0 12px}
+.entrada p{margin:8px 0}
+.etimo{font-size:14px;color:#666}
+.ejemplo{color:#46596b}
+.pie{background:#2c3e50;color:#bdc3c7;padding:25px 0;font-size:13px}
+@media(max-width:800px){.barra .contenedor{flex-wrap:wrap}.boton-menu{display:block}.menu{display:none;width:100%;flex-direction:column}.menu.abierto{display:flex}.menu a{padding:11px;border-top:1px solid #3d566e}h1{font-size:31px}}
+</style>
+</head>
+<body>
+<header class="barra"><div class="contenedor">
+<a class="logo" href="index.html">El Ágora</a>
+<button class="boton-menu" id="boton-menu" type="button" aria-controls="menu" aria-expanded="false">Menú</button>
+<ul class="menu" id="menu">
+<li><a href="index.html">Inicio</a></li><li><a href="museo.html">Museo</a></li><li><a href="enciclopedia.html">Enciclopedia</a></li><li><a href="estudiantes.html">Estudiantes</a></li><li><a href="cursos.html">Cursos</a></li><li><a href="archivo.html">El Archivo</a></li><li><a class="activo" href="diccionario.html">Diccionario</a></li>
+</ul></div></header>
+<main class="contenedor">
+<h1>Diccionario de nuevos términos</h1>
+<p class="intro">Un repertorio abierto de palabras propuestas para nombrar experiencias, acciones, aficiones e ideas que quizá no cuentan con una denominación breve y precisa. Las definiciones describen el sentido que se propone para cada voz.</p>
+<div class="nota"><strong>Nota de uso.</strong> Estas entradas recogen neologismos y acepciones propuestas por sus autores. Su inclusión aquí no significa que estén reconocidos por la Real Academia Española ni que formen parte del vocabulario normativo. Las voces pueden evolucionar con el uso.</div>
+
+<article class="entrada">
+<h2>carazo</h2><p class="tipo">s. m. · Neologismo propuesto</p>
+<p><strong>Definición:</strong> Golpe que una persona se da en la cabeza al chocar contra una superficie.</p>
+<p class="ejemplo"><strong>Ejemplo:</strong> «Se agachó sin mirar y se dio un carazo contra el borde de la mesa».</p>
+<p class="etimo"><strong>Formación:</strong> De <em>cara</em> y el sufijo aumentativo <em>-azo</em>, con el sentido expresivo de golpe.</p>
+</article>
+
+<article class="entrada">
+<h2>manazo</h2><p class="tipo">s. m. · Neologismo propuesto; acepción específica</p>
+<p><strong>Definición:</strong> Gesto de llevarse la mano a la frente o a la cabeza y golpearse o cubrirse el rostro para expresar frustración, vergüenza, incredulidad o arrepentimiento; equivalente gestual del inglés <em>facepalm</em>.</p>
+<p class="ejemplo"><strong>Ejemplo:</strong> «Cuando recordó que había olvidado las llaves, se dio un manazo».</p>
+<p class="etimo"><strong>Formación:</strong> De <em>mano</em> y el sufijo <em>-azo</em>. Se propone esta acepción concreta, distinta de otros usos habituales de <em>manazo</em>.</p>
+</article>
+
+<article class="entrada">
+<h2>pictorofilia</h2><p class="tipo">s. f. · Neologismo propuesto</p>
+<p><strong>Definición:</strong> Afición o amor intenso por la pintura, por el acto de pintar o por las pinturas como obras; puede referirse a uno solo de estos intereses o a varios.</p>
+<p class="ejemplo"><strong>Ejemplo:</strong> «Su pictorofilia se manifiesta tanto al contemplar cuadros como al pasar horas pintando».</p>
+<p class="etimo"><strong>Formación:</strong> Del elemento <em>pictoro-</em>, relacionado con la pintura, y <em>-filia</em>, que expresa afición o inclinación.</p>
+</article>
+
+<article class="entrada">
+<h2>pictomanía</h2><p class="tipo">s. f. · Neologismo propuesto</p>
+<p><strong>Definición:</strong> Interés desmedido o impulso persistente por la pintura, por pintar o por contemplar y reunir pinturas; puede aludir a una de estas conductas o a varias.</p>
+<p class="ejemplo"><strong>Ejemplo:</strong> «Su pictomanía le llevaba a llenar cuadernos enteros de bocetos».</p>
+<p class="etimo"><strong>Formación:</strong> De <em>picto-</em>, relacionado con la pintura, y <em>-manía</em>, elemento que expresa una afición o inclinación intensa. Aquí se usa en sentido descriptivo, no como diagnóstico clínico.</p>
+</article>
+</main>
+<footer class="pie"><div class="contenedor">El Ágora · Diccionario abierto de nuevos términos.</div></footer>
+<script>
+document.getElementById('boton-menu').onclick=function(){var m=document.getElementById('menu');var abierto=m.classList.toggle('abierto');this.setAttribute('aria-expanded',abierto?'true':'false');};
+</script>
+</body></html>
