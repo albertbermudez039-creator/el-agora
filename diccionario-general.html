@@ -69,6 +69,15 @@
 <p id="estado-lote-002" aria-live="polite">Cargando el lote…</p>
 <div id="lista-lote-002"></div>
 </section>
+
+<section class="lote" aria-labelledby="lote-003" style="margin-top:34px">
+<h2 id="lote-003">Ampliación abierta · Lote 3</h2>
+<p>Tercer bloque de 100 lemas del conjunto «Formas del español», con sus categorías gramaticales.</p>
+<label for="filtro-lote-003">Filtrar este lote</label>
+<input id="filtro-lote-003" type="search" placeholder="Escribe para filtrar…" style="display:block;width:100%;max-width:500px;padding:11px;border:1px solid #bbb;font:inherit;margin:8px 0 16px">
+<p id="estado-lote-003" aria-live="polite">Cargando el lote…</p>
+<div id="lista-lote-003"></div>
+</section>
 </main><footer class="pie"><div class="contenedor">El Ágora · Diccionario general.</div></footer>
 <script>document.getElementById('boton-menu').onclick=function(){var m=document.getElementById('menu');var abierto=m.classList.toggle('abierto');this.setAttribute('aria-expanded',abierto?'true':'false');};</script>
 
@@ -145,6 +154,29 @@ function pintar(){
 }
 filtro.addEventListener('input',pintar);
 fetch('data/diccionario-general-lote-002.json').then(function(r){if(!r.ok)throw new Error();return r.json();}).then(function(d){datos=d;pintar();}).catch(function(){estado.textContent='No se ha podido cargar el lote. Recarga la página o inténtalo de nuevo más tarde.';});
+})();
+</script>
+
+<script>
+(function(){
+var filtro=document.getElementById('filtro-lote-003');
+var lista=document.getElementById('lista-lote-003');
+var estado=document.getElementById('estado-lote-003');
+var datos=[];
+function pintar(){
+ var q=filtro.value.trim().toLocaleLowerCase('es');
+ var encontrados=datos.filter(function(x){return x.lema.toLocaleLowerCase('es').includes(q);});
+ lista.replaceChildren();
+ encontrados.forEach(function(x){
+  var art=document.createElement('article');art.className='entrada';
+  var h=document.createElement('h2');h.textContent=x.lema;
+  var p=document.createElement('p');p.className='tipo';p.textContent=x.categorias.join(' · ');
+  art.append(h,p);lista.append(art);
+ });
+ estado.textContent=encontrados.length+' de '+datos.length+' lemas mostrados.';
+}
+filtro.addEventListener('input',pintar);
+fetch('data/diccionario-general-lote-003.json').then(function(r){if(!r.ok)throw new Error();return r.json();}).then(function(d){datos=d;pintar();}).catch(function(){estado.textContent='No se ha podido cargar el lote. Recarga la página o inténtalo de nuevo más tarde.';});
 })();
 </script>
 </body></html>
