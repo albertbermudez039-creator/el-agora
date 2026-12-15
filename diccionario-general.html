@@ -15,7 +15,18 @@
 <main class="contenedor">
 <h1>Diccionario general</h1>
 <p class="intro">Repertorio de palabras existentes en español, independiente del diccionario de neologismos de El Ágora. Las definiciones se han redactado de nuevo y ofrecen una selección de voces del <em>Diccionario de la lengua española</em> (edición del tricentenario, 2014).</p>
-<div class="nota"><strong>Sobre la fuente.</strong> Esta página no reproduce el diccionario íntegro ni pretende contener todas sus entradas. Es una selección ampliable y de carácter divulgativo. Para consultar el repertorio completo, visita el <a href="https://dle.rae.es/" target="_blank" rel="noopener">Diccionario de la lengua española de la RAE</a>.</div>
+<div class="nota"><strong>Alcance del diccionario.</strong> Las entradas que aparecen abajo son una selección de la edición de 2014 de la RAE. Para ampliar las consultas, se incorpora un buscador conectado a Wikcionario en español, un repertorio colaborativo de licencia libre. Los resultados se consultan en su fuente y no se presentan como una importación de los 93.000 lemas de la RAE. <a href="https://es.wiktionary.org/wiki/Wikcionario:Copyright" target="_blank" rel="noopener">Licencia y condiciones de reutilización de Wikcionario</a>. También puedes consultar el <a href="https://dle.rae.es/" target="_blank" rel="noopener">diccionario oficial de la RAE</a>.</div>
+<section class="buscador" aria-labelledby="buscar-titulo" style="background:#fff;border:1px solid #ddd;padding:22px;margin:0 0 30px">
+<h2 id="buscar-titulo" style="margin:0 0 10px">Consultar el diccionario general</h2>
+<p>Busca una palabra para consultar su entrada en Wikcionario en español.</p>
+<form id="form-diccionario" style="display:flex;gap:8px;flex-wrap:wrap">
+<label for="consulta-diccionario" style="position:absolute;left:-10000px">Palabra que quieres consultar</label>
+<input id="consulta-diccionario" type="search" required placeholder="Escribe una palabra…" style="flex:1;min-width:190px;padding:12px;border:1px solid #bbb;font:inherit">
+<button type="submit" style="padding:12px 18px;background:#2a6ebb;color:white;border:0;font:inherit;font-weight:600;cursor:pointer">Buscar</button>
+</form>
+<div id="resultado-diccionario" aria-live="polite" style="margin-top:16px"></div>
+<p style="font-size:13px;color:#666">La consulta requiere conexión a internet. El contenido y sus licencias corresponden a Wikcionario.</p>
+</section>
 <section class="seccion-diccionario" aria-labelledby="diccionario-general">
 
 
@@ -41,4 +52,34 @@
 </section>
 </main><footer class="pie"><div class="contenedor">El Ágora · Diccionario general.</div></footer>
 <script>document.getElementById('boton-menu').onclick=function(){var m=document.getElementById('menu');var abierto=m.classList.toggle('abierto');this.setAttribute('aria-expanded',abierto?'true':'false');};</script>
+
+<script>
+(function(){
+var form=document.getElementById('form-diccionario');
+var input=document.getElementById('consulta-diccionario');
+var salida=document.getElementById('resultado-diccionario');
+form.addEventListener('submit',async function(ev){
+ev.preventDefault();
+var palabra=input.value.trim();
+if(!palabra)return;
+salida.textContent='Buscando…';
+try{
+var url='https://es.wiktionary.org/w/api.php?action=query&prop=extracts&explaintext=1&exsectionformat=plain&titles='+encodeURIComponent(palabra)+'&format=json&origin=*';
+var respuesta=await fetch(url);
+if(!respuesta.ok)throw new Error('No se pudo consultar la fuente.');
+var datos=await respuesta.json();
+var paginas=datos.query&&datos.query.pages?Object.values(datos.query.pages):[];
+var pagina=paginas[0];
+if(!pagina||pagina.missing!==undefined||!pagina.extract){
+salida.textContent='No se encontró una entrada para «'+palabra+'». Prueba otra grafía o consulta Wikcionario directamente.';
+return;
+}
+var titulo=document.createElement('h3');titulo.textContent=pagina.title;
+var definicion=document.createElement('p');definicion.textContent=pagina.extract.slice(0,6000);
+var enlace=document.createElement('a');enlace.href='https://es.wiktionary.org/wiki/'+encodeURIComponent(pagina.title.replace(/ /g,'_'));enlace.target='_blank';enlace.rel='noopener';enlace.textContent='Abrir entrada completa en Wikcionario';
+salida.replaceChildren(titulo,definicion,enlace);
+}catch(error){salida.textContent='No ha sido posible realizar la consulta. Comprueba tu conexión e inténtalo de nuevo.';}
+});
+})();
+</script>
 </body></html>
